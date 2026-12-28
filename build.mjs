@@ -4,12 +4,12 @@ import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsS
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links, plain } from './shared/layout.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links, plain, paragraphs } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
 import { post, words, tidy } from './blog/page.mjs';
-import { SMALL } from './shared/pictures.mjs';
+import { SMALL, size, img } from './shared/pictures.mjs';
 
 const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), pages = new Map();
 const put = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
@@ -48,7 +48,12 @@ function own(p, i, L, file = 'index', at = p.path) {
   const l = LANGS[L], f = `projects/${p.slug}/${file}.html`, root = rootOf(at[L]), words = `projects/${p.slug}/data/${l}.json`, D = existsSync(words) ? json(words) : null;
   const V = { lang: l, root, v: version.q, here: `${root}projects/${p.slug}/`, home: go(root, HOME[L]), site: site.url, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[l]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', json: JSON.stringify(D).replace(/</g, '\\u003c'),
     alternate: links(site, at[L], at.filter(Boolean).length > 1 ? at : []), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
-  const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '' };
+  const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '',
+    // {{par:0}} абзацы текста из таблицы, какие вместе, записано в data/<язык>.json, поле pars. {{pic:имя}} фотография из photos/, подпись из поля photos
+    par: (k) => paragraphs((D?.pars?.[k] || [k]).map((n) => (p.text?.[l]?.text || '').split(/\n\s*\n/)[n] || '').join('\n\n')),
+    // {{cult:0}} наклейка и история из data/<язык>.json, поле cultures
+    cult: (k) => { const [n, t, tea] = D.cultures[k]; return `<span class="tag">${esc(n)}</span><p>${text(t)}<small>${esc(tea)}</small></p>`; },
+    pic: (k) => { const s = `projects/${p.slug}/photos/${k}.jpg`, z = there(s, p.slug) && size(s), alt = D?.photos?.[k]; if (alt === undefined) throw new Error(`${f}: нет подписи к ${k}`); return z ? `<a class="ph" href="${root}${s}" style="--r:${(z[0] / z[1]).toFixed(4)}">${img(root, s, alt, `(max-width: 999px) 86vw, 45vw`, true)}</a>` : ''; } };
   const html = read(f, 'utf8').replace(/\{\{([\w-]+)((?::[\w.-]+)*)\}\}/g, (m, k, a) => { const r = a ? F[k]?.(...a.slice(1).split(':')) : V[k]; if (r === undefined) throw new Error(`${f}: не знаю ${m}`); return r; });
   // счётчик стоит на всех страницах проекта, у которых есть три языка, вход с выбором языка не считается
   return html.replace('</body>', () => (at.every(Boolean) ? counter(site, root, p.slug, [p.path, ...Object.values(p.sub).filter((a) => a.every(Boolean))].flat()) : '') + analytics(site, root) + '</body>');
