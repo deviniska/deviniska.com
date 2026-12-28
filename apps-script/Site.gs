@@ -191,11 +191,17 @@ function retranslate_() {
 // ─── Фотографии ───
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
-// Drive сам отдаёт уменьшенную копию: до 2000 точек, повёрнутую как надо и без координат съёмки. Снимки с iPhone (HEIC) приходят как JPEG
+// Drive сам отдаёт уменьшенную копию: до 2000 точек, повёрнутую как надо. Снимки с iPhone (HEIC) приходят как JPEG
 function photo_(id) {
   const f = DriveApp.getFileById(id); if (f.getMimeType() === 'image/gif') return f.getBlob(); let why = '';
-  for (let i = 0; i < 6; i++) { const r = UrlFetchApp.fetch(`https://drive.google.com/thumbnail?id=${id}&sz=w2000-h2000`, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true }), b = r.getBlob(); if (r.getResponseCode() === 200 && EXT[b.getContentType()] && b.getBytes().length > 1000) return b; why = `ответ ${r.getResponseCode()}, ${b.getContentType()}`; Utilities.sleep(4000); }
+  for (let i = 0; i < 6; i++) { const r = UrlFetchApp.fetch(`https://drive.google.com/thumbnail?id=${id}&sz=w2000-h2000`, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true }), b = r.getBlob(); if (r.getResponseCode() === 200 && EXT[b.getContentType()] && b.getBytes().length > 1000) return clean_(b); why = `ответ ${r.getResponseCode()}, ${b.getContentType()}`; Utilities.sleep(4000); }
   throw new Error(`Drive не отдал уменьшенную копию «${f.getName()}» (${why})`);
+}
+// репозиторий открытый, поэтому из JPEG убираются все сведения о съёмке: дата, камера, координаты. Сам снимок не пережимается
+function clean_(blob) {
+  if (blob.getContentType() !== 'image/jpeg') return blob; const b = blob.getBytes(), at = (i) => b[i] & 255, keep = [[0, 2]]; let i = 2;
+  while (i + 4 < b.length && at(i) === 255 && at(i + 1) !== 218) { const m = at(i + 1), end = i + 2 + at(i + 2) * 256 + at(i + 3); if (!(m === 225 || m === 237 || m === 254)) keep.push([i, end]); i = end; } // APP1 (EXIF, XMP), APP13, комментарий
+  if (at(i) !== 255) return blob; keep.push([i, b.length]); return Utilities.newBlob([].concat(...keep.map(([x, y]) => b.slice(x, y))), 'image/jpeg', blob.getName());
 }
 // снимки, которые не доехали в прошлый раз
 function late_(list) {
