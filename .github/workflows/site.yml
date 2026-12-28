@@ -1,25 +1,55 @@
-# Собирает сайт и выкладывает его на GitHub Pages после каждого изменения.
+# Собирает сайт и выкладывает его на GitHub Pages: после каждого изменения и раз в сутки.
 # Если проверка нашла ошибку, выкладки не будет и останется прежняя версия.
 name: Сайт
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '20 4 * * *'
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  site:
+  # проекты, у которых свои данные: projects/<папка>/update.mjs забирает новое, оно сохраняется в репозитории
+  fresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: for f in projects/*/update.mjs; do node "$f" || true; done
+      - name: Сохранить новое
+        continue-on-error: true
+        run: |
+          git add projects
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -qm "Проекты: новое из таблиц"
+          git push origin HEAD:main
+  site:
+    needs: fresh
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 22
