@@ -1,0 +1,39 @@
+import { W, LANGS } from './words.mjs';
+export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const text = (s) => esc(s).replace(/ — /g, '\u00a0— ');
+const URLS = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]/g;
+export const linked = (s) => { let out = '', at = 0; for (const m of s.matchAll(URLS)) { out += text(s.slice(at, m.index)) + `<a href="${esc(m[0])}">${esc(m[0])}</a>`; at = m.index + m[0].length; } return out + text(s.slice(at)); };
+export const paragraphs = (s) => s.split(/\n\s*\n/).filter((x) => x.trim()).map((p) => `<p>${linked(p.trim()).replace(/\n/g, '<br>')}</p>`).join('\n');
+// Ссылки относительные: сайт одинаково работает на github.io, на своём домене и на малинке
+export const rootOf = (path) => '../'.repeat(path ? path.split('/').length : 0) || './';
+export const go = (root, path) => root + (path ? path + '/' : '');
+export const HOME = ['ru', 'lv', '']; export const ABOUT = ['ru/about', 'lv/about', 'about'];
+
+export function header({ L, root, cur, langs = '', keys = false }) {
+  const a = (k, path, w) => `<a href="${go(root, path)}"${cur === k ? ' aria-current="page"' : ''}${keys ? ` data-t="${k}"` : ''}>${W[w][L]}</a>`;
+  return `<header class="hd"><a class="hn" href="${go(root, HOME[L])}"${keys ? ' data-t="me"' : ''}>${W.me[L]}</a><nav class="hv" aria-label="${W.menu[L]}">${a('projects', HOME[L], 'projects')}${a('blog', 'blog', 'blog')}${a('about', ABOUT[L], 'about')}</nav>${langs}</header>`;
+}
+export const langbar = ({ L, root, paths, cls }) => `<div class="lang ${cls}" role="group" aria-label="${W.langs[L]}">${LANGS.map((l, i) => `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>`;
+
+export function page({ L, root, title, desc, image, paths, body, cls, scripts = [], site, data }) {
+  const full = title ? `${title} | ${W.me[L]}` : W.me[L];
+  return `<!doctype html>
+<html lang="${LANGS[L]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(desc)}">
+${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${paths ? paths.map((p, i) => `<link rel="alternate" hreflang="${LANGS[i]}" href="${go(root, p)}">`).join('\n') + '\n' : ''}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}shared/fonts/alegreya-sans-${L ? 'latin' : 'cyrillic'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}shared/site.css">
+</head>
+<body class="${cls}" data-root="${root}">
+${body}
+${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${scripts.map((s) => `<script src="${root}${s}" defer></script>`).join('\n')}
+</body>
+</html>
+`;
+}

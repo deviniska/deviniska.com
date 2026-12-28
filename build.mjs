@@ -1,0 +1,58 @@
+// Сборка сайта: node build.mjs  →  папка dist
+// Слова лежат в data/ (их пишет таблица), код и картинки проектов в projects/<папка>/
+import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { W, LANGS } from './shared/words.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text } from './shared/layout.mjs';
+import { home } from './home/home.mjs';
+import { project } from './project/page.mjs';
+import { about } from './about/about.mjs';
+import { post, words, tidy } from './blog/page.mjs';
+
+const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), pages = new Map();
+const put = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
+const add = (path, html) => { if (pages.has(path)) throw new Error(`Два раза один адрес: /${path}/ (${pages.get(path)})`); pages.set(path, html.length); put(join(path, 'index.html'), html); };
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
+
+// записи блога: все файлы из data/blog, в том числе новые из формы
+const B = []; (function walk(d) { for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.json')) B.push(...[json(p)].flat()); } })('data/blog');
+const posts = B.filter((p) => p.show !== false).map((p, n) => [p, n]).sort(([a, x], [b, z]) => (a.date < b.date ? -1 : a.date > b.date ? 1 : x - z)).map(([p]) => p);
+const now = Math.max(new Date().getFullYear(), +posts.at(-1).date.slice(0, 4));
+
+// проекты: строка в data/projects.json и, если есть, папка projects/<папка>
+const texts = json('data/texts.json'), media = json('data/media.json'), M = json('media/list.json');
+const span = (a, b, L) => { const y = a.slice(0, 4), z = b.slice(0, 4); return b === 'now' ? `${W.since[L]} ${y}` : z && z !== y ? `${y}–${z}` : y; };
+const last = (p) => p.end === 'now' ? '9999' : ((d) => d.length === 4 ? d + '-12' : d.slice(0, 7))(p.end || p.start);
+const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).map((m) => ({ ...m, file: M[m.src] || m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
+P.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) * (site.order === 'old' ? -1 : 1) || (b.mine || 0) - (a.mine || 0) || (b.others || 0) - (a.others || 0) || a.n - b.n);
+
+for (const L of [0, 1, 2]) {
+  add(HOME[L], home(P, L, site, now));
+  const Y = posts.reduce((c, p) => { c[p.date.slice(0, 4)] = (c[p.date.slice(0, 4)] || 0) + 1; return c; }, {});
+  add(ABOUT[L], about(json('data/about.json'), L, site, Array.from({ length: now - +posts[0].date.slice(0, 4) + 1 }, (_, i) => Y[now - i] || 0), posts.find((p) => p.path === site.keyPost)?.path));
+  P.forEach((p, i) => add(p.path[L], p.own ? own(p, i, L) : project(p, i, P, L, site, now)));
+}
+// своя страница проекта: любой html, в котором доступны {{lang}}, {{root}}, {{here}}, {{title}}, {{about}}, {{years}}, {{header}}, {{text}}, {{data}}
+function own(p, i, L) {
+  const root = rootOf(p.path[L]), V = { lang: LANGS[L], root, here: `${root}projects/${p.slug}/`, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[LANGS[L]]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', data: JSON.stringify({ slug: p.slug, lang: LANGS[L], name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: p.path.map((x) => go(root, x)) }).replace(/</g, '\\u003c') };
+  return read(`projects/${p.slug}/index.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in V)) throw new Error(`projects/${p.slug}/index.html: не знаю {{${k}}}`); return V[k]; });
+}
+
+posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => M[x]).filter(Boolean); if (f.length) p.files = f; } });
+posts.forEach((p, i) => add(p.path, post(posts, i, site)));
+add('blog', post(posts, posts.length - 1, site, true));
+for (const l of ['ru', 'lv']) put(`${l}/blog/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../blog/"><meta name="robots" content="noindex"><a href="../../blog/">Blog</a>`);
+put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, p.text.length])));
+put('blog/texts.json', JSON.stringify(posts.map((p) => p.text)));
+put('blog/words.js', words());
+
+// файлы как есть
+const files = (d, ok = () => true) => existsSync(d) && cpSync(d, join(OUT, d), { recursive: true, filter: (f) => statSync(f).isDirectory() || ok(f) });
+files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('.json')); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/index\.html$/.test(f.replace(/\\/g, '/')));
+for (const f of ['home/home.js', 'about/about.js', 'blog/blog.js']) put(f, read(f));
+put('.nojekyll', '');
+put('404.html', `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0b1315;color:#e7eeec;font:20px/1.5 Georgia,serif}a{color:inherit}</style><body><p>Такой страницы нет. Šādas lapas nav. This page does not exist.</p><p><a id="h" href="/">deviniska.com</a></p><script>// записи раньше открывались и по адресам /ru/… и /lv/…: блог теперь один
+var m=location.pathname.match(/^(.*?)\\/(ru|lv)\\/([^/]+)\\/?$/),b=location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/':'/';document.getElementById('h').href=b;if(m){var u=m[1]+'/'+m[3]+'/';fetch(u,{method:'HEAD'}).then(function(r){if(r.ok)location.replace(u)})}</script></body></html>`);
+put('robots.txt', site.noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+if (!site.noindex) put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages.keys()].map((p) => `<url><loc>${site.url}/${p ? p + '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log(`Готово: страниц ${pages.size}, проектов ${P.length}, записей ${posts.length}`);

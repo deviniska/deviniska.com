@@ -1,0 +1,582 @@
+[
+ {
+  "n": 1,
+  "slug": "kocha-kinoko",
+  "show": true,
+  "name": [
+   "Kōcha Kinoko",
+   "Kōcha Kinoko",
+   "Kōcha Kinoko"
+  ],
+  "genre": [
+   "Инсталляция, перформанс",
+   "Instalācija, performance",
+   "Installation, performance"
+  ],
+  "start": "2025-02",
+  "end": "now",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Эксперимент по созданию искусственного мицелия. Реализуя сигнальный и транспортный функционал в латуни и чугуне, мы превращаем изолированные культуры в единый организм.",
+   "Kvazibioloģisks eksperiments mākslīgā micēlija radīšanai. Implementējot signālu un transporta funkcijas, atsevišķas tējas sēnes tiek apvienotas vienotā organismā.",
+   "A quasi-biological experiment synthesizing an artificial mycelium for isolated SCOBY cultures. Individual samples are integrated into a unified organism."
+  ],
+  "path": [
+   "ru/kocha-kinoko",
+   "lv/koca-kinoko",
+   "kocha-kinoko"
+  ]
+ },
+ {
+  "n": 2,
+  "slug": "withheld",
+  "show": true,
+  "name": [
+   "Утаённое",
+   "Noklusēts",
+   "Withheld"
+  ],
+  "genre": [
+   "Инсталляция",
+   "Instalācija",
+   "Installation"
+  ],
+  "start": "2025-10",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Мне надо прожить вслух мою историю. И эта история опять меня съест. А значит, её нужно выпускать в контролируемом пространстве.",
+   "Man ir jāizdzīvo savs stāsts skaļi. Un šis stāsts mani atkal aprīs. Tas nozīmē, ka tas ir jāizlaiž kontrolētā telpā.",
+   "I need to tell my story aloud. And it will devour me again. Which means it must be released into a controlled space."
+  ],
+  "path": [
+   "ru/utaennoe",
+   "lv/noklusets",
+   "withheld"
+  ]
+ },
+ {
+  "n": 3,
+  "slug": "grmzk-1",
+  "show": true,
+  "name": [
+   "GRMZK-1",
+   "GRMZK-1",
+   "GRMZK-1"
+  ],
+  "genre": [
+   "Инсталляция",
+   "Instalācija",
+   "Installation"
+  ],
+  "start": "2025-07",
+  "end": "now",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Не изученная ферритовая форма жизни, явно реагирующая на присутствие человека. Буквально это железное сердце, которому нужно ваше.",
+   "Vēl neizpētīta ferīta dzīvības forma, kas acīmredzami reaģē uz cilvēka klātbūtni. Burtiski tā ir dzelzs sirds, kurai vajadzīga jūsējā.",
+   "A still unstudied ferritic life form that visibly responds to human presence. Put plainly: this is an iron heart that needs yours."
+  ],
+  "path": [
+   "ru/grmzk-1",
+   "lv/grmzk-1",
+   "grmzk-1"
+  ]
+ },
+ {
+  "n": 4,
+  "slug": "grmzk-atlas",
+  "show": true,
+  "name": [
+   "GRMZK Atlas",
+   "GRMZK Atlants",
+   "GRMZK Atlas"
+  ],
+  "genre": [
+   "Карта",
+   "Karte",
+   "Map"
+  ],
+  "start": "2026-11",
+  "end": "now",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Другие элементы сети, найденные по всему миру.",
+   "Citi tīkla elementi, atrasti visā pasaulē.",
+   "Other elements of the network, found around the world."
+  ],
+  "path": [
+   "ru/grmzk-atlas",
+   "lv/grmzk-atlants",
+   "grmzk-atlas"
+  ]
+ },
+ {
+  "n": 5,
+  "slug": "le-pendu",
+  "show": true,
+  "name": [
+   "Le Pendu",
+   "Le Pendu",
+   "Le Pendu"
+  ],
+  "genre": [
+   "Перформанс",
+   "Performance",
+   "Performance"
+  ],
+  "start": "2015-05",
+  "end": "2019-05",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Перформативная трилогия, исследующая взаимодействие автора и зрителей через произведение.",
+   "Performatīva triloģija par mijiedarbību starp autoru, viņa radīto darbu un auditoriju.",
+   "A performative trilogy exploring the interactions between the author, his creation and the audience."
+  ],
+  "path": [
+   "ru/lependu-viselnik",
+   "lv/lependu-pakartais",
+   "lependu"
+  ]
+ },
+ {
+  "n": 6,
+  "slug": "memory-crater",
+  "show": true,
+  "name": [
+   "Кратер Памяти",
+   "Atmiņu Krāteris",
+   "Memory Crater"
+  ],
+  "genre": [
+   "Инсталляция, перформанс",
+   "Instalācija, performance",
+   "Installation, performance"
+  ],
+  "start": "2022-08",
+  "end": "2024-01",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Всё дело в том, что я вижу. Замечаю. Запоминаю. И даже если не вижу, то додумываю, придумываю, помню. Например, о тебе.",
+   "Lieta tāda, ka es redzu. Pamanu. Iegaumēju. Un pat ja neredzu, tad izdomāju, piedomāju, atceros. Piemēram, par tevi.",
+   "The thing is that I see things. And people. And remember them. And even if I don’t know them, I think things. About you, for example."
+  ],
+  "path": [
+   "ru/krater-pamyati",
+   "lv/atminu-krateris",
+   "memory-crater"
+  ]
+ },
+ {
+  "n": 7,
+  "slug": "le-pendu-book",
+  "show": true,
+  "name": [
+   "Le Pendu. Книга",
+   "Le Pendu. Grāmata",
+   "Le Pendu Book"
+  ],
+  "genre": [
+   "Книга",
+   "Grāmata",
+   "Book"
+  ],
+  "start": "2017-05",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Автор документирует реакцию зрителей на перформанс и противопоставляет ей собственный творческий процесс.",
+   "Grāmata pēta mijiedarbības brīdi ar skatītāju, pretstatot māksliniecisko pašapzināšanās procesu un artikulētu auditorijas reakciju.",
+   "The book explores the moment of interaction with the viewer, contrasting the artistic process of self-acknowledgment with the reaction of the audience."
+  ],
+  "path": [
+   "ru/le-pendu-kniga",
+   "lv/le-pendu-gramata",
+   "le-pendu-book"
+  ]
+ },
+ {
+  "n": 8,
+  "slug": "nothing-to-be-afraid-of",
+  "show": true,
+  "name": [
+   "Как будто бы нам нечего бояться",
+   "It kā mums nebūtu no kā bīties",
+   "As If We Had Nothing To Be Afraid Of"
+  ],
+  "genre": [
+   "Выставка с Зоей Голубевой",
+   "Izstāde kopā ar Zoju Golubevu",
+   "Exhibition with Zoya Golubeva"
+  ],
+  "start": "2026-01",
+  "end": "2026-04",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Мы договорились, что наша выставка о встрече. Ладонями вверх. С широко закрытыми от страха и удовольствия глазами.",
+   "Mēs vienojāmies, ka mūsu izstāde ir par satikšanos. Plaukstām augšup. Ar acīm, kas plaši aizvērtas bailēs un baudā.",
+   "We agreed that this exhibition is about a meeting. Palms turned upward. Eyes closed tight, in fear and in pleasure."
+  ],
+  "path": [
+   "ru/kak-budto-by-nam-nechego-boyatsya",
+   "lv/it-ka-mums-nebutu-no-ka-bities",
+   "as-if-we-had-nothing-to-be-afraid-of"
+  ]
+ },
+ {
+  "n": 9,
+  "slug": "nave-juras-mala",
+  "show": true,
+  "name": [
+   "Nāve jūras malā",
+   "Nāve jūras malā",
+   "Nāve jūras malā"
+  ],
+  "genre": [
+   "Музыкальное видео",
+   "Mūzikas video",
+   "Music video"
+  ],
+  "start": "2014-09",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Режиссура, съёмка, монтаж: Денис Эвин. Исполняет Ansamblis Manta, музыка: Edgars Šubrovskis, слова: Klāvs Elsbergs.",
+   "Režija, kamera, montāža: Deniss Evins. Izpilda Ansamblis Manta, mūzika: Edgars Šubrovskis, vārdi: Klāvs Elsbergs.",
+   "Directing, camera, editing: Denis Evin. Performed by Ansamblis Manta, music by Edgars Šubrovskis, lyrics by Klāvs Elsbergs."
+  ],
+  "path": [
+   "ru/nave-juras-mala",
+   "lv/nave-juras-mala",
+   "nave-juras-mala"
+  ]
+ },
+ {
+  "n": 10,
+  "slug": "urban-aliens",
+  "show": true,
+  "name": [
+   "Urban Aliens",
+   "Urban Aliens",
+   "Urban Aliens"
+  ],
+  "genre": [
+   "Инсталляция с Зоей Голубевой",
+   "Instalācija kopā ar Zoju Golubevu",
+   "Installation with Zoya Golubeva"
+  ],
+  "start": "2025-05",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Растения, стекло, переработанные радиолампы и пластик, компьютерные компоненты, LED.",
+   "Augi, stikls, pārstrādātas termioniskās lampas un plastmasa, datoru komponentes, LED.",
+   "Plants, glass, recycled thermionic tubes and plastic, computer components, LED."
+  ],
+  "path": [
+   "ru/urban-aliens",
+   "lv/urban-aliens",
+   "urban-aliens"
+  ]
+ },
+ {
+  "n": 11,
+  "slug": "aizsargkrems",
+  "show": true,
+  "name": [
+   "Aizsargkrēms",
+   "Aizsargkrēms",
+   "Aizsargkrēms"
+  ],
+  "genre": [
+   "Музыкальное видео",
+   "Mūzikas video",
+   "Music video"
+  ],
+  "start": "2014-06",
+  "end": "2014-12",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Режиссура, съёмка, монтаж: Денис Эвин. Музыка: Vadik Squarez, голоса: Edgars Gramsts, Justīne Šteina.",
+   "Režija, kamera, montāža: Deniss Evins. Mūzika: Vadik Squarez, balsis: Edgars Gramsts, Justīne Šteina.",
+   "Directing, camera, editing: Denis Evin. Music by Vadik Squarez, voice by Edgars Gramsts, Justīne Šteina."
+  ],
+  "path": [
+   "ru/aizsargkrems",
+   "lv/aizsargkrems",
+   "aizsargkrems"
+  ]
+ },
+ {
+  "n": 12,
+  "slug": "spotlight",
+  "show": true,
+  "name": [
+   "Spotlight",
+   "Spotlight",
+   "Spotlight"
+  ],
+  "genre": [
+   "Инсталляция",
+   "Instalācija",
+   "Installation"
+  ],
+  "start": "2026-01",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Быть увиденным. Примерно на минуту. Зажмуриться. И остаться в живых.",
+   "Tikt ieraudzītam. Aptuveni uz minūti. Aizžmiegt acis. Un palikt dzīvam.",
+   "To be seen. Perhaps for one minute. To close eyes. And to survive."
+  ],
+  "path": [
+   "ru/spotlight",
+   "lv/spotlight",
+   "spotlight"
+  ]
+ },
+ {
+  "n": 13,
+  "slug": "27",
+  "show": true,
+  "name": [
+   "27",
+   "27",
+   "27"
+  ],
+  "genre": [
+   "Видеоспектакль",
+   "Videoizrāde",
+   "Video play"
+  ],
+  "start": "2021-05",
+  "end": "2022-10",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Театральная постановка, получившая неожиданное продолжение на экране, в ответ на ограничения публичных встреч во время пандемии Covid-19.",
+   "Teātra iestudējums, kas saņēma negaidītu turpinājumu digitālajā ekrānā, reaģējot uz pulcēšanās ierobežojumiem Covid-19 pandēmijas laikā.",
+   "A theatrical production that received an unexpected continuation on screen, in response to restrictions on public gatherings during the Covid-19 pandemic."
+  ],
+  "path": [
+   "ru/27",
+   "lv/27",
+   "27"
+  ]
+ },
+ {
+  "n": 14,
+  "slug": "mox",
+  "show": true,
+  "name": [
+   "Мох",
+   "Mox",
+   "Mox"
+  ],
+  "genre": [
+   "Музыкальное видео",
+   "Mūzikas video",
+   "Music video"
+  ],
+  "start": "2017-07",
+  "end": "2020",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Серия видео на музыку Антона Кривули. Отметка времени моего подсознания.",
+   "Videodarbu sērija ar Antona Krivuļas mūziku. Manas zemapziņas laika zīmogs.",
+   "A series of videos to the music of Anton Krivulya. A kind of timestamp of my subconscious."
+  ],
+  "path": [
+   "ru/moh",
+   "lv/mox",
+   "mox"
+  ]
+ },
+ {
+  "n": 15,
+  "slug": "banana-theory",
+  "show": true,
+  "name": [
+   "The Banana Theory",
+   "The Banana Theory",
+   "The Banana Theory"
+  ],
+  "genre": [
+   "Короткий фильм",
+   "Īsfilma",
+   "Short film"
+  ],
+  "start": "2016-07",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Режиссура, съёмка, монтаж: Денис Эвин. Голос за кадром: Julia Ruiz, музыка: Angelo Badalamenti.",
+   "Režija, kamera, montāža: Deniss Evins. Aizkadra balss: Julia Ruiz, mūzika: Angelo Badalamenti.",
+   "Directing, camera, editing: Denis Evin. Voiceover by Julia Ruiz, music by Angelo Badalamenti."
+  ],
+  "path": [
+   "ru/banana-theory-ru",
+   "lv/the-banana-theory",
+   "the-banana-theory"
+  ]
+ },
+ {
+  "n": 16,
+  "slug": "parental-bingo",
+  "show": true,
+  "name": [
+   "Родительское бинго",
+   "Vecāku bingo",
+   "Parental Bingo"
+  ],
+  "genre": [
+   "Игра",
+   "Spēle",
+   "Game"
+  ],
+  "start": "2020-02",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Сто пятьдесят фраз, которые мы слышали в детстве или уже сами говорим своим детям. «Закрой рот и ешь».",
+   "Ap simt piecdesmit frāžu, ko dzirdējām bērnībā vai jau paši sakām saviem bērniem. «Aizver muti un ēd.»",
+   "One hundred and fifty phrases we heard in childhood or already say to our own children. “Shut your mouth and eat.”"
+  ],
+  "path": [
+   "ru/roditelskoe-bingo",
+   "lv/vecaku-bingo",
+   "parental-bingo"
+  ]
+ },
+ {
+  "n": 17,
+  "slug": "kino",
+  "show": true,
+  "name": [
+   "Кино",
+   "Kino",
+   "Kino"
+  ],
+  "genre": [
+   "Музыкальное видео",
+   "Mūzikas video",
+   "Music video"
+  ],
+  "start": "2018-12",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Режиссура и монтаж: Денис Эвин. Текст и исполнение: АК, музыка: Nemaier. Кадры из фильмов Владимира Кобрина.",
+   "Režija un montāža: Deniss Evins. Teksts un izpildījums: AK, mūzika: Nemaier. Kadri no Vladimira Kobrina filmām.",
+   "Directing, editing: Denis Evin. Lyrics and performed by AK, music by Nemaier. Footage from Vladimir Kobrin’s films."
+  ],
+  "path": [
+   "ru/kino",
+   "lv/kino",
+   "kino"
+  ]
+ },
+ {
+  "n": 18,
+  "slug": "you-control-nothing",
+  "show": true,
+  "name": [
+   "You Control Nothing",
+   "You Control Nothing",
+   "You Control Nothing"
+  ],
+  "genre": [
+   "Интерактивная инсталляция",
+   "Interaktīva instalācija",
+   "Interactive installation"
+  ],
+  "start": "2017-07",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Зрителю давалась возможность ощутить полную беспомощность, несмотря на видимость управления событиями на карте мира.",
+   "Skatītājam tika dota iespēja sajusties pilnīgi bezpalīdzīgam, neskatoties uz ilūziju par kontroli pār notiekošo pasaules kartē.",
+   "The viewer was given the opportunity to feel completely helpless, despite the illusion of control over what happens on the map of the world."
+  ],
+  "path": [
+   "ru/you-control-nothing",
+   "lv/you-control-nothing",
+   "you-control-nothing"
+  ]
+ },
+ {
+  "n": 19,
+  "slug": "slovo",
+  "show": true,
+  "name": [
+   "Слово",
+   "Vārds",
+   "The Word"
+  ],
+  "genre": [
+   "Стрит-арт, поэзия",
+   "Ielu māksla, dzeja",
+   "Street art, poetry"
+  ],
+  "start": "2017-08",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Текст стихотворения, нанесённый на бетонные плиты морского мола, стирается под действием волн, реализуя заложенный в него смысл.",
+   "Dzejoļa teksts, uzklāts uz jūras mola betona plāksnēm, tiek viļņu izdzēsts, tādējādi piepildot tajā ietverto nozīmi.",
+   "The text of a poem, applied to the concrete slabs of a sea pier, is erased by the waves, thus fulfilling the meaning embedded in it."
+  ],
+  "path": [
+   "ru/slovo",
+   "lv/slovo",
+   "slovo"
+  ]
+ },
+ {
+  "n": 20,
+  "slug": "metamodernism",
+  "show": true,
+  "name": [
+   "Манифест метамодернизма",
+   "Metamodernisma manifests",
+   "The Metamodernist Manifesto"
+  ],
+  "genre": [
+   "Перформанс",
+   "Performance",
+   "Performance"
+  ],
+  "start": "2021-03",
+  "end": "",
+  "mine": null,
+  "others": null,
+  "about": [
+   "Чтение манифеста в формате диалога. Мы пытались сохранить пространство искренности, как с собой, так и с другим.",
+   "Manifesta lasījums dialoga formātā. Mēs centāmies saglabāt sirsnības telpu gan ar sevi, gan ar otro.",
+   "A reading of the manifesto in the format of a dialogue. We tried to maintain a space of sincerity, both with ourselves and with the Other."
+  ],
+  "path": [
+   "ru/metamodernizm",
+   "lv/metamodernism",
+   "metamodernism"
+  ]
+ }
+]
