@@ -8,7 +8,7 @@
   // o: items [{date, size, label: [строка, строка]}], from, to, look: 'blog' | 'projects', hover(i), pick(i), year(y), name
   window.Field = function (box, o) {
     const T = this, items = o.items.map((q) => { const [y, d] = dayOf(q.date); return { y, d, size: q.size, label: q.label, waves: q.waves }; });
-    let g = null, cur = o.cur ?? -1, over = -1, lit = null, year = 0;
+    const pn = box.closest('.pn'), look = o.look; let g = null, cur = o.cur ?? -1, over = -1, lit = null, year = 0, water = null;
     box.textContent = '';
     const svg = el(box, 'svg', { role: 'img', 'aria-label': o.name });
     const waves = el(svg, 'g', { fill: 'none', stroke: o.look === 'blog' ? '#ffffff' : '#e7eeec' });
@@ -36,19 +36,20 @@
       }
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       years.forEach((b, k) => { b.style.top = (g.pad + g.step * (k - .5)).toFixed(1) + 'px'; b.style.height = g.step.toFixed(1) + 'px'; b.classList.toggle('sm', g.step < 20); });
-      draw();
+      draw(); flood();
     }
     const path = (L) => L.map((i) => ring(...g.c[i])).join('');
     function draw() {
       if (!g) return;
-      const all = items.map((_, i) => i), show = cur >= 0 && !(lit && T.listing);
-      base.setAttribute('d', path(o.look === 'blog' ? all : all.filter((i) => i !== cur)));
+      const all = items.map((_, i) => i), show = cur >= 0 && !(lit && T.listing), wet = !!water;
+      base.setAttribute('d', wet && look !== 'blog' ? '' : path(look === 'blog' ? all : all.filter((i) => i !== cur)));
       if (o.look === 'blog') base.setAttribute('stroke-opacity', lit ? .2 : .55);
       found.setAttribute('d', lit ? path(lit) : '');
-      now.setAttribute('d', show ? ring(g.c[cur][0], g.c[cur][1], g.c[cur][2] + (o.look === 'blog' ? 1 : 0)) : '');
+      now.setAttribute('d', show && !(wet && look !== 'blog') ? ring(g.c[cur][0], g.c[cur][1], g.c[cur][2] + (o.look === 'blog' ? 1 : 0)) : '');
       hov.setAttribute('d', o.look === 'blog' && over >= 0 ? ring(g.c[over][0], g.c[over][1], g.c[over][2] + 1) : '');
       waves.textContent = '';
-      if (show) { const [x, y, r] = g.c[cur], n = items[cur].waves ?? 2, L = o.look === 'blog' ? [[r + 10, .42], [r + 21, .2]] : Array.from({ length: n }, (_, k) => [r + g.u * .2 * (k + 1), Math.max(.12, .5 - .055 * k)]); L.forEach(([q, a]) => el(waves, 'circle', { class: 'rp', cx: x, cy: y, r: q.toFixed(1), 'stroke-opacity': a })); }
+      if (wet && look !== 'blog') g.c.forEach(([x, y, r], i) => el(waves, 'circle', { cx: x, cy: y, r: (i === cur ? 3.2 : 1.9) + r * .04, fill: i === cur ? '#fff' : '#a9c7c5', stroke: 'none' }));
+      if (show && !wet) { const [x, y, r] = g.c[cur], n = items[cur].waves ?? 2, L = o.look === 'blog' ? [[r + 10, .42], [r + 21, .2]] : Array.from({ length: n }, (_, k) => [r + g.u * .2 * (k + 1), Math.max(.12, .5 - .055 * k)]); L.forEach(([q, a]) => el(waves, 'circle', { class: 'rp', cx: x, cy: y, r: q.toFixed(1), 'stroke-opacity': a })); }
       years.forEach((b, k) => { if (o.year) b.setAttribute('aria-pressed', o.from + k === year); });
       label();
     }
@@ -63,13 +64,24 @@
       g.c.forEach((c, i) => { const d = Math.hypot(c[0] - x, c[1] - y) + (T.listing && lit && !lit.includes(i) ? 6 : 0); if (d < bd) { bd = d; best = i; } });
       return best >= 0 && bd <= Math.max(max, g.c[best][2] + 3) ? best : -1;
     }
+    // вода под полем: у проектов каждый круг это упавшая капля, в блоге волна идёт от открытой записи
+    const at = () => { const a = pn.getBoundingClientRect(), b = box.getBoundingClientRect(); return [b.left - a.left, b.top - a.top, b.height]; };
+    function flood() {
+      if (!water || !g) return; const [dx, dy] = at(), show = cur >= 0 && !(lit && T.listing);
+      if (look === 'blog') { water.set([show ? { x: dx + g.c[cur][0], y: dy + g.c[cur][1], r: g.c[cur][2] * 1.5 + 26, n: 2.6, a: .8 } : { x: -999, y: -999, r: 10, n: 1, a: 0 }]); return; }
+      const k = Math.min(1, g.u / 46), order = items.map((q, i) => [q.y * 400 + q.d, i]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);
+      water.set(items.map((q, i) => ({ x: dx + g.c[i][0], y: dy + g.c[i][1], r: (16 + q.size * 6.2) * k, n: 1.5 + q.size * .24 + (i * 37 % 10) * .07 + (q.waves || 0) * .22, a: .5 + q.size * .045, on: i === cur, wait: order.indexOf(i) * .13 })));
+    }
+    if (window.Water && pn) { water = Water(pn, { place: flood, lost: () => { water = null; draw(); }, calm: () => { const [, y, h] = at(); return [innerWidth < 820 ? y : 64, y + h + 10, .3, look === 'blog' ? .5 : .22]; } }); if (g) { draw(); flood(); } }
+    const splash = (i, a) => { if (!water || !g) return; const [dx, dy] = at(), c = g.c[i]; water.drop(dx + c[0], dy + c[1], a, look === 'blog' ? 90 : 110 + c[2] * 3); };
+
     const mouse = () => matchMedia('(hover: hover)').matches;
-    box.addEventListener('mousemove', (e) => { if (!mouse()) return; const i = e.target.closest('button') ? -1 : near(e, o.look === 'blog' ? 14 : 10); svg.classList.toggle('hit', i >= 0); if (i === over) return; over = i; draw(); if (o.hover) o.hover(i); });
+    box.addEventListener('mousemove', (e) => { if (!mouse()) return; const i = e.target.closest('button') ? -1 : near(e, o.look === 'blog' ? 14 : 10); svg.classList.toggle('hit', i >= 0); if (i === over) return; over = i; if (i >= 0 && look !== 'blog') splash(i, .85); draw(); if (o.hover) o.hover(i); });
     box.addEventListener('mouseleave', () => { if (over < 0) return; over = -1; draw(); if (o.hover) o.hover(-1); });
     svg.addEventListener('click', (e) => { const i = near(e, mouse() ? (o.look === 'blog' ? 20 : 10) : (o.look === 'blog' ? 34 : 26)); if (i >= 0) o.pick(i, !mouse()); });
     T.listing = false;
-    T.set = (i) => { if (cur === i) return; cur = i; draw(); };
-    T.light = (L, y, listing) => { lit = L; year = y || 0; T.listing = !!listing; draw(); };
+    T.set = (i, quiet) => { if (cur === i) return; cur = i; draw(); flood(); if (i >= 0 && !quiet && over !== i) splash(i, look === 'blog' ? .8 : .7); };
+    T.light = (L, y, listing) => { lit = L; year = y || 0; T.listing = !!listing; draw(); flood(); };
     new ResizeObserver(measure).observe(box); measure();
   };
 })();

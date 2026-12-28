@@ -26,7 +26,7 @@ ${p.elsewhere ? `<p><a href="${site.url}/${p.path[L]}">${W.soon[L]}</a></p>` : '
 ${pics.length ? `<div class="pics">\n${pics.map((m) => photo(m, L, p, root)).join('\n')}\n</div>` : ''}
 ${t.links.length ? `<h2 class="vh">${W.links[L]}</h2><ul class="lk">${t.links.map((u) => `<li><a href="${esc(u)}">${esc(label(u))}</a></li>`).join('')}</ul>` : ''}
 </article>`;
-  return page({ L, root, site, cls: 'read', title: p.name[L], desc: p.about[L], image: `${site.url}/${p.cover}`, paths: p.path, data: fieldData(P, L, root, p.slug, now), scripts: ['shared/field.js', 'home/home.js'], body: `<div class="sp">
+  return page({ L, root, site, cls: 'read', title: p.name[L], desc: p.about[L], image: `${site.url}/${p.cover}`, paths: p.path, data: fieldData(P, L, root, p.slug, now), scripts: ['shared/water.js', 'shared/field.js', 'home/home.js'], body: `<div class="sp">
 <section class="pn" aria-label="${W.allProjects[L]}">
 ${header({ L, root, cur: 'projects' })}
 ${panel(P, L, p.slug)}

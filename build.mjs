@@ -24,12 +24,14 @@ const texts = json('data/texts.json'), media = json('data/media.json'), M = json
 const span = (a, b, L) => { const y = a.slice(0, 4), z = b.slice(0, 4); return b === 'now' ? `${W.since[L]} ${y}` : z && z !== y ? `${y}–${z}` : y; };
 const last = (p) => p.end === 'now' ? '9999' : ((d) => d.length === 4 ? d + '-12' : d.slice(0, 7))(p.end || p.start);
 const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).map((m) => ({ ...m, file: M[m.src] || m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
+// ширина круга: «Резонанс мой» из таблицы, а пока он пуст, объём страницы (текст и фотографии), как в блоге
+const bulk = (p) => (p.text?.ru?.text.length || 0) + 350 * p.media.length, most = Math.max(...P.map(bulk));
+P.forEach((p) => { p.size = p.mine || (p.elsewhere || p.own ? 8 : Math.round(20 * (1.5 + 8.5 * Math.sqrt(bulk(p) / most))) / 20); });
 P.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0) * (site.order === 'old' ? -1 : 1) || (b.mine || 0) - (a.mine || 0) || (b.others || 0) - (a.others || 0) || a.n - b.n);
 
 for (const L of [0, 1, 2]) {
   add(HOME[L], home(P, L, site, now));
-  const Y = posts.reduce((c, p) => { c[p.date.slice(0, 4)] = (c[p.date.slice(0, 4)] || 0) + 1; return c; }, {});
-  add(ABOUT[L], about(json('data/about.json'), L, site, Array.from({ length: now - +posts[0].date.slice(0, 4) + 1 }, (_, i) => Y[now - i] || 0), posts.find((p) => p.path === site.keyPost)?.path));
+  add(ABOUT[L], about(json('data/about.json'), L, site, posts.find((p) => p.path === site.keyPost)?.path));
   P.forEach((p, i) => add(p.path[L], p.own ? own(p, i, L) : project(p, i, P, L, site, now)));
 }
 // своя страница проекта: любой html, в котором доступны {{lang}}, {{root}}, {{here}}, {{title}}, {{about}}, {{years}}, {{header}}, {{text}}, {{data}}

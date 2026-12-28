@@ -10,6 +10,7 @@ export const W = {
   allProjects: ['Все проекты', 'Visi projekti', 'All projects'],
   since: ['с', 'kopš', 'since'],
   how: ['Строка это год, круг это проект.', 'Rinda ir gads, aplis ir projekts.', 'A row is a year, a circle is a project.'],
+  howBulk: ['Больше материала, шире круг.', 'Vairāk materiāla, platāks aplis.', 'More material, wider circle.'],
   howMine: ['Шире круг, важнее мне.', 'Platāks aplis, svarīgāks man.', 'Wider circle, matters more to me.'],
   howOthers: ['Больше волн, важнее другим.', 'Vairāk viļņu, svarīgāks citiem.', 'More waves, matters more to others.'],
   mapProjects: ['Все проекты: строка это год, круг это проект', 'Visi projekti: rinda ir gads, aplis ir projekts', 'All projects: a row is a year, a circle is a project'],

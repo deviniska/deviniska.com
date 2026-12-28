@@ -32,6 +32,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .l2{display:none}
 .l2 a{color:var(--soft-dark)}.l2 a[aria-current]{color:var(--on-dark)}
 
+/* вода */
+.water{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wet>:not(.water){position:relative}
+.wet>.vh{position:absolute}
+.wet .hw span{background:none}
+
 /* поле с кругами */
 .fl{position:relative;flex:1;min-height:0;min-width:0;margin-top:14px}
 .fl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;cursor:default}
@@ -117,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 /* об авторе */
 .about .pn{overflow:hidden}
-.about .rings{position:absolute;inset:0;width:100%;height:100%}
+.about .pn{cursor:default}
 .about .hd{position:relative}
 .mx{position:relative;margin:auto 0;padding:18px 0 58px}
 .mx img{display:block;width:min(100%,100vh - 170px);height:auto;aspect-ratio:1;margin:0 auto;object-fit:cover}
@@ -134,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 @media(max-width:819px){
 body{background:var(--light)}
 .sp{display:block}
-.pn{position:static;height:auto;min-height:0;padding:8px clamp(16px,4vw,40px) 16px}
+.pn{position:relative;height:auto;min-height:0;padding:8px clamp(16px,4vw,40px) 16px}
 .sh,.read .sh,.about .sh,.blogHome .sh{min-height:0;padding:26px clamp(16px,4vw,40px) 60px}
 .hv{gap:0 18px}
 .l1{display:none}
