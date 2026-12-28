@@ -18,8 +18,10 @@ export function tidy(s) {
 export function article(p, i, root) {
   const pics = (p.files || []).map((f, k) => `<figure class="ph">${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 819px) 92vw, 44vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
   const lead = plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 260);
+  // теги нажимаются и показывают все записи с таким же тегом, музыка просто написана: её находит поиск
+  const marks = (p.tags || []).map((x) => `<a class="tag" href="${root}blog/?t=${encodeURIComponent(x)}" data-tag="${esc(x)}">${esc(x)}</a>`).join('') + (p.music ? `<span class="mus"><span class="vh" data-t="music">${BLOG.music[0]}</span><span aria-hidden="true">♪</span> ${esc(p.music)}</span>` : '');
   return `<article class="art" lang="ru" data-i="${i}">
-<p class="dt"><time datetime="${p.date}">${day(p.date, 0)}</time></p>
+<p class="dt"><time datetime="${p.date}">${day(p.date, 0)}</time>${marks}</p>
 <h1>${p.title ? text(p.title) : BLOG.untitled[0]}</h1>
 <p class="lead">${text(lead)}</p>
 <div class="btns"><a href="${go(root, p.path)}">${t('read')}</a></div>

@@ -5,7 +5,7 @@
   const get = (k) => { try { return localStorage[k]; } catch (e) { return ''; } }, put = (k, v) => { try { localStorage[k] = v; } catch (e) {} };
   $$('a[href],link[rel=icon]').forEach((a) => { a.href = a.href; });
   const I = await (await fetch(ROOT + 'blog/index.json' + document.body.dataset.v)).json(), N = I.length, byPath = new Map(I.map((p, i) => [p[0], i]));
-  let tr = +get('blogTr') || 0, texts = null, index = null, cur = +$('.art').dataset.i, q = '', y = 0, listing = false, M = null, shown = 60, job = 0;
+  let tr = +get('blogTr') || 0, texts = null, index = null, cur = +$('.art').dataset.i, q = '', y = 0, tag = '', listing = false, M = null, shown = 60, job = 0;
   const site = { lv: 1, en: 2 }[get('lang')] || 0, L = () => tr || site, T = (k) => W[k][L()];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const day = (iso, l = L()) => { const [a, m, d] = iso.split('-').map(Number); return l === 1 ? `${a}. gada ${d}. ${MON[1][m - 1]}` : `${d} ${MON[l][m - 1]} ${a}`; };
@@ -15,26 +15,28 @@
   const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
   const stem = (w) => { if (!/^[а-я]{5,}$/.test(w)) return w; const a = w.replace(/[аеиоуыэюяйь]{1,2}$/, ''), b = w.replace(/[аеиоуыэюяйь]$/, ''); return a.length > 3 ? a : b.length > 3 ? b : w; };
   const words = (s) => norm(s).split(/[\s,.;:!?«»"]+/).filter(Boolean).map(stem).map((x) => new RegExp('(^|[^\\p{L}\\d])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u'));
-  async function load() { if (texts) return; texts = await (await fetch(ROOT + 'blog/texts.json' + document.body.dataset.v)).json(); index = I.map((p, i) => norm(day(p[1], 0) + '\n' + p[2] + '\n' + texts[i])); }
-  function match() { const w = words(q); if (!w.length && !y) return null; const m = []; for (let i = 0; i < N; i++) if ((!y || I[i][1].startsWith(y + '-')) && w.every((r) => r.test(index ? index[i] : norm(I[i][2])))) m.push(i); return m; }
+  async function load() { if (texts) return; texts = await (await fetch(ROOT + 'blog/texts.json' + document.body.dataset.v)).json(); index = I.map((p, i) => norm([day(p[1], 0), p[2], ...(p[4] || []), p[5] || '', texts[i]].join('\n'))); }
+  function match() { const w = words(q); if (!w.length && !y && !tag) return null; const m = []; for (let i = 0; i < N; i++) if ((!y || I[i][1].startsWith(y + '-')) && (!tag || (I[i][4] || []).includes(tag)) && w.every((r) => r.test(index ? index[i] : norm(I[i][2])))) m.push(i); return m; }
   function snip(i) {
-    const src = (texts ? texts[i] : '').replace(/\s+/g, ' '), low = norm(src); let at = -1, len = 0;
-    for (const r of words(q)) { const k = r.exec(low); if (k) { at = k.index + k[1].length; len = k[0].length - k[1].length; break; } }
+    let src = (texts ? texts[i] : '').replace(/\s+/g, ' '), at = -1, len = 0;
+    const look = (s) => { for (const r of words(q)) { const k = r.exec(norm(s)); if (k) { at = k.index + k[1].length; len = k[0].length - k[1].length; src = s; return true; } } return false; };
+    look(src) || (I[i][5] && look('♪ ' + I[i][5])); // слово могло найтись в музыке, а не в тексте
     if (at < 0) return [src.length > 130 ? src.slice(0, 130).replace(/\s\S*$/, '') + '…' : src, '', ''];
     while (at + len < src.length && /[\p{L}\d]/u.test(src[at + len])) len++;
     const a = Math.max(0, at - 58), z = Math.min(src.length, at + len + 72); let pre = src.slice(a, at), post = src.slice(at + len, z);
     if (a > 0) pre = '…' + pre.replace(/^\S*\s/, ''); if (z < src.length) post = post.replace(/\s\S*$/, '') + '…'; return [pre, src.slice(at, at + len), post];
   }
 
-  // адрес страницы и есть состояние: /blog/, /blog/?q=лодка, /blog/?y=2016, /запись/
-  const url = (o) => o.i !== undefined ? ROOT + I[o.i][0] + '/' : ROOT + 'blog/' + (o.q ? '?q=' + encodeURIComponent(o.q) : '') + (o.y ? (o.q ? '&' : '?') + 'y=' + o.y : '');
+  // адрес страницы и есть состояние: /blog/, /blog/?q=лодка, /blog/?y=2016, /blog/?t=photo, /запись/
+  const url = (o) => o.i !== undefined ? ROOT + I[o.i][0] + '/' : ROOT + ('blog/?' + [o.q && 'q=' + encodeURIComponent(o.q), o.t && 't=' + encodeURIComponent(o.t), o.y && 'y=' + o.y].filter(Boolean).join('&')).replace(/\?$/, '');
+  const now = () => ({ ...(q && { q }), ...(tag && { t: tag }), ...(y && { y }) });
   const to = (u, state, replace) => { history[replace ? 'replaceState' : 'pushState'](state || {}, '', u); return apply(true); };
   const list = () => (M && !listing ? M : null);
-  const open = (i) => { const m = list() || (listing ? M : null), keep = m && m.includes(i) ? { q, y } : {}; return document.body.classList.contains('blogHome') && phone() && !listing ? to(url(keep), { ...keep, i }, true) : to(url({ i }), keep); };
+  const open = (i) => { const m = list() || (listing ? M : null), keep = m && m.includes(i) ? now() : {}; return document.body.classList.contains('blogHome') && phone() && !listing ? to(url(keep), { ...keep, i }, true) : to(url({ i }), keep); };
   const step = (k) => { const m = list(), n = m ? m[m.indexOf(cur) + k] : cur + k; if (n >= 0 && n < N) open(n); };
 
-  const f = new Field($('.fl'), { look: 'blog', name: T('map'), cur, from: +I[0][1].slice(0, 4), to: Math.max(new Date().getFullYear(), +I[N - 1][1].slice(0, 4)), items: I.map((p, i) => ({ date: p[1], size: p[3], get label() { return [day(p[1]), name(i)]; } })), pick: (i) => open(i), year: (k) => (y === k && listing ? leave() : to(url({ q, y: k }), {}, listing)) });
-  const leave = () => { q = ''; y = 0; $('.fnd input').value = ''; return to(phone() ? url({}) : url({ i: cur }), phone() ? { i: cur } : {}); };
+  const f = new Field($('.fl'), { look: 'blog', name: T('map'), cur, from: +I[0][1].slice(0, 4), to: Math.max(new Date().getFullYear(), +I[N - 1][1].slice(0, 4)), items: I.map((p, i) => ({ date: p[1], size: p[3], get label() { return [day(p[1]), name(i)]; } })), pick: (i) => open(i), year: (k) => (y === k && listing ? leave() : to(url({ ...now(), y: k }), {}, listing)) });
+  const leave = () => { q = tag = ''; y = 0; $('.fnd input').value = ''; return to(phone() ? url({}) : url({ i: cur }), phone() ? { i: cur } : {}); };
 
   async function show(i) {
     if (+$('.art').dataset.i !== i) {
@@ -60,18 +62,18 @@
     const m = list(), n = m ? m.indexOf(cur) : cur, len = m ? m.length : N;
     $$('.ps').forEach((e) => { const s = `${n + 1} ${T('of')} ${len}`; e.textContent = ''; if (m && e.closest('.nav')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.dataset.do = 'list'; b.textContent = s + T('toList'); e.append(b); } else e.textContent = s; });
     $$('[data-go]').forEach((e) => { const k = e.dataset.go === 'prev' ? -1 : 1, i = m ? m[n + k] : cur + k, ok = i >= 0 && i < N; if (e.tagName === 'BUTTON') e.disabled = !ok; else { e.classList.toggle('off', !ok); if (ok) e.href = url({ i }); else e.removeAttribute('href'); } });
-    const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url({ q, y }) : url({});
+    const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url(now()) : url({});
     document.title = `${listing || document.body.classList.contains('blogHome') ? T('blog') : name(cur)} | ${T('me')}`;
   }
   function rows() {
     const box = $('.ls'); box.textContent = ''; const L2 = [...M].reverse();
     L2.slice(0, shown).forEach((i) => { const a = document.createElement('a'), s = snip(i); a.className = 'fd'; a.href = url({ i }); a.dataset.i = i; const d = document.createElement('small'), b = document.createElement('b'), t = document.createElement('span'), e = document.createElement('em'); d.textContent = day(I[i][1]); b.textContent = name(i); e.textContent = s[1]; t.append(s[0], e, s[2]); a.append(d, b, t); box.append(a); });
     if (L2.length > shown) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.textContent = T('more'); b.onclick = () => { shown += 100; rows(); }; box.append(b); }
-    $('.fc').textContent = M.length ? (y && !q ? y + ': ' : T('found') + ' ') + M.length + (y && q ? ` (${y})` : '') : T('nothing');
+    const where = [tag, y].filter(Boolean).join(', '); $('.fc').textContent = M.length ? (where && !q ? where + ': ' : T('found') + ' ') + M.length + (where && q ? ` (${where})` : '') : T('nothing');
   }
   async function apply(top) {
     const u = new URL(location.href), s = history.state || {}, p = decodeURI(u.href.slice(ROOT.length).split(/[?#]/)[0]).replace(/\/(index\.html)?$/, ''), home = p === 'blog' || !byPath.has(p);
-    q = u.searchParams.get('q') ?? s.q ?? ''; y = +(u.searchParams.get('y') ?? s.y ?? 0); listing = home && (u.searchParams.has('q') || u.searchParams.has('y')) && s.i === undefined && !!(q.trim() || y);
+    q = u.searchParams.get('q') ?? s.q ?? ''; y = +(u.searchParams.get('y') ?? s.y ?? 0); tag = u.searchParams.get('t') ?? s.t ?? ''; listing = home && ['q', 'y', 't'].some((k) => u.searchParams.has(k)) && s.i === undefined && !!(q.trim() || y || tag);
     const i = listing ? cur : home ? s.i ?? N - 1 : byPath.get(p), inp = $('.fnd input'); if (document.activeElement !== inp) inp.value = q; $('.fnd [data-do=clear]').hidden = !inp.value;
     if (q.trim() && !texts) { if (listing) $('.fc').textContent = T('loading'); await load(); if (u.href !== location.href) return; }
     M = match(); if (!listing && !(await show(i))) return;
@@ -82,15 +84,16 @@
   }
 
   document.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; const b = e.target.closest('[data-do],[data-go],[data-tr],.fd'); if (!b) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; const b = e.target.closest('[data-do],[data-go],[data-tr],.fd,.tag'); if (!b) return;
     if (b.dataset.go) { e.preventDefault(); if (!b.classList.contains('off')) step(b.dataset.go === 'prev' ? -1 : 1); }
     else if (b.dataset.tr) { tr = +b.dataset.tr; put('blogTr', tr); if (listing) rows(); say(); }
     else if (b.classList.contains('fd')) { e.preventDefault(); open(+b.dataset.i); }
-    else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url({ q, y }));
-    else if (b.dataset.do === 'back') { e.preventDefault(); const m = list(); m ? to(url({ q, y })) : to(url({}), { i: cur }); }
+    else if (b.classList.contains('tag')) { e.preventDefault(); to(url({ t: b.dataset.tag })); }
+    else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url(now()));
+    else if (b.dataset.do === 'back') { e.preventDefault(); const m = list(); m ? to(url(now())) : to(url({}), { i: cur }); }
   });
   const inp = $('.fnd input'); inp.addEventListener('focus', load, { once: true });
-  inp.addEventListener('input', () => { const v = inp.value; $('.fnd [data-do=clear]').hidden = !v; if (words(v).length || y) to(url({ q: v, y }), {}, listing); else if (listing) leave(); });
+  inp.addEventListener('input', () => { const v = inp.value; $('.fnd [data-do=clear]').hidden = !v; if (words(v).length || y || tag) to(url({ ...now(), q: v }), {}, listing); else if (listing) leave(); });
   $('.fnd').addEventListener('submit', (e) => { e.preventDefault(); inp.blur(); });
   addEventListener('popstate', () => apply());
   apply();

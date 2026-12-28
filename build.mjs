@@ -60,10 +60,12 @@ function own(p, i, L, file = 'index', at = p.path) {
 }
 
 posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => 'media/' + x).filter((x) => there(x, p.path)); if (f.length) p.files = f; } });
+// один и тот же тег с большой и с маленькой буквы это один тег, пишется так, как в первый раз
+const tags = {}; posts.forEach((p) => { if (p.tags) p.tags = [...new Set(p.tags.map((x) => tags[x.toLowerCase()] = tags[x.toLowerCase()] || x))]; });
 posts.forEach((p, i) => add(p.path, post(posts, i, site)));
 add('blog', post(posts, posts.length - 1, site, true));
 for (const l of ['ru', 'lv']) put(`${l}/blog/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../blog/"><meta name="robots" content="noindex"><a href="../../blog/">Blog</a>`);
-put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, plain(p.text).length])));
+put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, plain(p.text).length, ...(p.tags || p.music ? [p.tags || [], p.music || ''] : [])])));
 put('blog/texts.json', JSON.stringify(posts.map((p) => plain(p.text))));
 put('blog/words.js', words());
 

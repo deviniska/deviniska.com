@@ -39,6 +39,7 @@ export const BLOG = {
   of: ['из', 'no', 'of'],
   toList: [', к списку', ', uz sarakstu', ', back to list'],
   read: ['Читать', 'Lasīt', 'Read'],
+  music: ['Музыка:', 'Mūzika:', 'Music:'],
   more: ['Показать ещё', 'Rādīt vēl', 'Show more'],
   act: ['Нажмите на круг, чтобы прочитать запись, или на год, чтобы увидеть все его записи.', 'Noklikšķiniet uz apļa, lai lasītu ierakstu, vai uz gada, lai redzētu visus tā ierakstus.', 'Click a circle to read the post, or a year to see all its posts.'],
   map: ['Все записи блога: строка это год, круг это запись', 'Visi bloga ieraksti: rinda ir gads, aplis ir ieraksts', 'All posts: a row is a year, a circle is a post'],

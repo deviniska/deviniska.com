@@ -11,10 +11,10 @@
  */
 const REPO = 'deviniska/deviniska.com';
 const BRANCH = 'main';
-const SITE = 'https://deviniska.github.io/deviniska.com/'; // после переезда: https://deviniska.com/
+const SITE = 'https://deviniska.com/';
 const ZONE = 'Europe/Riga';
-const ASK = { date: 'Дата', title: 'Заголовок', text: 'Текст', photos: 'Фотографии', caps: 'Подписи к фотографиям', video: 'Видео' }; // вопросы формы
-const EXTRA = ['Видео', 'Подписи', 'Заголовок LV', 'Текст LV', 'Заголовок EN', 'Текст EN', 'Отпечаток', 'Фото в Drive']; // колонки листа «Блог», которые пишет скрипт
+const ASK = { date: 'Дата', title: 'Заголовок', text: 'Текст', photos: 'Фотографии', caps: 'Подписи к фотографиям', video: 'Видео', tags: 'Теги' }; // вопросы формы
+const EXTRA = ['Видео', 'Подписи', 'Заголовок LV', 'Текст LV', 'Заголовок EN', 'Текст EN', 'Отпечаток', 'Фото в Drive', 'Теги', 'Музыка']; // колонки листа «Блог», которые пишет скрипт
 
 // ─── Установка. Запустить один раз, повторный запуск ничего не испортит ───
 
@@ -24,7 +24,7 @@ function setup() {
   let head = blog.getRange(1, 1, 1, blog.getLastColumn()).getDisplayValues()[0];
   EXTRA.forEach((h) => { if (!head.includes(h)) { blog.getRange(1, head.length + 1).setValue(h).setFontWeight('bold'); head.push(h); } });
   if (!book.getSheetByName('Посещения')) { const s = book.insertSheet('Посещения', book.getNumSheets()); s.getRange(1, 1, 1, 3).setValues([['Дата', 'Папка', 'Просмотров']]).setFontWeight('bold'); s.setFrozenRows(1); s.getRange('A:A').setNumberFormat('@'); }
-  fill_();
+  fill_(); fillMarks_();
   // форма
   let form = props.getProperty('FORM_ID') && FormApp.openById(props.getProperty('FORM_ID'));
   if (!form) {
@@ -37,6 +37,7 @@ function setup() {
     form.setCollectEmail(true);
     props.setProperty('FORM_ID', form.getId());
   }
+  askTags_(form, table_('Блог'));
   form.setDescription('Запись сразу появится на deviniska.com. Опечатки потом правятся в таблице, меню «Site → Update site».').setConfirmationMessage(`Записано. Через две-три минуты запись будет здесь: ${SITE}blog/`);
   // события: ответ на форму и ежедневный пересчёт волн
   ScriptApp.getProjectTriggers().forEach((t) => { if (['onPost', 'countWaves'].includes(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
@@ -60,6 +61,25 @@ function fill_() {
   years.forEach((y) => { const r = UrlFetchApp.fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/data/blog/${y}.json`, { muteHttpExceptions: true }); if (r.getResponseCode() === 200) JSON.parse(r.getContentText()).forEach((p) => { repo[p.path] = p; }); });
   const all = posts_(t).all, put = (r, h, v) => { if (v && !r[h]) t.sheet.getRange(r.row, t.col[h]).setValue(v); };
   all.forEach(({ post, r }) => { put(r, 'Адрес сейчас', 'https://deviniska.com/' + post.path); const p = repo[post.path]; if (!p) return; put(r, 'Подписи', (p.cap || []).join('\n')); [['lv', 'LV'], ['en', 'EN']].forEach(([l, h]) => { const x = p.tr && p.tr[l]; if (x && x.text) { put(r, 'Заголовок ' + h, x.title); put(r, 'Текст ' + h, x.text); } }); });
+}
+
+// теги и музыка старых записей: один раз, из apps-script/archive-tags.json. Потом они правятся в таблице
+function fillMarks_() {
+  const props = PropertiesService.getScriptProperties(); if (props.getProperty('MARKS')) return;
+  const r = UrlFetchApp.fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/apps-script/archive-tags.json`), old = JSON.parse(r.getContentText()), lock = LockService.getScriptLock(); lock.waitLock(120000);
+  try {
+    const t = table_('Блог'), at = (x) => old[path_(x['Адрес сейчас'])] || {};
+    [['Теги', (x) => (at(x).tags || []).join(', ')], ['Музыка', (x) => at(x).music || '']].forEach(([h, get]) => t.sheet.getRange(2, t.col[h], t.rows.length, 1).setNumberFormat('@').setValues(t.rows.map((x) => [x[h] || get(x)])));
+    SpreadsheetApp.flush(); props.setProperty('MARKS', 'да');
+  } finally { lock.releaseLock(); }
+}
+
+// Вопрос «Теги» в форме: галочки со всеми тегами из таблицы, сначала недавние, и строка Other для новых
+function askTags_(form, t) {
+  const all = form.getItems(), had = all.find((i) => i.getTitle() === ASK.tags); if (had && had.getType() !== FormApp.ItemType.CHECKBOX) return; // вопрос другого вида: значит, его поставил ты
+  let q = had && had.asCheckboxItem();
+  if (!q) { q = form.addCheckboxItem().setTitle(ASK.tags).setHelpText('Можно не заполнять. Новый тег пиши в Other, несколько через запятую.').showOtherOption(true); const i = all.findIndex((x) => x.getTitle() === ASK.text); if (i >= 0) form.moveItem(q.getIndex(), i + 1); }
+  const list = [...known_(t).values()]; if (list.length && list.join('\n') !== q.getChoices().map((c) => c.getValue()).join('\n')) q.setChoiceValues(list);
 }
 
 function showForm() {
@@ -93,8 +113,8 @@ function onPost(e) {
     const title = String(a[ASK.title] || '').trim(), text = String(a[ASK.text] || '').trim(), t = table_('Блог');
     const taken = new Set(posts_(t).all.map((x) => x.post.path)), base = 'blog/' + date + (slug_(title) ? '-' + slug_(title) : ''); let path = base; for (let k = 2; taken.has(path); k++) path = base + '-' + k;
     const ids = [].concat(a[ASK.photos] || []).filter(Boolean), stem = path.slice(5), video = String(a[ASK.video] || '').trim();
-    const row = { 'Показывать': 'да', 'Дата': date.split('-').reverse().join('.'), 'Заголовок': title, 'Текст': text, 'Язык': 'RU', 'Адрес сейчас': 'https://deviniska.com/' + path, 'Видео': VIDEO.test(video) ? video : '', 'Подписи': String(a[ASK.caps] || '').trim(), 'Фото в Drive': ids.join(' ') };
-    const problems = []; if (video && !row['Видео']) problems.push(`Не понимаю адрес видео: ${video}`);
+    const row = { 'Показывать': 'да', 'Дата': date.split('-').reverse().join('.'), 'Заголовок': title, 'Текст': text, 'Язык': 'RU', 'Адрес сейчас': 'https://deviniska.com/' + path, 'Видео': VIDEO.test(video) ? video : '', 'Подписи': String(a[ASK.caps] || '').trim(), 'Фото в Drive': ids.join(' '), 'Теги': same_([].concat(a[ASK.tags] || []).join(','), known_(t)).join(', ') };
+    const problems = []; if (date > today) problems.push(`Дата записи в будущем: ${row['Дата']}. Пока она такая, запись стоит в блоге последней. Поправить: лист «Блог», колонки «Дата» и «Адрес сейчас», потом Site → Update site.`); if (video && !row['Видео']) problems.push(`Не понимаю адрес видео: ${video}`);
     const names = [], pics = {}; ids.forEach((id, k) => { try { const b = photo_(id), name = `${stem}-${k + 1}.${EXT[b.getContentType()]}`; names.push(name); pics['media/' + name] = b; } catch (err) { names.push(`${stem}-${k + 1}.jpg`); problems.push(`Фотография ${k + 1}: ${err.message}`); } });
     row['Картинки'] = names.join(' ');
     try { Object.assign(row, translated_(title, text)); } catch (err) { problems.push('Перевод: ' + err.message); }
@@ -106,6 +126,7 @@ function onPost(e) {
     const post = post_({ ...row, row: at }, path), file = `data/blog/${date.slice(0, 4)}.json`, list = (JSON.parse(raw_(file) || '[]')).filter((p) => p.path !== path);
     let i = list.findIndex((p) => p.date > date); list.splice(i < 0 ? list.length : i, 0, post);
     commit_({ [file]: JSON.stringify(list, null, 1), ...pics }, 'Запись: ' + (title || date));
+    if (row['Теги']) try { askTags_(FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID')), table_('Блог')); } catch (err) { problems.push('Список тегов в форме не обновился: ' + err.message); }
     if (problems.length) mail_('Запись опубликована, но не всё получилось', problems.join('\n') + `\n\n${SITE}${path}/`);
   } catch (err) {
     mail_('Запись не попала на сайт', `${err.message}\n\nТекст сохранён в ответах формы. Если запись уже стоит в листе «Блог», нажми в таблице «Site → Update site».`); throw err;
@@ -122,6 +143,7 @@ function updateSite() {
 }
 function send_() {
   retranslate_();
+  try { askTags_(FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID')), table_('Блог')); } catch (e) { console.log('Теги в форме: ' + e.message); }
   const f = files_(); if (f.bad.length) return 'На сайт ничего не ушло. Поправь и нажми ещё раз:\n\n' + f.bad.slice(0, 12).join('\n') + (f.bad.length > 12 ? `\nи ещё ${f.bad.length - 12}` : '');
   const s = JSON.parse(raw_('data/settings.json')); s.order = f.order; f.files['data/settings.json'] = JSON.stringify(s, null, 1);
   const late = late_(f.photos); Object.assign(f.files, late.files);
@@ -170,6 +192,7 @@ function posts_(t) {
 function post_(r, path) {
   const o = { date: iso_(r['Дата']), title: title_(r), path, text: String(r['Текст']).replace(/\u200b/g, '').trim() }, pics = words_(r['Картинки']), video = words_(r['Видео']), cap = lines_(r['Подписи']), tr = {};
   if (pics.length) o.pics = pics; if (video.length) o.video = video; if (cap.length) o.cap = cap;
+  const tags = marks_(r['Теги']), music = String(r['Музыка'] || '').trim(); if (tags.length) o.tags = tags; if (music) o.music = music;
   [['lv', 'LV'], ['en', 'EN']].forEach(([l, h]) => { if (r['Текст ' + h]) tr[l] = { title: r['Заголовок ' + h] || '', text: r['Текст ' + h] }; }); if (Object.keys(tr).length) o.tr = tr;
   return o;
 }
@@ -273,6 +296,9 @@ function table_(name) {
   return { sheet, col, rows, width: head.length };
 }
 const words_ = (s) => String(s || '').split(/\s+/).filter(Boolean), lines_ = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
+// «photo, #Мета» → ['photo', 'Мета'], без повторов
+const marks_ = (s) => { const m = new Map(); String(s || '').split(/[,;\n]+/).map((x) => x.replace(/^[\s#]+|\s+$/g, '').replace(/\s+/g, ' ')).filter(Boolean).forEach((x) => { if (!m.has(x.toLowerCase())) m.set(x.toLowerCase(), x); }); return [...m.values()]; };
+const known_ = (t) => { const m = new Map(); t.rows.forEach((r) => marks_(r['Теги']).forEach((x) => { if (!m.has(x.toLowerCase())) m.set(x.toLowerCase(), x); })); return m; }, same_ = (s, known) => marks_(s).map((x) => known.get(x.toLowerCase()) || x);
 const path_ = (u) => u.replace(/^https?:\/\/deviniska\.com\/?/, '').replace(/^\/+|\/+$/g, '');
 const iso_ = (d) => { const m = String(d).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); return m && +m[2] <= 12 && +m[1] <= 31 ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const year_ = (r) => iso_(r['Дата']).slice(0, 4), title_ = (r) => (/^\(без заголовка\)/.test(r['Заголовок']) ? '' : r['Заголовок']);
