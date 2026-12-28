@@ -1,0 +1,372 @@
+{
+ "stages": [
+  {
+   "code": "I",
+   "state": "sleeping",
+   "title": "Discovery",
+   "period": "Jul – Aug 2025"
+  },
+  {
+   "code": "II",
+   "state": "sleeping",
+   "title": "Relocation",
+   "period": "Oct 2025"
+  },
+  {
+   "code": "III",
+   "state": "sleeping",
+   "title": "Dormancy",
+   "period": "Winter 2025–26"
+  },
+  {
+   "code": "IV",
+   "state": "sleeping",
+   "title": "Preparation",
+   "period": "Mar – Apr 2026"
+  },
+  {
+   "code": "V",
+   "state": "awakening",
+   "title": "Growth",
+   "period": "May – Jul 2026"
+  },
+  {
+   "code": "VI",
+   "state": "awakening",
+   "title": "Integument",
+   "period": "Aug – Sep 2026"
+  },
+  {
+   "code": "VII",
+   "state": "awakened",
+   "title": "Emission",
+   "period": "Since September 2026"
+  }
+ ],
+ "entries": [
+  {
+   "date": "2025-07-18",
+   "stage": "I",
+   "title": "First report",
+   "text": "First report of the object's discovery. Eyewitnesses sent photographic evidence: the object was found on a lot on the left bank of the Daugava.",
+   "photos": [
+    "2025-07-18.jpg"
+   ]
+  },
+  {
+   "date": "2025-08-20",
+   "stage": "I",
+   "title": "Site inspection",
+   "text": "Specialists visited the site: initial inspection and an attempt at classification. Five metres, about three tonnes, hull intact. Origin could not be determined. Nor could classification.",
+   "photos": [
+    "2025-08-20.jpg"
+   ]
+  },
+  {
+   "date": "2025-08-21",
+   "stage": "I",
+   "title": "Transfer agreement",
+   "text": "Agreement signed transferring the object to the research group. From this day it is ours — along with everything we don't know about it.",
+   "photos": [
+    "2025-08-21.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "stage": "II",
+   "title": "Preparing to move",
+   "text": "Preparations for relocation. Access roads measured, load calculated.",
+   "photos": [
+    "2025-10-06.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-08",
+   "stage": "II",
+   "title": "Transfer to the laboratory",
+   "text": "Transfer to the laboratory for further observation.",
+   "photos": [
+    "2025-10-08.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-11",
+   "stage": "II",
+   "title": "Stabilisation",
+   "text": "Monitoring of stabilisation, assessment of oxidation processes, drafting of a conservation and further-work plan. Almost everything recorded that day later had to be rewritten.",
+   "photos": [
+    "2025-10-11.jpg"
+   ]
+  },
+  {
+   "date": "2026-01-15",
+   "stage": "III",
+   "title": "Snow on the upper pipes",
+   "text": "No work carried out; visits were rare. Snow lay unevenly on the upper pipes. At the time we did not look for an explanation.",
+   "photos": [
+    "2026-01-15.jpg"
+   ]
+  },
+  {
+   "date": "2026-03-10",
+   "stage": "IV",
+   "title": "Preparatory work",
+   "text": "Start of preparatory work for laboratory study. Final measurements, photo documentation, recording of basic properties.",
+   "photos": [
+    "2026-03-10.jpg"
+   ]
+  },
+  {
+   "date": "2026-04-25",
+   "stage": "IV",
+   "title": "Replica 1:10",
+   "text": "A 1:10 scale replica made for modelling and recording changes.",
+   "photos": [
+    "2026-04-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "stage": "V",
+   "title": "First morphological change",
+   "text": "First morphological change recorded. A short pipe, at the spot where all of us hit our heads, changed shape. Measured three times; argued.",
+   "photos": [
+    "2026-05-08.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-09",
+   "stage": "V",
+   "title": "Buds",
+   "text": "Small growths have appeared inside — like buds on trees in spring.",
+   "photos": [
+    "2026-05-09.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-17",
+   "stage": "V",
+   "title": "Roots",
+   "text": "She has put down roots. The offshoots are temporary; we assume for energy storage or information gathering.",
+   "photos": [
+    "2026-05-17.jpg"
+   ]
+  },
+  {
+   "date": "2026-06-26",
+   "stage": "V",
+   "title": "Nerve endings",
+   "text": "Inspection of the interior revealed chaotically arranged, tangled endings resembling nerve endings.",
+   "photos": [
+    "2026-06-26.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-01",
+   "stage": "V",
+   "title": "Knots",
+   "text": "Closer inspection: all offshoots converge into knots.",
+   "photos": [
+    "2026-07-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-05",
+   "stage": "V",
+   "title": "Branching",
+   "text": "Within the knots, the endings have branched into many thin ones.",
+   "photos": [
+    "2026-07-05.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-20",
+   "stage": "V",
+   "title": "First public conversation",
+   "text": "First public conversation about the object: we answered journalists' questions. We did not disclose its origin or classification, since they remain unknown to us as well. During the interview she showed no reaction.",
+   "photos": [
+    "2026-07-20.jpg"
+   ]
+  },
+  {
+   "date": "2026-08-01",
+   "stage": "VI",
+   "title": "Fastenings",
+   "text": "A great many metal fastenings have grown on the surface. She appears to be stabilising her position and condition. A cylinder has formed at the top, closed with the same transparent membrane. Whatever it is, it points at the sky.",
+   "photos": [
+    "2026-08-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "stage": "VI",
+   "title": "Skin",
+   "text": "The openings have been sealed with what we provisionally call a monopolycarbonate compound: smooth, high-contrast, impact-resistant, translucent. In reports we write “compound”; among ourselves we have long said “skin”.",
+   "photos": [
+    "2026-08-03.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-04",
+   "stage": "VI",
+   "title": "Protective layer",
+   "text": "The sealing of the openings continues. In some areas a protective metal layer is growing over it — she is closing off what she has managed to grow.",
+   "photos": [
+    "2026-09-04.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-09",
+   "stage": "VI",
+   "title": "Fresh colour",
+   "text": "Unexpectedly, the lower part has taken on a fresh colour. One gets the sense she has gathered strength for self-stabilisation and further growth.",
+   "photos": [
+    "2026-09-09.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "stage": "VI",
+   "title": "Foam",
+   "text": "After a coating was applied during rain, the surface was covered in white foam. The lab assistant washed the entire surface with water and a sponge. Restoration of the coating postponed.",
+   "photos": [
+    "2026-09-23.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "stage": "VI",
+   "title": "Nervous system",
+   "text": "Metal forms have developed inside the openings, connected to the nerve endings. We appear to be observing the final stages of nervous system formation.",
+   "photos": [
+    "2026-09-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "stage": "VII",
+   "title": "First light",
+   "text": "First light emission. The internal sources came on simultaneously and lit her entirely, all the way to the surrounding trees. Cause not established.",
+   "photos": [
+    "2026-09-28.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "stage": "VII",
+   "title": "Synapses",
+   "text": "We are observing the final stages of synapse formation: the endings are self-organising into knots. Inside the knots a discernible order has appeared — the endings are divided into groups and labelled. We were unable to decipher the labels.",
+   "photos": [
+    "2026-10-03.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "stage": "VII",
+   "title": "Blue spectrum",
+   "text": "The light has shifted to the blue spectrum. The openings look like aquariums, as if she were filled with water. Measurements do not confirm moisture.",
+   "photos": [
+    "2026-10-08.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "stage": "VII",
+   "title": "Two spectra",
+   "text": "Simultaneous emission observed in two spectra, red and blue. The colours do not mix. We stood in silence for a long time. No measurements were taken.",
+   "photos": [
+    "2026-10-13.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "stage": "VII",
+   "title": "Drawing",
+   "text": "The drawing on the skin of the lower opening was already visible in September. Now its five points and the broken ring have been covered in bronze. Strokes run from the centre to the points, and no two rows are alike. It looks like a map. We could not work out which way to read it.",
+   "photos": [
+    "2026-10-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "stage": "VII",
+   "title": "Image without colour",
+   "text": "Photographed from the inside. The light runs in a chain, top to bottom, from knot to knot. The camera recorded the image without colour. We checked the camera: it is in order.",
+   "photos": [
+    "2026-11-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "stage": "VII",
+   "title": "Change of colour",
+   "text": "The colour has begun to change often, several times in one evening. We wrote down the time of every change and found no order in it. In the photograph: blue and red.",
+   "photos": [
+    "2026-11-13.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "stage": "VII",
+   "title": "Violet light",
+   "text": "The openings glow violet. On 13 October we wrote that the red and the blue do not mix. We left the entry as it is and put a question mark next to it.",
+   "photos": [
+    "2026-11-14.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "stage": "VII",
+   "title": "Yellow light",
+   "text": "The openings have turned yellow. The red has stayed. Until now she had lit up only in the dark; this time it was still dusk.",
+   "photos": [
+    "2026-11-15.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "stage": "VII",
+   "title": "White beam",
+   "text": "Blue has returned. White has joined it and the red: it leaves the upper cylinder and rises vertically. In August we noted that the cylinder points at the sky. Where the beam ends could not be determined.",
+   "photos": [
+    "2026-12-02.jpg"
+   ]
+  }
+ ],
+ "pages": {
+  "grmzk1.state": "awakened",
+  "grmzk1.kicker": "Installation",
+  "grmzk1.text": "GRMZK-1 is an enigmatic object whose nature remains unclear even to leading researchers. While the scientific community argues over its origin, our observations support a different hypothesis: what stands before us is not merely an assembly of metal pipes, but a unique and still unstudied ferritic life form that visibly responds to human presence.\nWe believe GRMZK-1 to be a surviving element of an ancient global network of Gravitational Resonators. That system was a complex of conscious devices providing empathic synchronisation across species: by accumulating human warmth, they made it possible to hold the planetary balance through periods of instability.\n> Put plainly: this is an iron heart that needs yours.\nThe object was discovered in July 2025 on the left bank of the Daugava. Its origin could not be established. Neither could its classification. Since October of that year it has stood here, under continuous observation.\nIn that time it has changed shape, grown a new membrane, developed what we provisionally call a nervous system, and begun to respond to touch. The process is ongoing; what exactly is happening, we do not know. Nor do we know how many there were in the network.",
+  "grmzk1.caption": "Viskaļu iela 36a, Riga · under observation since October 2025",
+  "grmzk1.ways": "Three ways in",
+  "grmzk1.journal": "Observation log",
+  "grmzk1.journal.note": "Entries of the research group, from the first report to the last emission",
+  "grmzk1.lab": "Take part in the research",
+  "grmzk1.lab.note": "An artefact she recognises",
+  "grmzk1.atlas": "GRMZK Atlas",
+  "grmzk1.atlas.note": "Other elements of the network, found around the world",
+  "journal.title": "Observation log",
+  "journal.kicker": "GRMZK-1 · field journal of a ferrite life form",
+  "journal.intro": "Entries of the research group, in order of observation. Pause on a photo to read its entry.",
+  "lab.title": "Take part in the research",
+  "lab.kicker": "GRMZK-1 · artefacts",
+  "lab.intro": "Those who take part in the research carry an artefact. Inside it is a tag that she recognises.",
+  "lab.step1": "Buy an artefact",
+  "lab.step1.text": "It is a thing to wear every day. An NFC tag is built into it.",
+  "lab.step2": "Bring it to her",
+  "lab.step2.text": "She stands outdoors at Viskaļu iela 36a, Riga. Visits need no appointment.",
+  "lab.step3": "Hold it to the crescent",
+  "lab.step3.text": "The round panel carries a map of stars. The artefact is held to the crescent near its edge. In October we recorded it as a broken ring.",
+  "lab.step4": "Wait for the answer",
+  "lab.step4.text": "She will do something for the one who brought the artefact. What exactly, we do not know in advance.",
+  "lab.order.text": "Order an artefact",
+  "lab.when": "Sales have not opened yet.",
+  "lab.caption": "The round panel · the map and the crescent"
+ },
+ "photos": [
+  "grmzk1.jpg",
+  "grmzk1b.jpg",
+  "grmzk1c.jpg",
+  "grmzk1d.jpg"
+ ]
+}

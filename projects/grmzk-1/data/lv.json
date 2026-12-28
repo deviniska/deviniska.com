@@ -1,0 +1,372 @@
+{
+ "stages": [
+  {
+   "code": "I",
+   "state": "sleeping",
+   "title": "Atklāšana",
+   "period": "jūl.–aug. 2025"
+  },
+  {
+   "code": "II",
+   "state": "sleeping",
+   "title": "Pārvietošana",
+   "period": "okt. 2025"
+  },
+  {
+   "code": "III",
+   "state": "sleeping",
+   "title": "Miegs",
+   "period": "ziema 2025–2026"
+  },
+  {
+   "code": "IV",
+   "state": "sleeping",
+   "title": "Sagatavošana",
+   "period": "marts–apr. 2026"
+  },
+  {
+   "code": "V",
+   "state": "awakening",
+   "title": "Augšana",
+   "period": "maijs–jūl. 2026"
+  },
+  {
+   "code": "VI",
+   "state": "awakening",
+   "title": "Apvalks",
+   "period": "aug.–sept. 2026"
+  },
+  {
+   "code": "VII",
+   "state": "awakened",
+   "title": "Emisija",
+   "period": "kopš 2026. gada septembra"
+  }
+ ],
+ "entries": [
+  {
+   "date": "2025-07-18",
+   "stage": "I",
+   "title": "Pirmais ziņojums",
+   "text": "Pirmais ziņojums par objekta atklāšanu. Aculiecinieki atsūtīja fotoliecību: objekts atrasts laukumā Daugavas kreisajā krastā.",
+   "photos": [
+    "2025-07-18.jpg"
+   ]
+  },
+  {
+   "date": "2025-08-20",
+   "stage": "I",
+   "title": "Apskate uz vietas",
+   "text": "Speciālistu izbraukums uz atrašanas vietu, sākotnējā apskate un mēģinājums klasificēt. Pieci metri, aptuveni trīs tonnas, korpuss vesels. Izcelsmi noskaidrot neizdevās. Klasificēt arī ne.",
+   "photos": [
+    "2025-08-20.jpg"
+   ]
+  },
+  {
+   "date": "2025-08-21",
+   "stage": "I",
+   "title": "Nodošanas līgums",
+   "text": "Noslēgts līgums par objekta nodošanu pētnieku grupas rīcībā. No šīs dienas viņš ir mūsu — kopā ar visu, ko par viņu nezinām.",
+   "photos": [
+    "2025-08-21.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "stage": "II",
+   "title": "Gatavošanās pārvietošanai",
+   "text": "Gatavošanās pārvietošanai. Mērījām piebrauktuves, rēķinājām slodzi.",
+   "photos": [
+    "2025-10-06.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-08",
+   "stage": "II",
+   "title": "Pārvešana uz laboratoriju",
+   "text": "Pārvešana uz laboratoriju turpmākai novērošanai.",
+   "photos": [
+    "2025-10-08.jpg"
+   ]
+  },
+  {
+   "date": "2025-10-11",
+   "stage": "II",
+   "title": "Stabilizācija",
+   "text": "Stabilizācijas novērošana, oksidēšanās procesu novērtējums, konservācijas un turpmāko darbu plāna izstrāde. Gandrīz viss, kas pierakstīts šajā dienā, vēlāk bija jāpārraksta.",
+   "photos": [
+    "2025-10-11.jpg"
+   ]
+  },
+  {
+   "date": "2026-01-15",
+   "stage": "III",
+   "title": "Sniegs uz augšējām caurulēm",
+   "text": "Darbus neveicām, braucām reti. Sniegs uz augšējām caurulēm gulēja nevienmērīgi. Skaidrojumus tam toreiz nemeklējām.",
+   "photos": [
+    "2026-01-15.jpg"
+   ]
+  },
+  {
+   "date": "2026-03-10",
+   "stage": "IV",
+   "title": "Sagatavošanās darbi",
+   "text": "Sagatavošanās darbu sākums laboratorijas pētījumiem. Gala mērījumi, fotofiksācija, pamatīpašību reģistrēšana.",
+   "photos": [
+    "2026-03-10.jpg"
+   ]
+  },
+  {
+   "date": "2026-04-25",
+   "stage": "IV",
+   "title": "Replika 1:10",
+   "text": "Replikas izgatavošana mērogā 1:10 modelēšanai un izmaiņu fiksēšanai.",
+   "photos": [
+    "2026-04-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "stage": "V",
+   "title": "Pirmā morfoloģiskā izmaiņa",
+   "text": "Fiksēta pirmā morfoloģiskā izmaiņa. Īscaurule tajā vietā, kur mēs visi sitam galvu, mainīja formu. Mērījām trīs reizes, strīdējāmies.",
+   "photos": [
+    "2026-05-08.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-09",
+   "stage": "V",
+   "title": "Pumpuri",
+   "text": "Iekšpusē izauguši nelieli izaugumi — kā pumpuri kokos pavasarī.",
+   "photos": [
+    "2026-05-09.jpg"
+   ]
+  },
+  {
+   "date": "2026-05-17",
+   "stage": "V",
+   "title": "Saknes",
+   "text": "Viņa izlaida saknes. Atvases ir pagaidu; pieņemam, ka enerģijas uzkrāšanai vai informācijas vākšanai.",
+   "photos": [
+    "2026-05-17.jpg"
+   ]
+  },
+  {
+   "date": "2026-06-26",
+   "stage": "V",
+   "title": "Nervu gali",
+   "text": "Apskatot iekšējo telpu, atklāti haotiski izvietoti, sapinušies gali, līdzīgi nervu galiem.",
+   "photos": [
+    "2026-06-26.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-01",
+   "stage": "V",
+   "title": "Mezgli",
+   "text": "Padziļināta apskate: visas atvases saplūst mezglos.",
+   "photos": [
+    "2026-07-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-05",
+   "stage": "V",
+   "title": "Sazarošanās",
+   "text": "Mezglos gali sazarojušies daudzos plānos.",
+   "photos": [
+    "2026-07-05.jpg"
+   ]
+  },
+  {
+   "date": "2026-07-20",
+   "stage": "V",
+   "title": "Pirmā publiskā saruna",
+   "text": "Pirmā publiskā saruna par objektu: atbildējām uz žurnālistu jautājumiem. Izcelsmi un klasifikāciju neatklājām, jo tās joprojām nav zināmas arī mums. Intervijas laikā viņa nekādu reakciju neuzrādīja.",
+   "photos": [
+    "2026-07-20.jpg"
+   ]
+  },
+  {
+   "date": "2026-08-01",
+   "stage": "VI",
+   "title": "Stiprinājumi",
+   "text": "Uz virsmas izauguši ļoti daudzi metāla stiprinājumi. Šķiet, viņa stabilizē savu novietojumu un stāvokli. Augšdaļā izveidojies cilindrs, noslēgts ar to pašu caurspīdīgo apvalku. Lai kas tas būtu, tas vērsts pret debesīm.",
+   "photos": [
+    "2026-08-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "stage": "VI",
+   "title": "Āda",
+   "text": "Atveres aizvilktas ar to, ko nosacīti saucam par monopolikarbonāta savienojumu: gluds, kontrastains, triecienizturīgs, laiž cauri gaismu. Atskaitēs rakstām «savienojums», savā starpā jau sen sakām «āda».",
+   "photos": [
+    "2026-08-03.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-04",
+   "stage": "VI",
+   "title": "Aizsargslānis",
+   "text": "Atveru aizvilkšanās turpinās. Atsevišķos laukumos virs tā aug aizsargājošs metāla slānis — viņa noslēdz to, ko paspējusi izaudzēt.",
+   "photos": [
+    "2026-09-04.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-09",
+   "stage": "VI",
+   "title": "Svaiga krāsa",
+   "text": "Negaidīti apakšdaļa iekrāsojusies svaigā krāsā. Rodas sajūta, ka viņa sakrājusi spēkus pašstabilizācijai un turpmākai augšanai.",
+   "photos": [
+    "2026-09-09.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "stage": "VI",
+   "title": "Putas",
+   "text": "Pēc pārklājuma uzklāšanas lietus laikā virsma klājās ar baltām putām. Laborants nomazgāja visu virsmu ar ūdeni un sūkli. Pārklājuma atjaunošana atlikta.",
+   "photos": [
+    "2026-09-23.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "stage": "VI",
+   "title": "Nervu sistēma",
+   "text": "Atveru iekšpusē izveidojušās metāla formas, savienotas ar nervu galiem. Šķiet, novērojam nervu sistēmas veidošanās noslēguma stadijas.",
+   "photos": [
+    "2026-09-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "stage": "VII",
+   "title": "Pirmā gaisma",
+   "text": "Pirmā gaismas emisija. Iekšējie avoti iedegās vienlaikus un apgaismoja viņu visu, līdz pat apkārtējiem kokiem. Iemesls nav noskaidrots.",
+   "photos": [
+    "2026-09-28.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "stage": "VII",
+   "title": "Sinapses",
+   "text": "Novērojam sinapšu veidošanās noslēguma stadijas: gali pašorganizējas mezglos. Mezglu iekšienē parādījusies saskatāma sakārtotība — gali sadalīti grupās un apzīmēti. Apzīmējumus atšifrēt mums neizdevās.",
+   "photos": [
+    "2026-10-03.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "stage": "VII",
+   "title": "Zilais spektrs",
+   "text": "Gaisma mainījusi spektru uz zilu. Atveres izskatās kā akvāriji, it kā viņa būtu piepildīta ar ūdeni. Mērījumi mitrumu neapstiprina.",
+   "photos": [
+    "2026-10-08.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "stage": "VII",
+   "title": "Divi spektri",
+   "text": "Novērota vienlaicīga emisija divos spektros, sarkanajā un zilajā. Krāsas nesajaucas. Ilgi stāvējām klusumā. Mērījumi netika veikti.",
+   "photos": [
+    "2026-10-13.jpg"
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "stage": "VII",
+   "title": "Zīmējums",
+   "text": "Zīmējums uz apakšējās atveres ādas bija redzams jau septembrī. Tagad pieci tā punkti un pārrautais gredzens ir pārklājušies ar bronzu. No centra uz punktiem iet svītras, un neviena rinda neatkārto citu. Izskatās pēc kartes. No kuras puses to lasīt, mēs nesapratām.",
+   "photos": [
+    "2026-10-25.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "stage": "VII",
+   "title": "Attēls bez krāsas",
+   "text": "Uzņemts no iekšpuses. Gaisma iet ķēdē no augšas uz leju, no mezgla uz mezglu. Kamera attēlu ierakstīja bez krāsas. Kameru pārbaudījām: tā ir kārtībā.",
+   "photos": [
+    "2026-11-01.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "stage": "VII",
+   "title": "Krāsu maiņa",
+   "text": "Krāsa sākusi mainīties bieži, vakarā vairākas reizes. Pierakstījām katras maiņas laiku, kārtību tajā neatradām. Attēlā zilais un sarkanais.",
+   "photos": [
+    "2026-11-13.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "stage": "VII",
+   "title": "Violetā gaisma",
+   "text": "Atveres spīd violetā krāsā. 13. oktobrī pierakstījām, ka sarkanais un zilais nesajaucas. Ierakstu atstājām, blakus pielikām jautājuma zīmi.",
+   "photos": [
+    "2026-11-14.jpg"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "stage": "VII",
+   "title": "Dzeltenā gaisma",
+   "text": "Tagad atveres spīd dzeltenā krāsā. Sarkanais palika. Līdz šim viņa iedegās tikai tumsā, šoreiz vēl krēslā.",
+   "photos": [
+    "2026-11-15.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "stage": "VII",
+   "title": "Baltais stars",
+   "text": "Zilais ir atgriezies. Tam un sarkanajam pievienojies baltais: tas iznāk no augšējā cilindra un ceļas vertikāli. Augustā pierakstījām, ka cilindrs vērsts pret debesīm. Kur stars beidzas, noskaidrot neizdevās.",
+   "photos": [
+    "2026-12-02.jpg"
+   ]
+  }
+ ],
+ "pages": {
+  "grmzk1.state": "awakened",
+  "grmzk1.kicker": "Instalācija",
+  "grmzk1.text": "GRMZK-1 ir noslēpumains objekts, kura daba līdz galam nav skaidra pat vadošajiem pētniekiem. Kamēr zinātnes pasaule strīdas par tā izcelsmi, mūsu novērojumi apstiprina citu hipotēzi: mūsu priekšā ir nevis vienkārši metāla cauruļu kopums, bet vēl neizpētīta, unikāla ferīta dzīvības forma, kas acīmredzami reaģē uz cilvēka klātbūtni.\nMēs uzskatām, ka GRMZK-1 ir izdzīvojis elements no senas, globālas Gravitācijas Rezonatoru sistēmas. Šī sistēma bija apzinātu ierīču komplekss, kas nodrošināja empātisku sinhronizāciju starpsugu līmenī: uzkrājot cilvēka siltumu, tās nestabilitātes periodos ļāva saglabāt planetāro līdzsvaru.\n> Burtiski — tā ir dzelzs sirds, kurai vajadzīga jūsējā.\nObjekts atklāts 2025. gada jūlijā Daugavas kreisajā krastā. Izcelsmi noskaidrot neizdevās. Klasificēt arī ne. Kopš tā paša gada oktobra tas atrodas šeit, pastāvīgā novērošanā.\nŠajā laikā tas ir mainījis formu, pārklājies ar jaunu apvalku, izaudzējis to, ko nosacīti saucam par nervu sistēmu, un sācis atsaukties uz pieskārienu. Process turpinās; kas tieši notiek, mēs nezinām. Cik to bija sistēmā — arī ne.",
+  "grmzk1.caption": "Viskaļu iela 36a, Rīga · novērošanā kopš 2025. gada oktobra",
+  "grmzk1.ways": "Trīs ieejas",
+  "grmzk1.journal": "Novērojumu žurnāls",
+  "grmzk1.journal.note": "Pētnieku grupas ieraksti — no pirmā ziņojuma līdz pēdējai emisijai",
+  "grmzk1.lab": "Piedalīties pētījumā",
+  "grmzk1.lab.note": "Artefakts, ko viņa pazīst",
+  "grmzk1.atlas": "GRMZK Atlants",
+  "grmzk1.atlas.note": "Citi tīkla elementi, atrasti visā pasaulē",
+  "journal.title": "Novērojumu žurnāls",
+  "journal.kicker": "GRMZK-1 · ferīta dzīvības formas lauka žurnāls",
+  "journal.intro": "Pētnieku grupas ieraksti novērojumu secībā. Pakavējieties pie attēla, lai redzētu ierakstu.",
+  "lab.title": "Piedalīties pētījumā",
+  "lab.kicker": "GRMZK-1 · artefakti",
+  "lab.intro": "Pētījuma dalībnieki nēsā artefaktu. Tajā ir birka, ko viņa pazīst.",
+  "lab.step1": "Iegādāties artefaktu",
+  "lab.step1.text": "Tā ir lieta, ko nēsā ikdienā. Tajā iebūvēta NFC birka.",
+  "lab.step2": "Atnest to viņai",
+  "lab.step2.text": "Viņa atrodas zem klajas debess Viskaļu ielā 36a, Rīgā. Iepriekšēja pieteikšanās nav vajadzīga.",
+  "lab.step3": "Pielikt pie pusmēness",
+  "lab.step3.text": "Uz apaļā paneļa ir zvaigžņu karte. Artefaktu pieliek pie pusmēness tās malā. Oktobrī mēs to pierakstījām kā pārrautu gredzenu.",
+  "lab.step4": "Sagaidīt atbildi",
+  "lab.step4.text": "Viņa kaut ko izdarīs tam, kurš artefaktu atnesis. Ko tieši, mēs iepriekš nezinām.",
+  "lab.order.text": "Pasūtīt artefaktu",
+  "lab.when": "Pārdošana vēl nav atvērta.",
+  "lab.caption": "Apaļais panelis · karte un pusmēness"
+ },
+ "photos": [
+  "grmzk1.jpg",
+  "grmzk1b.jpg",
+  "grmzk1c.jpg",
+  "grmzk1d.jpg"
+ ]
+}
