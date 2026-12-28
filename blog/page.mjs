@@ -1,7 +1,7 @@
 import { BLOG, W, day } from '../shared/words.mjs';
 import { page, header, text, esc, paragraphs, plain, relink, rootOf, go, social } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
-import { img, player } from '../shared/pictures.mjs';
+import { img, player, size } from '../shared/pictures.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
@@ -15,16 +15,16 @@ export function tidy(s) {
   return rows.reduce((p, x) => !p ? x : p + (/[\p{L},]$/u.test(p) && /^\p{Ll}/u.test(x) ? ' ' : '\n\n') + x, '');
 }
 
+// ширина снимка: вся колонка, но не выше окна и не больше чем в 1,3 раза крупнее самого файла, иначе видны точки
+const box = (f) => { const z = existsSync(f) && size(f); return z ? ` style="--w:${z[0]};--h:${z[1]}"` : ''; };
+
 export function article(p, i, root) {
-  const pics = (p.files || []).map((f, k) => `<figure class="ph">${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 819px) 92vw, 44vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
-  const lead = plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 260);
+  const pics = (p.files || []).map((f, k) => `<figure class="ph"${box(f)}>${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 899px) 92vw, 52vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
   // теги нажимаются и показывают все записи с таким же тегом, музыка просто написана: её находит поиск
   const marks = (p.tags || []).map((x) => `<a class="tag" href="${root}blog/?t=${encodeURIComponent(x)}" data-tag="${esc(x)}">${esc(x)}</a>`).join('') + (p.music ? `<span class="mus"><span class="vh" data-t="music">${BLOG.music[0]}</span><span aria-hidden="true">♪</span> ${esc(p.music)}</span>` : '');
   return `<article class="art" lang="ru" data-i="${i}">
 <p class="dt"><time datetime="${p.date}">${day(p.date, 0)}</time>${marks}</p>
 <h1>${p.title ? text(p.title) : BLOG.untitled[0]}</h1>
-<p class="lead">${text(lead)}</p>
-<div class="btns"><a href="${go(root, p.path)}">${t('read')}</a></div>
 <div class="full">
 <p class="nt" hidden></p>
 ${(p.video || []).map((u) => `<figure>${player(u, `${W.play[0]}: ${p.title || day(p.date, 0)}`)}</figure>`).join('\n')}${pics}
@@ -46,12 +46,11 @@ ${switcher}
 <form class="fnd" role="search" action="${root}blog/"><svg width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.7 12.7L18 18" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" name="q" autocomplete="off" aria-label="${BLOG.find[0]}" placeholder="${BLOG.find[0]}"><button type="button" class="und" data-do="clear" hidden>${t('clear')}</button></form>
 <div class="fl"></div>
 <div class="gd"><p>${t('act')}</p></div>
-<div class="pnbar"><button type="button" data-go="prev">${LEFT}${t('prev')}</button><span class="ps">${pos}</span><button type="button" data-go="next">${t('next')}${RIGHT}</button></div>
 </section>
 <main class="sh">
 <div class="bk"><a data-do="back" href="${root}blog/">${LEFT}${t('all')}</a><span class="ps">${pos}</span></div>
 ${switcher}
-<nav class="bar nav">${nav(prev, 'prev', LEFT, '')}<span class="ps">${pos}</span>${nav(next, 'next', '', RIGHT)}</nav>
+<nav class="bar nav">${nav(prev, 'prev', LEFT, '')}<span class="ps">${pos}</span><button type="button" class="up" data-do="up">${t('all')}</button>${nav(next, 'next', '', RIGHT)}</nav>
 <div class="bar found" aria-live="polite" hidden><span class="fc"></span><button type="button" class="und" data-do="clear">${t('reset')}</button></div>
 ${article(p, i, root)}
 <div class="ls" hidden></div>

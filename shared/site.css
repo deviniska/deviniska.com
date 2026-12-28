@@ -106,7 +106,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .art figcaption{padding-top:6px;font-size:16px;color:var(--soft-light)}
 .ph img{display:block;max-width:100%;max-height:min(76vh,720px);width:auto;height:auto}
 .ph{margin-top:20px!important}
-.blog .ph img{max-height:min(48vh,440px)}
 .pics{columns:2 260px;column-gap:16px;margin-top:28px}
 .pics figure{break-inside:avoid;margin:0 0 16px}
 .pics img{display:block;width:100%;height:auto;background:#c3cfce}
@@ -137,7 +136,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .fd:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .fd span{display:block;padding-top:4px;color:var(--soft-light)}
 .fd em{font-style:normal;color:var(--on-light);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-.lead,.btns,.pnbar{display:none}
+.bar .up{display:none}
+
+/* запись: текст, снимки и видео стоят в одной колонке посередине листа. Буквы и колонка растут вместе с окном */
+.blog .sh{--fs:clamp(20px,12.6px + .5vw,28px);--col:calc(var(--fs)*38)}
+.blog .art,.blog .bar,.blog .ls{max-width:var(--col);margin-left:auto;margin-right:auto}
+.blog .art p{max-width:none;font-size:var(--fs)}
+.blog .art .dt,.blog .art .nt{font-size:calc(var(--fs)*.9)}
+.blog .art h1{font-size:calc(var(--fs)*1.9)}
+.blog .art figcaption{font-size:calc(var(--fs)*.8)}
+.blog .ph{width:min(100%,var(--w)*1.3px,86vh*var(--w)/var(--h));margin:1.4em auto 0!important}
+.blog .ph img{width:100%;max-height:none}
+.blog .yt{margin-top:1.4em}
+.blog .body{margin-top:1.5em}
 
 /* об авторе */
 .about .pn{overflow:hidden}
@@ -156,7 +167,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 @media(hover:none){.tile .ds,.tile .mr{display:block}.ov,.ms{display:none}.tc{display:block}}
 
 /* телефон и узкое окно: чёрная колонка становится полосой сверху */
-@media(max-width:819px){
+@media(max-width:899px){
 body{background:var(--light)}
 .sp{display:block}
 .pn{position:relative;height:auto;min-height:0;padding:8px clamp(16px,4vw,40px) 16px}
@@ -177,34 +188,24 @@ body{background:var(--light)}
 .bk a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .bk .ps{color:var(--soft-light)}
 .read .l1{display:flex;margin-bottom:6px}
-.read .bar{position:sticky;top:auto;bottom:0;order:9;margin:28px calc(-1*clamp(16px,4vw,40px)) 0;padding:4px clamp(16px,4vw,40px) 8px;border-top:1px solid var(--line);max-width:none}
-.read .bar .ps{display:none}
-.read .sh{display:flex;flex-direction:column;padding-bottom:0;min-height:100svh}
-.read .art{flex:1}
+.read .nav,.blogHome .nav{position:sticky;top:auto;bottom:0;order:9;margin:28px calc(-1*clamp(16px,4vw,40px)) 0;padding:4px clamp(16px,4vw,40px) 8px;border-top:1px solid var(--line);max-width:none}
+.read .nav .ps,.blogHome .nav .ps{display:none}
+.read .sh,.blogHome .sh{display:flex;flex-direction:column;padding-bottom:0}
+.read .sh{min-height:100svh}
+.blogHome.list .sh{display:block;padding-bottom:40px}
+.read .art,.blogHome .art{flex:1 0 auto;width:100%}
 .sh .trl{justify-content:flex-start;margin-bottom:0;font-size:17px}
-/* первая страница блога: круги, под ними начало записи */
-.blogHome .pn{padding-bottom:4px}
+/* первая страница блога: круги, под ними сразу вся запись, внизу экрана переход */
 .blogHome .pn .trl{display:flex;justify-content:flex-start;margin-bottom:0;font-size:17px}
 .blogHome .pn .trl span{color:var(--soft-dark)}
 .blogHome .fnd{margin-top:2px}
-.blogHome .fl{height:clamp(300px,100svh - 460px,420px);margin-top:12px}
-.blogHome .gd{display:none}
-.blogHome .pnbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding-top:4px}
-.blogHome .pnbar button{display:inline-flex;align-items:center;gap:10px;min-height:44px}
-.blogHome .pnbar span.ps{color:var(--soft-dark)}
-.blogHome .pnbar button:disabled{opacity:.35}
-.blogHome .sh{padding-top:12px;padding-bottom:16px}
-.blogHome .sh>.trl,.blogHome .bar.nav,.blogHome .art .full,.blogHome .art .nt{display:none}
-.blogHome .bar{position:static;margin-bottom:0}
-.blogHome .art h1{font-size:27px;line-height:1.15}
-.blogHome .art .dt{margin:0;font-size:16px}
-.blogHome .art .tag,.blogHome .art .mus{display:none}
-.blogHome .lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:5px 0 0;font-size:18px;line-height:1.4}
-.blogHome .btns{display:flex;gap:12px;padding-top:14px}
+.blogHome .fl{height:clamp(270px,100svh - 440px,560px);margin-top:12px}
+.blogHome .gd,.blogHome .sh>.trl{display:none}
+.blogHome .sh{padding-top:14px}
+.blog .art h1{font-size:calc(var(--fs)*1.7)}
+.blog .nav .up{display:inline-flex}
 .soc.end{margin-top:18px}
-.btns a,.btns button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #6f8c8a;border-radius:24px;text-decoration:none}
-.btns a{border-color:var(--on-light);background:var(--on-light);color:var(--on-dark)}
-.blogHome.list .fl,.blogHome.list .pnbar{display:none}
+.blogHome.list .fl{display:none}
 .blogHome.list .pn{padding-bottom:14px}
 .about .pn{position:relative;padding:0}
 .about .hd{padding:8px clamp(16px,4vw,40px) 0}
@@ -212,6 +213,8 @@ body{background:var(--light)}
 .mx img{width:100%;max-width:460px}
 .about .sh{padding:30px clamp(16px,4vw,40px) 48px}
 }
+
+@media(max-width:380px){.trl,.sh .trl,.blogHome .pn .trl{gap:0 7px;font-size:15.5px}}
 
 /* ответ на ?own */
 .own{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:0;padding:14px 20px;background:var(--on-light);color:var(--on-dark);font:17px/1.4 var(--sans);text-align:center}

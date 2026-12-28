@@ -72,7 +72,7 @@
       const k = Math.min(1, g.u / 46), order = items.map((q, i) => [q.y * 400 + q.d, i]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);
       water.set(items.map((q, i) => ({ x: dx + g.c[i][0], y: dy + g.c[i][1], r: (16 + q.size * 6.2) * k, n: 1.5 + q.size * .24 + (i * 37 % 10) * .07 + (q.waves || 0) * .22, a: .5 + q.size * .045, on: i === cur, wait: order.indexOf(i) * .13 })));
     }
-    if (window.Water && pn) { water = Water(pn, { place: flood, lost: () => { water = null; draw(); }, calm: () => { const [, y, h] = at(); return [innerWidth < 820 ? y : 64, y + h + 10, .3, look === 'blog' ? .5 : .22]; } }); if (g) { draw(); flood(); } }
+    if (window.Water && pn) { water = Water(pn, { place: flood, lost: () => { water = null; draw(); }, calm: () => { const [, y, h] = at(); return [innerWidth < 900 ? y : 64, y + h + 10, .3, look === 'blog' ? .5 : .22]; } }); if (g) { draw(); flood(); } }
     const splash = (i, a) => { if (!water || !g) return; const [dx, dy] = at(), c = g.c[i]; water.drop(dx + c[0], dy + c[1], a, look === 'blog' ? 90 : 110 + c[2] * 3); };
 
     const mouse = () => matchMedia('(hover: hover)').matches;

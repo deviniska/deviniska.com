@@ -2,13 +2,13 @@
 (function () {
   try { localStorage.lang = document.documentElement.lang; } catch (e) {}
   const D = JSON.parse(document.getElementById('data').textContent), P = D.items, box = document.querySelector('.fl');
-  const tiles = P.map((p) => document.querySelector(`.tile[data-id="${p.id}"]`)), calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = () => innerWidth >= 820 && matchMedia('(hover: hover)').matches;
+  const tiles = P.map((p) => document.querySelector(`.tile[data-id="${p.id}"]`)), calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = () => innerWidth >= 900 && matchMedia('(hover: hover)').matches;
   let wait = 0, now = null;
   const f = new Field(box, { look: 'projects', name: D.map, from: D.from, to: D.to, cur: D.cur, items: P.map((p) => ({ date: p.at, size: p.size, waves: p.others ?? undefined, label: [p.years, p.name] })),
     hover: (i) => { clearTimeout(wait); if (i < 0) { if (D.cur >= 0) show(D.cur); return; } show(i); if (tiles[i]) wait = setTimeout(() => { bring(i); open(tiles[i]); }, 280); },
     pick: (i, touch) => { if (touch && tiles[i]) { show(i); bring(i); } else location.href = P[i].href; } });
   function show(i) { f.set(i); tiles.forEach((t, k) => t && t.classList.toggle('on', k === i)); }
-  function bring(i) { const b = tiles[i].getBoundingClientRect(), top = innerWidth < 820 ? b.top - 14 : b.top - (innerHeight - b.height) / 2; scrollTo({ top: scrollY + top, behavior: calm.matches ? 'auto' : 'smooth' }); }
+  function bring(i) { const b = tiles[i].getBoundingClientRect(), top = innerWidth < 900 ? b.top - 14 : b.top - (innerHeight - b.height) / 2; scrollTo({ top: scrollY + top, behavior: calm.matches ? 'auto' : 'smooth' }); }
 
   // Карточка под мышью: картинка уходит под воду и темнеет, сверху описание. Вода на две карточки: одна открывается, другая ещё гаснет.
   const pool = [];
@@ -33,5 +33,5 @@
     t.addEventListener('focus', () => { if (mouse() && t.matches(':focus-visible')) { show(i); open(t); } }); t.addEventListener('blur', () => close(t));
   });
   addEventListener('resize', () => { if (now) close(now); });
-  if (D.cur < 0 && innerWidth >= 820) { f.set(D.first, true); tiles[D.first]?.classList.add('on'); }
+  if (D.cur < 0 && innerWidth >= 900) { f.set(D.first, true); tiles[D.first]?.classList.add('on'); }
 })();

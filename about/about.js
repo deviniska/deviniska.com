@@ -7,7 +7,7 @@
     const k = a.width / 424, x = a.left - p.left + a.width / 2, y = a.top - p.top + a.height / 2;
     w.set([{ x: x - 14 * k, y: y + 20 * k, r: 430 * k, n: 6, a: .75, wait: .2 }, { x: x + 46 * k, y: y - 30 * k, r: 330 * k, n: 4, a: .5, wait: 1.1 }, { x: x - 60 * k, y: y - 50 * k, r: 560 * k, n: 7, a: .4 }]);
   };
-  w = window.Water && Water(pn, { place, calm: () => [innerWidth < 820 ? 180 : 64, 1e5, .25, 1] }); if (!w) return; place(); me.addEventListener('load', place);
+  w = window.Water && Water(pn, { place, calm: () => [innerWidth < 900 ? 180 : 64, 1e5, .25, 1] }); if (!w) return; place(); me.addEventListener('load', place);
   const at = (e) => { const p = pn.getBoundingClientRect(); return [e.clientX - p.left, e.clientY - p.top]; };
   pn.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const q = at(e); if (Math.hypot(q[0] - last[0], q[1] - last[1]) < 46) return; last = q; w.drop(q[0], q[1], .3, 60, .8); });
   pn.addEventListener('pointerdown', (e) => { if (!e.target.closest('a')) w.drop(...at(e), 1, 170, 1.5); });

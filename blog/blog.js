@@ -1,7 +1,7 @@
 // Блог: круги, поиск, переходы, перевод. Без этого файла записи и ссылки «Предыдущая», «Следующая» всё равно работают.
 (async function () {
   const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)], W = window.BLOG_WORDS;
-  const ROOT = new URL(document.body.dataset.root, location.href).href, phone = () => innerWidth < 820;
+  const ROOT = new URL(document.body.dataset.root, location.href).href, phone = () => innerWidth < 900;
   const get = (k) => { try { return localStorage[k]; } catch (e) { return ''; } }, put = (k, v) => { try { localStorage[k] = v; } catch (e) {} };
   $$('a[href],link[rel=icon]').forEach((a) => { a.href = a.href; });
   const I = await (await fetch(ROOT + 'blog/index.json' + document.body.dataset.v)).json(), N = I.length, byPath = new Map(I.map((p, i) => [p[0], i]));
@@ -29,14 +29,15 @@
 
   // адрес страницы и есть состояние: /blog/, /blog/?q=лодка, /blog/?y=2016, /blog/?t=photo, /запись/
   const url = (o) => o.i !== undefined ? ROOT + I[o.i][0] + '/' : ROOT + ('blog/?' + [o.q && 'q=' + encodeURIComponent(o.q), o.t && 't=' + encodeURIComponent(o.t), o.y && 'y=' + o.y].filter(Boolean).join('&')).replace(/\?$/, '');
+  const here = () => decodeURI(location.href.slice(ROOT.length).split(/[?#]/)[0]).replace(/\/(index\.html)?$/, '');
   const now = () => ({ ...(q && { q }), ...(tag && { t: tag }), ...(y && { y }) });
   const to = (u, state, replace) => { history[replace ? 'replaceState' : 'pushState'](state || {}, '', u); return apply(true); };
   const list = () => (M && !listing ? M : null);
-  const open = (i) => { const m = list() || (listing ? M : null), keep = m && m.includes(i) ? now() : {}; return document.body.classList.contains('blogHome') && phone() && !listing ? to(url(keep), { ...keep, i }, true) : to(url({ i }), keep); };
+  const open = (i) => { const m = list() || (listing ? M : null), keep = m && m.includes(i) ? now() : {}; return document.body.classList.contains('blogHome') && phone() && !listing ? to(url({ i }), { ...keep, home: 1 }, true) : to(url({ i }), keep); };
   const step = (k) => { const m = list(), n = m ? m[m.indexOf(cur) + k] : cur + k; if (n >= 0 && n < N) open(n); };
 
   const f = new Field($('.fl'), { look: 'blog', name: T('map'), cur, from: +I[0][1].slice(0, 4), to: Math.max(new Date().getFullYear(), +I[N - 1][1].slice(0, 4)), items: I.map((p, i) => ({ date: p[1], size: p[3], get label() { return [day(p[1]), name(i)]; } })), pick: (i) => open(i), year: (k) => (y === k && listing ? leave() : to(url({ ...now(), y: k }), {}, listing)) });
-  const leave = () => { q = tag = ''; y = 0; $('.fnd input').value = ''; return to(phone() ? url({}) : url({ i: cur }), phone() ? { i: cur } : {}); };
+  const leave = () => { q = tag = ''; y = 0; $('.fnd input').value = ''; return to(url({ i: cur }), phone() ? { home: 1 } : {}); };
 
   async function show(i) {
     if (+$('.art').dataset.i !== i) {
@@ -55,15 +56,15 @@
     $$('[data-tr]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.tr === tr));
     const inp = $('.fnd input'); inp.placeholder = T('find'); inp.setAttribute('aria-label', T('find'));
     const a = $('.art'), h = $('h1', a), body = $('.body', a), nt = $('.nt', a);
-    if (!a.orig) a.orig = { h: h.textContent, b: body.innerHTML, l: $('.lead', a).textContent };
+    if (!a.orig) a.orig = { h: h.textContent, b: body.innerHTML };
     const t = tr ? $(`template[data-lang="${['', 'lv', 'en'][tr]}"]`, a) : null;
-    h.textContent = t ? t.dataset.title || T('untitled') : I[cur][2] ? a.orig.h : T('untitled'); body.innerHTML = t ? t.innerHTML : a.orig.b; $('.lead', a).textContent = t ? t.content.textContent.trim().slice(0, 260) : a.orig.l;
+    h.textContent = t ? t.dataset.title || T('untitled') : I[cur][2] ? a.orig.h : T('untitled'); body.innerHTML = t ? t.innerHTML : a.orig.b;
     a.lang = t ? ['', 'lv', 'en'][tr] : 'ru'; $('time', a).textContent = day(I[cur][1]); nt.hidden = !tr; nt.textContent = tr ? T(t ? 'done' : 'none') : '';
     const m = list(), n = m ? m.indexOf(cur) : cur, len = m ? m.length : N;
     $$('.ps').forEach((e) => { const s = `${n + 1} ${T('of')} ${len}`; e.textContent = ''; if (m && e.closest('.nav')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.dataset.do = 'list'; b.textContent = s + T('toList'); e.append(b); } else e.textContent = s; });
     $$('[data-go]').forEach((e) => { const k = e.dataset.go === 'prev' ? -1 : 1, i = m ? m[n + k] : cur + k, ok = i >= 0 && i < N; if (e.tagName === 'BUTTON') e.disabled = !ok; else { e.classList.toggle('off', !ok); if (ok) e.href = url({ i }); else e.removeAttribute('href'); } });
-    const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url(now()) : url({});
-    document.title = `${listing || document.body.classList.contains('blogHome') ? T('blog') : name(cur)} | ${T('me')}`;
+    const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url(now()) : url({}); $('.up').textContent = T(m ? 'backFound' : 'all');
+    document.title = `${listing || !byPath.has(here()) ? T('blog') : name(cur)} | ${T('me')}`;
   }
   function rows() {
     const box = $('.ls'); box.textContent = ''; const L2 = [...M].reverse();
@@ -72,15 +73,17 @@
     const where = [tag, y].filter(Boolean).join(', '); $('.fc').textContent = M.length ? (where && !q ? where + ': ' : T('found') + ' ') + M.length + (where && q ? ` (${where})` : '') : T('nothing');
   }
   async function apply(top) {
-    const u = new URL(location.href), s = history.state || {}, p = decodeURI(u.href.slice(ROOT.length).split(/[?#]/)[0]).replace(/\/(index\.html)?$/, ''), home = p === 'blog' || !byPath.has(p);
+    const u = new URL(location.href), s = history.state || {}, p = here(), home = !byPath.has(p) || !!(s.home && phone());
     q = u.searchParams.get('q') ?? s.q ?? ''; y = +(u.searchParams.get('y') ?? s.y ?? 0); tag = u.searchParams.get('t') ?? s.t ?? ''; listing = home && ['q', 'y', 't'].some((k) => u.searchParams.has(k)) && s.i === undefined && !!(q.trim() || y || tag);
-    const i = listing ? cur : home ? s.i ?? N - 1 : byPath.get(p), inp = $('.fnd input'); if (document.activeElement !== inp) inp.value = q; $('.fnd [data-do=clear]').hidden = !inp.value;
+    const i = listing ? cur : byPath.get(p) ?? s.i ?? N - 1, under = document.body.classList.contains('blogHome') && !document.body.classList.contains('list') && home && !listing && phone(), inp = $('.fnd input'); if (document.activeElement !== inp) inp.value = q; $('.fnd [data-do=clear]').hidden = !inp.value;
     if (q.trim() && !texts) { if (listing) $('.fc').textContent = T('loading'); await load(); if (u.href !== location.href) return; }
     M = match(); if (!listing && !(await show(i))) return;
     document.body.className = 'blog ' + (home ? 'blogHome' + (listing ? ' list' : '') : 'read');
     $('.art').hidden = $('.bar.nav').hidden = listing; $('.ls').hidden = $('.bar.found').hidden = !listing;
     if (listing) { shown = 60; rows(); }
-    f.set(cur); f.light(M, y, listing); say(); if (top) scrollTo(0, 0);
+    f.set(cur); f.light(M, y, listing); say(); if (!top) return;
+    // под кругами: пока видны круги, страница стоит на месте, а во время чтения следующая запись открывается с начала
+    const y0 = $('.sh').getBoundingClientRect().top; if (!under) scrollTo(0, 0); else if (y0 < innerHeight * .25) scrollTo(0, scrollY + y0);
   }
 
   document.addEventListener('click', (e) => {
@@ -90,7 +93,7 @@
     else if (b.classList.contains('fd')) { e.preventDefault(); open(+b.dataset.i); }
     else if (b.classList.contains('tag')) { e.preventDefault(); to(url({ t: b.dataset.tag })); }
     else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url(now()));
-    else if (b.dataset.do === 'back') { e.preventDefault(); const m = list(); m ? to(url(now())) : to(url({}), { i: cur }); }
+    else if (b.dataset.do === 'back' || b.dataset.do === 'up') { e.preventDefault(); const m = list(); if (m) to(url(now())); else if (document.body.classList.contains('blogHome')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); else to(url({ i: cur }), { home: 1 }); }
   });
   const inp = $('.fnd input'); inp.addEventListener('focus', load, { once: true });
   inp.addEventListener('input', () => { const v = inp.value; $('.fnd [data-do=clear]').hidden = !v; if (words(v).length || y || tag) to(url({ ...now(), q: v }), {}, listing); else if (listing) leave(); });

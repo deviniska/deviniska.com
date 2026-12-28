@@ -8,7 +8,7 @@ export const LEFT = '<svg width="10" height="18" viewBox="0 0 10 18" aria-hidden
 export const RIGHT = '<svg width="10" height="18" viewBox="0 0 10 18" aria-hidden="true"><path d="M1 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const cap = (m, L) => m.cap[L] ? `<figcaption>${text(m.cap[L])}</figcaption>` : '';
 const video = (m, L, p) => `<figure>${player(/^[\w-]{11}$/.test(m.src) ? 'https://youtu.be/' + m.src : m.src, `${W.play[L]}: ${p.name[L]}`)}${cap(m, L)}</figure>`;
-const photo = (m, L, p, root, cls = '') => `<figure${cls ? ` class="${cls}"` : ''}>${img(root, m.src, m.cap[L] || p.name[L], cls ? '(max-width: 819px) 92vw, 56vw' : '(max-width: 819px) 92vw, 28vw', !cls)}${cap(m, L)}</figure>`;
+const photo = (m, L, p, root, cls = '') => `<figure${cls ? ` class="${cls}"` : ''}>${img(root, m.src, m.cap[L] || p.name[L], cls ? '(max-width: 899px) 92vw, 56vw' : '(max-width: 899px) 92vw, 28vw', !cls)}${cap(m, L)}</figure>`;
 const label = (u) => /\.pdf$/i.test(u) ? 'PDF: ' + decodeURIComponent(u.split('/').pop()) : new URL(u).hostname.replace(/^www\./, '');
 
 export function project(p, i, P, L, site, now) {
