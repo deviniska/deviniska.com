@@ -1,4 +1,34 @@
 {
+ "27": [
+  {
+   "kind": "video",
+   "src": "7vaZBdR8qt4",
+   "langs": [
+    "ru",
+    "lv",
+    "en"
+   ],
+   "cap": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "projects/27/photos/screenshot-2026-02-23-151313.jpg",
+   "langs": [
+    "ru",
+    "lv",
+    "en"
+   ],
+   "cap": [
+    "",
+    "",
+    ""
+   ]
+  }
+ ],
  "kocha-kinoko": [
   {
    "kind": "video",
@@ -2000,36 +2030,6 @@
   {
    "kind": "photo",
    "src": "projects/spotlight/photos/dg768743.jpg",
-   "langs": [
-    "ru",
-    "lv",
-    "en"
-   ],
-   "cap": [
-    "",
-    "",
-    ""
-   ]
-  }
- ],
- "27": [
-  {
-   "kind": "video",
-   "src": "7vaZBdR8qt4",
-   "langs": [
-    "ru",
-    "lv",
-    "en"
-   ],
-   "cap": [
-    "",
-    "",
-    ""
-   ]
-  },
-  {
-   "kind": "photo",
-   "src": "projects/27/photos/screenshot-2026-02-23-151313.jpg",
    "langs": [
     "ru",
     "lv",

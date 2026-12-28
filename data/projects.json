@@ -16,7 +16,6 @@
   "start": "2025-02",
   "end": "now",
   "mine": null,
-  "others": null,
   "about": [
    "Эксперимент по созданию искусственного мицелия. Реализуя сигнальный и транспортный функционал в латуни и чугуне, мы превращаем изолированные культуры в единый организм.",
    "Kvazibioloģisks eksperiments mākslīgā micēlija radīšanai. Implementējot signālu un transporta funkcijas, atsevišķas tējas sēnes tiek apvienotas vienotā organismā.",
@@ -45,7 +44,6 @@
   "start": "2025-10",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Мне надо прожить вслух мою историю. И эта история опять меня съест. А значит, её нужно выпускать в контролируемом пространстве.",
    "Man ir jāizdzīvo savs stāsts skaļi. Un šis stāsts mani atkal aprīs. Tas nozīmē, ka tas ir jāizlaiž kontrolētā telpā.",
@@ -74,7 +72,6 @@
   "start": "2025-07",
   "end": "now",
   "mine": null,
-  "others": null,
   "about": [
    "Не изученная ферритовая форма жизни, явно реагирующая на присутствие человека. Буквально это железное сердце, которому нужно ваше.",
    "Vēl neizpētīta ferīta dzīvības forma, kas acīmredzami reaģē uz cilvēka klātbūtni. Burtiski tā ir dzelzs sirds, kurai vajadzīga jūsējā.",
@@ -103,7 +100,6 @@
   "start": "2026-11",
   "end": "now",
   "mine": null,
-  "others": null,
   "about": [
    "Другие элементы сети, найденные по всему миру.",
    "Citi tīkla elementi, atrasti visā pasaulē.",
@@ -132,7 +128,6 @@
   "start": "2015-05",
   "end": "2019-05",
   "mine": null,
-  "others": null,
   "about": [
    "Перформативная трилогия, исследующая взаимодействие автора и зрителей через произведение.",
    "Performatīva triloģija par mijiedarbību starp autoru, viņa radīto darbu un auditoriju.",
@@ -161,7 +156,6 @@
   "start": "2022-08",
   "end": "2024-01",
   "mine": null,
-  "others": null,
   "about": [
    "Всё дело в том, что я вижу. Замечаю. Запоминаю. И даже если не вижу, то додумываю, придумываю, помню. Например, о тебе.",
    "Lieta tāda, ka es redzu. Pamanu. Iegaumēju. Un pat ja neredzu, tad izdomāju, piedomāju, atceros. Piemēram, par tevi.",
@@ -190,7 +184,6 @@
   "start": "2017-05",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Автор документирует реакцию зрителей на перформанс и противопоставляет ей собственный творческий процесс.",
    "Grāmata pēta mijiedarbības brīdi ar skatītāju, pretstatot māksliniecisko pašapzināšanās procesu un artikulētu auditorijas reakciju.",
@@ -219,7 +212,6 @@
   "start": "2026-01",
   "end": "2026-04",
   "mine": null,
-  "others": null,
   "about": [
    "Мы договорились, что наша выставка о встрече. Ладонями вверх. С широко закрытыми от страха и удовольствия глазами.",
    "Mēs vienojāmies, ka mūsu izstāde ir par satikšanos. Plaukstām augšup. Ar acīm, kas plaši aizvērtas bailēs un baudā.",
@@ -248,7 +240,6 @@
   "start": "2014-09",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Режиссура, съёмка, монтаж: Денис Эвин. Исполняет Ansamblis Manta, музыка: Edgars Šubrovskis, слова: Klāvs Elsbergs.",
    "Režija, kamera, montāža: Deniss Evins. Izpilda Ansamblis Manta, mūzika: Edgars Šubrovskis, vārdi: Klāvs Elsbergs.",
@@ -277,7 +268,6 @@
   "start": "2025-05",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Растения, стекло, переработанные радиолампы и пластик, компьютерные компоненты, LED.",
    "Augi, stikls, pārstrādātas termioniskās lampas un plastmasa, datoru komponentes, LED.",
@@ -306,7 +296,6 @@
   "start": "2014-06",
   "end": "2014-12",
   "mine": null,
-  "others": null,
   "about": [
    "Режиссура, съёмка, монтаж: Денис Эвин. Музыка: Vadik Squarez, голоса: Edgars Gramsts, Justīne Šteina.",
    "Režija, kamera, montāža: Deniss Evins. Mūzika: Vadik Squarez, balsis: Edgars Gramsts, Justīne Šteina.",
@@ -335,7 +324,6 @@
   "start": "2026-01",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Быть увиденным. Примерно на минуту. Зажмуриться. И остаться в живых.",
    "Tikt ieraudzītam. Aptuveni uz minūti. Aizžmiegt acis. Un palikt dzīvam.",
@@ -364,7 +352,6 @@
   "start": "2021-05",
   "end": "2022-10",
   "mine": null,
-  "others": null,
   "about": [
    "Театральная постановка, получившая неожиданное продолжение на экране, в ответ на ограничения публичных встреч во время пандемии Covid-19.",
    "Teātra iestudējums, kas saņēma negaidītu turpinājumu digitālajā ekrānā, reaģējot uz pulcēšanās ierobežojumiem Covid-19 pandēmijas laikā.",
@@ -393,7 +380,6 @@
   "start": "2017-07",
   "end": "2020",
   "mine": null,
-  "others": null,
   "about": [
    "Серия видео на музыку Антона Кривули. Отметка времени моего подсознания.",
    "Videodarbu sērija ar Antona Krivuļas mūziku. Manas zemapziņas laika zīmogs.",
@@ -422,7 +408,6 @@
   "start": "2016-07",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Режиссура, съёмка, монтаж: Денис Эвин. Голос за кадром: Julia Ruiz, музыка: Angelo Badalamenti.",
    "Režija, kamera, montāža: Deniss Evins. Aizkadra balss: Julia Ruiz, mūzika: Angelo Badalamenti.",
@@ -451,7 +436,6 @@
   "start": "2020-02",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Сто пятьдесят фраз, которые мы слышали в детстве или уже сами говорим своим детям. «Закрой рот и ешь».",
    "Ap simt piecdesmit frāžu, ko dzirdējām bērnībā vai jau paši sakām saviem bērniem. «Aizver muti un ēd.»",
@@ -480,7 +464,6 @@
   "start": "2018-12",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Режиссура и монтаж: Денис Эвин. Текст и исполнение: АК, музыка: Nemaier. Кадры из фильмов Владимира Кобрина.",
    "Režija un montāža: Deniss Evins. Teksts un izpildījums: AK, mūzika: Nemaier. Kadri no Vladimira Kobrina filmām.",
@@ -509,7 +492,6 @@
   "start": "2017-07",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Зрителю давалась возможность ощутить полную беспомощность, несмотря на видимость управления событиями на карте мира.",
    "Skatītājam tika dota iespēja sajusties pilnīgi bezpalīdzīgam, neskatoties uz ilūziju par kontroli pār notiekošo pasaules kartē.",
@@ -538,7 +520,6 @@
   "start": "2017-08",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Текст стихотворения, нанесённый на бетонные плиты морского мола, стирается под действием волн, реализуя заложенный в него смысл.",
    "Dzejoļa teksts, uzklāts uz jūras mola betona plāksnēm, tiek viļņu izdzēsts, tādējādi piepildot tajā ietverto nozīmi.",
@@ -567,7 +548,6 @@
   "start": "2021-03",
   "end": "",
   "mine": null,
-  "others": null,
   "about": [
    "Чтение манифеста в формате диалога. Мы пытались сохранить пространство искренности, как с собой, так и с другим.",
    "Manifesta lasījums dialoga formātā. Mēs centāmies saglabāt sirsnības telpu gan ar sevi, gan ar otro.",

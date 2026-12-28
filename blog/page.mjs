@@ -2,6 +2,9 @@ import { BLOG, W, day } from '../shared/words.mjs';
 import { page, header, text, esc, paragraphs, rootOf, go } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
 import { img, player } from '../shared/pictures.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+// описания снимков для тех, кто слушает страницу: имя файла → что на снимке
+const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
 const t = (k, cls = '') => `<span data-t="${k}"${cls && ` class="${cls}"`}>${BLOG[k][0]}</span>`;
 const switcher = '<div class="trl" role="group"><button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
 
@@ -13,7 +16,7 @@ export function tidy(s) {
 }
 
 export function article(p, i, root) {
-  const pics = (p.files || []).map((f, k) => `<figure class="ph">${img(root, f, p.alt?.[k] || p.title || day(p.date, 0), '(max-width: 819px) 92vw, 44vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
+  const pics = (p.files || []).map((f, k) => `<figure class="ph">${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 819px) 92vw, 44vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
   const lead = tidy(p.text).replace(/\s+/g, ' ').slice(0, 260);
   return `<article class="art" lang="ru" data-i="${i}">
 <p class="dt"><time datetime="${p.date}">${day(p.date, 0)}</time></p>
