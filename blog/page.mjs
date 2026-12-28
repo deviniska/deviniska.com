@@ -37,7 +37,7 @@ ${Object.entries(p.tr || {}).filter(([, x]) => x.text).map(([l, x]) => `<templat
 export function post(B, i, site, home) {
   const p = B[i], path = home ? 'blog' : p.path, root = rootOf(path), prev = B[i - 1], next = B[i + 1], pos = `${i + 1} ${BLOG.of[0]} ${B.length}`;
   const nav = (q, k, a, b) => `<a data-go="${k}"${q ? ` href="${go(root, q.path)}"` : ' class="off"'}>${a}${t(k)}${b}</a>`;
-  return page({ L: 0, root, site, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: tidy(p.text).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
+  return page({ L: 0, root, site, at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: tidy(p.text).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
 <section class="pn">
 ${header({ L: 0, root, cur: 'blog', keys: true })}
 ${switcher}

@@ -4,7 +4,7 @@ import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsS
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter } from './shared/layout.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, links } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
@@ -47,7 +47,7 @@ for (const L of [0, 1, 2]) {
 function own(p, i, L, file = 'index', at = p.path) {
   const l = LANGS[L], f = `projects/${p.slug}/${file}.html`, root = rootOf(at[L]), words = `projects/${p.slug}/data/${l}.json`, D = existsSync(words) ? json(words) : null;
   const V = { lang: l, root, v: version.q, here: `${root}projects/${p.slug}/`, home: go(root, HOME[L]), site: site.url, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[l]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', json: JSON.stringify(D).replace(/</g, '\\u003c'),
-    alternate: at.map((a, n) => a ? `<link rel="alternate" hreflang="${LANGS[n]}" href="${go(root, a)}">` : '').filter(Boolean).join('\n'), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
+    alternate: links(site, at[L], at.filter(Boolean).length > 1 ? at : []), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
   const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '' };
   const html = read(f, 'utf8').replace(/\{\{([\w-]+)((?::[\w.-]+)*)\}\}/g, (m, k, a) => { const r = a ? F[k]?.(...a.slice(1).split(':')) : V[k]; if (r === undefined) throw new Error(`${f}: не знаю ${m}`); return r; });
   // счётчик стоит на всех страницах проекта, у которых есть три языка, вход с выбором языка не считается

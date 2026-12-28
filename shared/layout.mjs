@@ -23,7 +23,10 @@ export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}">${s
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
 export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';
 
-export function page({ L, root, title, desc, image, paths, body, cls, scripts = [], site, data, count }) {
+// главный адрес страницы и её другие языки, для поисковиков
+export const links = (site, at, paths) => [`<link rel="canonical" href="${site.url}/${at ? at + '/' : ''}">`, ...(paths || []).map((p, i) => p === undefined ? '' : `<link rel="alternate" hreflang="${LANGS[i]}" href="${site.url}/${p ? p + '/' : ''}">`)].filter(Boolean).join('\n') + '\n';
+
+export function page({ L, root, title, desc, image, paths, at = paths[L], body, cls, scripts = [], site, data, count }) {
   const full = title ? `${title} | ${W.me[L]}` : W.me[L];
   return `<!doctype html>
 <html lang="${LANGS[L]}">
@@ -34,7 +37,7 @@ export function page({ L, root, title, desc, image, paths, body, cls, scripts = 
 <meta name="description" content="${esc(desc)}">
 ${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
-${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${paths ? paths.map((p, i) => `<link rel="alternate" hreflang="${LANGS[i]}" href="${go(root, p)}">`).join('\n') + '\n' : ''}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
+${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${links(site, at, paths)}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}shared/fonts/alegreya-sans-${L ? 'latin' : 'cyrillic'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}shared/site.css${version.q}">
 </head>

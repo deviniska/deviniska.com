@@ -2,8 +2,9 @@
 
 Архив проектов и блог Дениса Эвина. Сайт собирается из файлов одной командой, без баз данных и без сторонних библиотек.
 
-Тестовый адрес: https://deviniska.github.io/deviniska.com/
-Пока сайт тестовый, он закрыт от поисковиков (`"noindex": true` в `data/settings.json`).
+Адрес: https://deviniska.com. Файлы отдаёт GitHub Pages, старый адрес https://deviniska.github.io/deviniska.com/ ведёт туда же.
+Домен и DNS в Hostinger: у `@` четыре записи A (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), у `www` запись CNAME `deviniska.github.io`. Имя домена стоит и в GitHub: Settings → Pages → Custom domain.
+Закрыть сайт от поисковиков: `"noindex": true` в `data/settings.json`.
 
 ## Что где лежит
 

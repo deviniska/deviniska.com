@@ -16,7 +16,7 @@ const sign = (p) => { if (!p.mine && !p.others) return ''; const r = 5 + 2.6 * p
 export function home(P, L, site, now) {
   const path = HOME[L], root = rootOf(path), langs = (cls) => langbar({ L, root, paths: HOME, cls });
   const tiles = P.map((p, i) => `<a class="tile" data-id="${p.slug}" href="${go(root, p.path[L])}"><span class="im"><img src="${root}${p.cover}" alt="" width="1200" height="675"${i > 3 ? ' loading="lazy"' : ''}><span class="ov"><span>${text(p.about[L])}</span><span class="pr">${W.press[L]}</span></span></span><span class="tx">${sign(p)}<span class="tr"><span class="nm">${text(p.name[L])}</span><span class="y1">${p.years[L]}</span></span><span class="gn">${text(p.genre[L])}<span class="y2">, ${p.years[L]}</span></span><span class="ds">${text(p.about[L])}</span><span class="mr">${W.more[L]}</span></span></a>`).join('\n');
-  return page({ L, root, site, cls: 'home', count: '', desc: W.descHome[L], paths: HOME, data: fieldData(P, L, root, '', now), scripts: ['shared/water.js', 'shared/field.js', 'home/home.js'], body: `<div class="sp">
+  return page({ L, root, site, cls: 'home', count: '', desc: W.descHome[L], image: `${site.url}/${P[0].cover}`, paths: HOME, data: fieldData(P, L, root, '', now), scripts: ['shared/water.js', 'shared/field.js', 'home/home.js'], body: `<div class="sp">
 <section class="pn" aria-label="${W.allProjects[L]}">
 ${header({ L, root, cur: 'projects', langs: langs('l2') })}
 ${panel(P, L)}
