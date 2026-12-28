@@ -34,6 +34,4 @@
   });
   addEventListener('resize', () => { if (now) close(now); });
   if (D.cur < 0 && innerWidth >= 820) { f.set(D.first, true); tiles[D.first]?.classList.add('on'); }
-  // видео с YouTube загружается только после нажатия
-  document.addEventListener('click', (e) => { const a = e.target.closest('.yt'); if (!a || !a.dataset.id) return; e.preventDefault(); const v = document.createElement('iframe'); v.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1`; v.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; v.title = a.getAttribute('aria-label'); a.replaceChildren(v); a.removeAttribute('href'); delete a.dataset.id; });
 })();

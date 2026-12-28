@@ -54,7 +54,6 @@ export const BLOG = {
   untitled: ['Без названия', 'Bez nosaukuma', 'Untitled'],
   done: ['', 'Mašīntulkojums. Autors to nav pārbaudījis.', 'Machine translation. The author has not checked it.'],
   none: ['', 'Šī ieraksta tulkojums vēl nav gatavs, zemāk ir oriģināls.', 'This post is not translated yet, the original is below.'],
-  photo: ['К этой записи есть фотографии, они ещё не перенесены.', 'Šim ierakstam ir fotogrāfijas, tās vēl nav pārnestas.', 'This post has photos, they have not been moved yet.'],
 };
 const M = [
   ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],

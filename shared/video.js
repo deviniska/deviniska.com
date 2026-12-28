@@ -1,0 +1,2 @@
+// Видео с YouTube и Vimeo загружается только после нажатия
+document.addEventListener('click', (e) => { const a = e.target.closest('.yt'); if (!a || !a.dataset.src || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); const v = document.createElement('iframe'); v.src = a.dataset.src; v.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; v.title = a.getAttribute('aria-label'); a.replaceChildren(v); a.removeAttribute('href'); delete a.dataset.src; });

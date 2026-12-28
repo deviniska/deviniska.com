@@ -9,6 +9,7 @@ import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
 import { post, words, tidy } from './blog/page.mjs';
+import { SMALL } from './shared/pictures.mjs';
 
 const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), pages = new Map();
 const put = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
@@ -24,10 +25,11 @@ const posts = B.filter((p) => p.show !== false).map((p, n) => [p, n]).sort(([a, 
 const now = Math.max(new Date().getFullYear(), +posts.at(-1).date.slice(0, 4));
 
 // проекты: строка в data/projects.json и, если есть, папка projects/<папка>
-const texts = json('data/texts.json'), media = json('data/media.json'), M = json('media/list.json');
+const texts = json('data/texts.json'), media = json('data/media.json');
+const there = (f, who) => existsSync(f) || (console.warn(`Нет картинки ${f} (${who}), страница выйдет без неё`), false);
 const span = (a, b, L) => { const y = a.slice(0, 4), z = b.slice(0, 4); return b === 'now' ? `${W.since[L]} ${y}` : z && z !== y ? `${y}–${z}` : y; };
 const last = (p) => p.end === 'now' ? '9999' : ((d) => d.length === 4 ? d + '-12' : d.slice(0, 7))(p.end || p.start);
-const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).map((m) => ({ ...m, file: M[m.src] || m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
+const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).filter((m) => m.kind === 'video' || there(m.src, p.slug)).map((m) => ({ ...m, file: m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
 // ширина круга: «Резонанс мой» из таблицы, а пока он пуст, объём страницы (текст и фотографии), как в блоге
 const bulk = (p) => (p.text?.ru?.text.length || 0) + 350 * p.media.length, most = Math.max(...P.map(bulk));
 P.forEach((p) => { p.size = p.mine || (p.elsewhere || p.own ? 8 : Math.round(20 * (1.5 + 8.5 * Math.sqrt(bulk(p) / most))) / 20); });
@@ -44,7 +46,7 @@ function own(p, i, L) {
   return read(`projects/${p.slug}/index.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in V)) throw new Error(`projects/${p.slug}/index.html: не знаю {{${k}}}`); return V[k]; });
 }
 
-posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => M[x]).filter(Boolean); if (f.length) p.files = f; } });
+posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => 'media/' + x).filter((x) => there(x, p.path)); if (f.length) p.files = f; } });
 posts.forEach((p, i) => add(p.path, post(posts, i, site)));
 add('blog', post(posts, posts.length - 1, site, true));
 for (const l of ['ru', 'lv']) put(`${l}/blog/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../blog/"><meta name="robots" content="noindex"><a href="../../blog/">Blog</a>`);
@@ -54,7 +56,7 @@ put('blog/words.js', words());
 
 // файлы как есть
 const files = (d, ok = () => true) => existsSync(d) && cpSync(d, join(OUT, d), { recursive: true, filter: (f) => statSync(f).isDirectory() || ok(f) });
-files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('.json')); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/index\.html$/.test(f.replace(/\\/g, '/')));
+files('shared', (f) => !f.endsWith('.mjs')); files('media'); if (existsSync(SMALL)) cpSync(SMALL, join(OUT, 'small'), { recursive: true }); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/index\.html$/.test(f.replace(/\\/g, '/')));
 for (const f of ['home/home.js', 'about/about.js', 'blog/blog.js']) put(f, read(f));
 put('.nojekyll', '');
 put('404.html', `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0b1315;color:#e7eeec;font:20px/1.5 Georgia,serif}a{color:inherit}</style><body><p>Такой страницы нет. Šādas lapas nav. This page does not exist.</p><p><a id="h" href="/">deviniska.com</a></p><script>// записи раньше открывались и по адресам /ru/… и /lv/…: блог теперь один

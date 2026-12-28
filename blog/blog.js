@@ -41,6 +41,7 @@
       const u = url({ i }), n = ++job, html = await (await fetch(u)).text(); if (n !== job) return false;
       const a = new DOMParser().parseFromString(html, 'text/html').querySelector('.art');
       a.querySelectorAll('[src],[href]').forEach((e) => { for (const k of ['src', 'href']) if (e.hasAttribute(k)) e.setAttribute(k, new URL(e.getAttribute(k), u).href); });
+      a.querySelectorAll('[srcset]').forEach((e) => { e.srcset = e.getAttribute('srcset').split(', ').map((x) => { const [f, w] = x.split(' '); return new URL(f, u).href + ' ' + w; }).join(', '); });
       $('.art').replaceWith(document.adoptNode(a));
     }
     cur = i; return true;
