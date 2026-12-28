@@ -6,7 +6,7 @@
  *   2. Меню «Сайт → Обновить сайт» отправляет на сайт всё, что изменено в таблице.
  *   3. Считает просмотры страниц проектов и раз в сутки переводит их в волны («Резонанс чужой»).
  *
- * Скрипт живёт в таблице: Расширения → Apps Script. Ключ GitHub лежит не здесь, а в свойствах скрипта (GITHUB_TOKEN).
+ * Скрипт живёт в таблице: Extensions → Apps Script. Ключ GitHub лежит не здесь, а в свойствах скрипта (GITHUB_TOKEN).
  * Рабочая копия этого файла: apps-script/Site.gs в репозитории.
  */
 const REPO = 'deviniska/deviniska.com';
@@ -15,15 +15,6 @@ const SITE = 'https://deviniska.github.io/deviniska.com/'; // после пер�
 const ZONE = 'Europe/Riga';
 const ASK = { date: 'Дата', title: 'Заголовок', text: 'Текст', photos: 'Фотографии', caps: 'Подписи к фотографиям', video: 'Видео' }; // вопросы формы
 const EXTRA = ['Видео', 'Подписи', 'Заголовок LV', 'Текст LV', 'Заголовок EN', 'Текст EN', 'Отпечаток', 'Фото в Drive']; // колонки листа «Блог», которые пишет скрипт
-
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Сайт')
-    .addItem('Обновить сайт', 'updateSite')
-    .addItem('Открыть форму для записи', 'showForm')
-    .addSeparator()
-    .addItem('Проверить связь', 'check')
-    .addToUi();
-}
 
 // ─── Установка. Запустить один раз, повторный запуск ничего не испортит ───
 
@@ -52,6 +43,15 @@ function setup() {
   ScriptApp.newTrigger('onPost').forForm(form).onFormSubmit().create();
   ScriptApp.newTrigger('countWaves').timeBased().everyDays(1).atHour(5).inTimezone(ZONE).create();
   console.log('Готово. Форма для редактирования: ' + form.getEditUrl());
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Сайт')
+    .addItem('Обновить сайт', 'updateSite')
+    .addItem('Открыть форму для записи', 'showForm')
+    .addSeparator()
+    .addItem('Проверить связь', 'check')
+    .addToUi();
 }
 
 // Адреса и готовые переводы записываются в таблицу, чтобы правка заголовка не меняла адрес записи
@@ -85,7 +85,7 @@ function check() {
 
 function onPost(e) {
   const me = Session.getEffectiveUser().getEmail(), from = e.response.getRespondentEmail();
-  if (from.toLowerCase() !== me.toLowerCase()) { mail_('Чужая запись не опубликована', `Кто-то заполнил форму блога (${from || 'адрес неизвестен'}). На сайт ничего не попало.\n\nЕсли это был ты, открой форму, Настройки → Ответы → Собирать адреса электронной почты → «Подтверждённые».`); return; }
+  if (from.toLowerCase() !== me.toLowerCase()) { mail_('Чужая запись не опубликована', `Кто-то заполнил форму блога (${from || 'адрес неизвестен'}). На сайт ничего не попало.\n\nЕсли это был ты, открой форму, Settings → Responses → Collect email addresses → Verified.`); return; }
   const a = {}; e.response.getItemResponses().forEach((x) => { a[x.getItem().getTitle()] = x.getResponse(); });
   const lock = LockService.getScriptLock(); lock.waitLock(120000);
   try {
