@@ -29,7 +29,9 @@ const texts = json('data/texts.json'), media = json('data/media.json'), visits =
 const there = (f, who) => existsSync(f) || (console.warn(`Нет картинки ${f} (${who}), страница выйдет без неё`), false);
 const span = (a, b, L) => { const y = a.slice(0, 4), z = b.slice(0, 4); return b === 'now' ? `${W.since[L]} ${y}` : z && z !== y ? `${y}–${z}` : y; };
 const last = (p) => p.end === 'now' ? '9999' : ((d) => d.length === 4 ? d + '-12' : d.slice(0, 7))(p.end || p.start);
-const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, others: visits[p.slug] || null, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).filter((m) => m.kind === 'video' || there(m.src, p.slug)).map((m) => ({ ...m, file: m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
+// у проекта может быть несколько своих страниц: projects/<папка>/pages.json, имя файла и его адреса на трёх языках
+const subpages = (d) => existsSync(`${d}/pages.json`) ? Object.fromEntries(Object.entries(json(`${d}/pages.json`)).map(([k, a]) => [k, LANGS.map((l) => a[l])])) : {};
+const P = json('data/projects.json').filter((p) => p.show).map((p) => { const d = `projects/${p.slug}`; return { ...p, others: visits[p.slug] || null, last: last(p), at: p.start.length === 4 ? p.start + '-12-15' : p.start, years: LANGS.map((_, L) => span(p.start, p.end, L)), text: texts[p.slug], media: (media[p.slug] || []).filter((m) => m.kind === 'video' || there(m.src, p.slug)).map((m) => ({ ...m, file: m.src })), cover: existsSync(`${d}/cover.jpg`) ? `${d}/cover.jpg` : 'shared/icon.svg', own: existsSync(`${d}/index.html`), sub: subpages(d), elsewhere: !texts[p.slug] && !existsSync(`${d}/index.html`) }; });
 // ширина круга: «Резонанс мой» из таблицы, а пока он пуст, объём страницы (текст и фотографии), как в блоге
 const bulk = (p) => (p.text?.ru?.text.length || 0) + 350 * p.media.length, most = Math.max(...P.map(bulk));
 P.forEach((p) => { p.size = p.mine || (p.elsewhere || p.own ? 8 : Math.round(20 * (1.5 + 8.5 * Math.sqrt(bulk(p) / most))) / 20); });
@@ -39,11 +41,17 @@ for (const L of [0, 1, 2]) {
   add(HOME[L], home(P, L, site, now));
   add(ABOUT[L], about(json('data/about.json'), L, site, posts.find((p) => p.path === site.keyPost)?.path));
   P.forEach((p, i) => add(p.path[L], p.own ? own(p, i, L) : project(p, i, P, L, site, now)));
+  P.forEach((p, i) => { for (const [k, a] of Object.entries(p.sub)) if (a[L]) add(a[L], own(p, i, L, k, a)); });
 }
-// своя страница проекта: любой html, в котором доступны {{lang}}, {{root}}, {{here}}, {{title}}, {{about}}, {{years}}, {{header}}, {{text}}, {{data}}
-function own(p, i, L) {
-  const root = rootOf(p.path[L]), V = { lang: LANGS[L], root, v: version.q, here: `${root}projects/${p.slug}/`, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[LANGS[L]]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', data: JSON.stringify({ slug: p.slug, lang: LANGS[L], name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: p.path.map((x) => go(root, x)) }).replace(/</g, '\\u003c') };
-  return read(`projects/${p.slug}/index.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in V)) throw new Error(`projects/${p.slug}/index.html: не знаю {{${k}}}`); return V[k]; }).replace('</body>', () => counter(site, root, p.slug) + '</body>');
+// своя страница проекта: любой html, что можно в нём писать, перечислено в README
+function own(p, i, L, file = 'index', at = p.path) {
+  const l = LANGS[L], f = `projects/${p.slug}/${file}.html`, root = rootOf(at[L]), words = `projects/${p.slug}/data/${l}.json`, D = existsSync(words) ? json(words) : null;
+  const V = { lang: l, root, v: version.q, here: `${root}projects/${p.slug}/`, home: go(root, HOME[L]), site: site.url, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[l]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', json: JSON.stringify(D).replace(/</g, '\\u003c'),
+    alternate: at.map((a, n) => a ? `<link rel="alternate" hreflang="${LANGS[n]}" href="${go(root, a)}">` : '').filter(Boolean).join('\n'), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
+  const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '' };
+  const html = read(f, 'utf8').replace(/\{\{([\w-]+)((?::[\w.-]+)*)\}\}/g, (m, k, a) => { const r = a ? F[k]?.(...a.slice(1).split(':')) : V[k]; if (r === undefined) throw new Error(`${f}: не знаю ${m}`); return r; });
+  // счётчик стоит на всех страницах проекта, у которых есть три языка, вход с выбором языка не считается
+  return at.every(Boolean) ? html.replace('</body>', () => counter(site, root, p.slug, [p.path, ...Object.values(p.sub).filter((a) => a.every(Boolean))].flat()) + '</body>') : html;
 }
 
 posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => 'media/' + x).filter((x) => there(x, p.path)); if (f.length) p.files = f; } });
@@ -56,7 +64,7 @@ put('blog/words.js', words());
 
 // файлы как есть
 const files = (d, ok = () => true) => existsSync(d) && cpSync(d, join(OUT, d), { recursive: true, filter: (f) => statSync(f).isDirectory() || ok(f) });
-files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('.json')); if (existsSync(SMALL)) cpSync(SMALL, join(OUT, 'small'), { recursive: true }); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/index\.html$/.test(f.replace(/\\/g, '/')));
+files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('.json')); if (existsSync(SMALL)) cpSync(SMALL, join(OUT, 'small'), { recursive: true }); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/([^/]+\.(html|mjs|md)|pages\.json|data(\/.*)?)$/.test(f.replace(/\\/g, '/')));
 for (const f of ['home/home.js', 'about/about.js', 'blog/blog.js']) put(f, read(f));
 put('.nojekyll', '');
 put('404.html', `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0b1315;color:#e7eeec;font:20px/1.5 Georgia,serif}a{color:inherit}</style><body><p>Такой страницы нет. Šādas lapas nav. This page does not exist.</p><p><a id="h" href="/">deviniska.com</a></p><script>// записи раньше открывались и по адресам /ru/… и /lv/…: блог теперь один

@@ -18,7 +18,7 @@ export function header({ L, root, cur, langs = '', keys = false }) {
 export const langbar = ({ L, root, paths, cls }) => `<div class="lang ${cls}" role="group" aria-label="${W.langs[L]}">${LANGS.map((l, i) => `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>`;
 
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
-export const counter = (site, root, slug) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}"` : ''} defer></script>\n` : '';
+export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';
 
 export function page({ L, root, title, desc, image, paths, body, cls, scripts = [], site, data, count }) {
   const full = title ? `${title} | ${W.me[L]}` : W.me[L];
@@ -38,7 +38,7 @@ ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${paths ? 
 <body class="${cls}" data-root="${root}" data-v="${version.q}">
 ${body}
 ${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${scripts.map((s) => `<script src="${root}${s}${version.q}" defer></script>`).join('\n')}
-${count === undefined ? '' : counter(site, root, count)}</body>
+${count === undefined ? '' : counter(site, root, count, paths)}</body>
 </html>
 `;
 }

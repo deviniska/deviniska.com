@@ -8,6 +8,11 @@
   if (m) { const p = document.createElement('p'); p.className = 'own'; p.textContent = own ? 'Посещения с этого устройства не считаются' : 'Посещения с этого устройства снова считаются'; document.body.append(p); }
   const nav = performance.getEntriesByType('navigation')[0];
   if (!s.dataset.slug || !s.dataset.to || own || navigator.webdriver || (nav && nav.type !== 'navigate') || /^(localhost|127\.|\[)/.test(location.hostname)) return;
-  let t = 0, alive = false; const E = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], on = (e) => { if (!e.isTrusted) return; alive = true; E.forEach((k) => removeEventListener(k, on)); }; E.forEach((k) => addEventListener(k, on, { passive: true }));
-  const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++t >= 10 && alive) { clearInterval(tick); navigator.sendBeacon(s.dataset.to, s.dataset.slug); } }, 1000);
+  // страницы одного проекта и его языки: один приход, а не несколько. Если до десятой секунды перешли на соседнюю страницу проекта, он засчитывается сразу
+  const path = (u) => { try { const x = new URL(u, location.href); return x.origin + x.pathname.replace(/\/$/, ''); } catch (e) { return ''; } }, all = (s.dataset.pages || '').split(' ').filter(Boolean).map(path), inside = (u) => !!u && all.includes(path(u));
+  if (inside(document.referrer)) return;
+  let t = 0, alive = false, sent = false; const E = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'], on = (e) => { if (!e.isTrusted) return; alive = true; E.forEach((k) => removeEventListener(k, on)); }; E.forEach((k) => addEventListener(k, on, { passive: true }));
+  const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++t >= 10 && alive) send(); }, 1000), send = () => { if (sent) return; sent = true; clearInterval(tick); navigator.sendBeacon(s.dataset.to, s.dataset.slug); };
+  addEventListener('click', (e) => { const a = e.isTrusted && e.target.closest?.('a[href]'); if (a && inside(a.href)) send(); });
+  addEventListener('blur', () => { if (document.activeElement?.tagName === 'IFRAME') alive = true; }); // нажали внутри чужого окна, например на карте Атласа
 })();

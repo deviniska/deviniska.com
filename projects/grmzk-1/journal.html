@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRMZK-1 — {{say:journal.title}}</title>
+<meta name="description" content="{{say:journal.intro}}">
+{{robots}}
+<meta property="og:title" content="GRMZK-1 — {{say:journal.title}}">
+<meta property="og:description" content="{{say:journal.intro}}">
+<meta property="og:image" content="{{site}}/projects/grmzk-1/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/roboto.css{{v}}">
+<style>
+:root{--page:#ffffff;--ink:#1D1E20;--muted:#4A4A43;--soft:#8A8A82;--line:#D9D9D4;--wine:#651C2A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:400 16px/24px Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--wine)}
+a:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 40px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.back{display:inline-flex;align-items:center;gap:10px;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.lang{display:flex;gap:6px}
+.lang a{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);font-size:11px;line-height:1;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.lang a:hover,.lang a[aria-current]{background:var(--ink);color:var(--page)}
+
+.texts{opacity:0;transition:opacity .5s}
+.ready .texts{opacity:1}
+header{margin-top:40px;text-align:center}
+h1{margin:0;font-size:48px;line-height:1.1;font-weight:400}
+.kicker{margin:14px 0 0;font-size:12px;line-height:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.intro{margin:24px auto 0;max-width:560px;color:var(--muted)}
+.intro p{margin:0}.intro p+p{margin-top:1em}
+.legend{list-style:none;margin:32px 0 0;padding:0;display:flex;justify-content:center;gap:12px 36px;flex-wrap:wrap;font-size:13px;line-height:18px;color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:14px}
+.legend li .dot::before,.legend li .dot::after{animation-name:wave-small}
+
+/* the state shows in the ring: grey, wine with one slow wave, thick wine with two */
+.dot{position:relative;flex:none;display:block;width:16px;height:16px;border-radius:50%;border:1px solid var(--soft);transition:box-shadow .3s}
+.awakening .dot{border-color:var(--wine)}
+.awakened .dot{border:3px solid var(--wine)}
+.awakening .dot::before,.awakened .dot::before,.awakened .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--wine);opacity:0;pointer-events:none;animation:wave 11s ease-out infinite;animation-delay:var(--d,0s)}
+.awakened .dot::before,.awakened .dot::after{inset:-3px;animation-duration:6s}
+.awakened .dot::after{animation-delay:calc(var(--d,0s) + 3s)}
+@keyframes wave-small{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes wave{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
+
+/* the scale: date, rail, entry. An entry hangs on a branch: stem, round photo, title.
+   The stems differ in length only so that large circles fit on a dense scale. --s: its length, --c: the circle.
+   On a wide page the rail runs down the middle: entries to the right of it, the enlarged photo to the left */
+.field{position:relative;margin:48px 0 0}
+.scale{--rail:88px;--gap:0px;--c:64px;--h:52px;--k:1;--when:108px;margin:0;padding:0;list-style:none;transition:opacity .25s}
+.scale ol{margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:calc(50% - var(--rail)/2) var(--rail) minmax(0,1fr);column-gap:var(--gap)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--soft)}
+.awakening .rail::before{border-left:1px solid var(--ink)}
+.awakened .rail::before{border-left:2px solid var(--wine);margin-left:-.5px}
+.head{padding-top:28px}
+.scale>li:first-child .head{padding-top:0}
+.head .rail{margin-top:-28px}
+.scale>li:first-child .head .rail{margin-top:0}
+.head .rail::after{content:"";position:absolute;left:calc(50% - 8px);width:16px;top:48px;border-top:1px solid var(--ink)}
+.scale>li:first-child .head .rail::before{top:20px}
+.scale>li:first-child .head .rail::after{top:20px}
+.when{text-align:right;font-size:13px;line-height:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.head .when{padding-top:12px;margin-left:calc(100% - var(--when))}
+.head h2{margin:0;padding-top:6px;font-size:22px;line-height:28px;font-weight:400}
+.head p{margin:2px 0 12px;font-size:13px;line-height:18px;color:var(--muted)}
+.entry .when{align-self:center}
+.entry .rail{grid-column:2;grid-row:1}
+.scale>li:last-child li:last-child .rail::before{bottom:50%}
+.entry.active .when{color:var(--ink)}
+.branch{position:relative;z-index:1;grid-column:2/4;grid-row:1;display:flex;align-items:center;min-height:var(--h);margin-left:calc(var(--rail)/2)}
+.stem{flex:none;width:calc(var(--s)*var(--k)*1px);border-top:1px dashed var(--soft)}
+.awakening .stem{border-top:1px solid var(--ink)}
+.awakened .stem{border-top:2px solid var(--wine)}
+.node{all:unset;position:relative;flex:none;border-radius:50%;cursor:pointer}
+.node .dot{box-sizing:border-box;width:var(--c);height:var(--c);margin:calc((var(--h) - var(--c))/2) 0;background:var(--page)}
+.on-rail .stem{display:none}
+.on-rail .node{margin-left:calc(var(--c)/-2)}
+.face{position:absolute;inset:2px;border-radius:50%;overflow:hidden;background:#F3F3F2;transition:transform .25s ease}
+.face img{position:absolute;max-width:none;height:auto;opacity:0;transition:opacity .4s}
+.face img.in{opacity:1}
+.node:hover .face,.branch:has(.name:hover) .face{transform:scale(1.07)}
+.entry.active .dot{box-shadow:0 0 0 4px var(--page),0 0 0 5px var(--ink)}
+/* an entry without a photo, or one whose photo did not come */
+.bare .node .dot{width:16px;height:16px;margin:0}
+.bare .face{display:none}
+.bare.on-rail .node{margin-left:-8px}
+.name{all:unset;box-sizing:border-box;min-width:0;padding:8px 0 8px 14px;font-size:17px;line-height:24px;cursor:pointer}
+.name:hover,.node:hover~.name,.entry.active .name{color:var(--wine)}
+.name:focus-visible{outline:1px solid var(--wine);outline-offset:-2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the enlarged photo. It grows out of the circle of its entry and stays until another one is chosen: nothing to close.
+   When the mouse stays a little longer, or at a click, it straightens into the whole photo with its survey layer */
+.view{position:absolute;left:0;top:0;width:calc(50% - var(--off));--off:168px;transition:top .6s ease,opacity .18s}
+.view.out{opacity:0;pointer-events:none}
+.lens{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;border-radius:50%;border:1px solid var(--soft);margin:0 auto;background:var(--page);cursor:zoom-in;transition:height .6s ease,border-radius .6s ease}
+.awakening .lens{border-color:var(--wine)}
+.awakened .lens{border:4px solid var(--wine)}
+.lens:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.lens .pane{position:absolute;inset:5px;border-radius:50%;overflow:hidden;background:#F3F3F2;transition:border-radius .6s ease,inset .6s ease}
+.lens img{position:absolute;max-width:none;height:auto;opacity:0;transition:width .6s ease,left .6s ease,top .6s ease,opacity .25s}
+.lens img.in{opacity:1}
+.awakening .lens::before,.awakened .lens::before,.awakened .lens::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--wine);opacity:0;pointer-events:none;animation:wave-big 11s ease-out infinite}
+.awakened .lens::before,.awakened .lens::after{inset:-4px;animation-duration:6s}
+.awakened .lens::after{animation-delay:3s}
+@keyframes wave-big{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.07)}}
+.lens.whole{border-radius:0;cursor:zoom-out}
+.lens.whole .pane{border-radius:0;inset:-1px}
+.awakened .lens.whole .pane{inset:-4px}
+.lens.whole::before,.lens.whole::after{display:none}
+.note{margin:22px auto 0;max-width:360px;text-align:center;font-size:15px;line-height:23px}
+.note p{margin:0}.note p+p{margin-top:8px}
+.note .which{display:none}
+.others{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.others button{all:unset;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);cursor:pointer}
+.others button[aria-current]{border-color:var(--ink)}
+.none{display:flex;align-items:center;justify-content:center;font-size:13px;line-height:18px;font-style:italic;color:var(--muted)}
+
+/* no room beside the rail: the photo opens over the scale, in the middle of what is seen; a tap anywhere puts it back */
+@media (max-width:899px){
+  .scale{--rail:64px;--gap:20px}
+  .row{grid-template-columns:156px var(--rail) minmax(0,1fr)}
+  .head .when{margin-left:0}
+  .field.open .scale{opacity:.04;pointer-events:none}
+  .view{width:min(80%,420px);left:50%;margin-left:calc(min(80%,420px)/-2)}
+  .note .which{display:block;font-size:17px;line-height:24px;margin-bottom:6px}
+  .note .which small{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+}
+
+/* opening ritual: the dial of the atlas */
+.calib{position:relative;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;transition:opacity .45s}
+.calib.done{opacity:0}
+.calib .rings{position:absolute;inset:0;width:100%;height:100%}
+.calib .rings circle{fill:none;stroke:rgba(29,30,32,.32);stroke-dasharray:3 3}
+.calib .core{position:relative;width:120px;height:120px;border-radius:50%;background:var(--page);display:flex;align-items:center;justify-content:center}
+.calib .dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.calib .track{fill:none;stroke:var(--ink)}
+.calib .arc{fill:none;stroke:var(--wine);stroke-width:3}
+.calib .pct{font:300 34px/1 Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.calib .pct small{font-size:.5em;margin-left:2px;color:var(--muted)}
+.calib .phase{position:relative;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--page);padding:3px 8px}
+
+.more{margin-top:64px;display:flex;justify-content:center;gap:12px 40px;flex-wrap:wrap;font-size:15px;line-height:20px}
+.foot{margin-top:40px;text-align:center;font-size:12px;line-height:16px;letter-spacing:.04em;color:#6E6E66}
+
+@media (max-width:640px){
+  .wrap{padding:24px 16px 32px}
+  h1{font-size:36px}
+  .scale{--rail:44px;--gap:6px;--c:46px;--h:54px;--k:.42}
+  .row{grid-template-columns:62px var(--rail) minmax(0,1fr)}
+  .name{padding-left:12px;font-size:16px;line-height:20px;overflow-wrap:break-word}
+  .when{font-size:12px}
+  .legend{gap:10px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dot::before,.dot::after,.lens::before,.lens::after{animation:none!important}
+  .texts,.scale,.view,.lens,.lens .pane,.lens img,.face,.face img{transition:none}
+  .calib .rings{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <a class="back" href="{{to:index}}"><span aria-hidden="true">←</span>GRMZK-1</a>
+    <nav class="lang"><a href="{{to:journal:lv}}" hreflang="lv" lang="lv"{{here:lv}}>LV</a><a href="{{to:journal:en}}" hreflang="en" lang="en"{{here:en}}>EN</a><a href="{{to:journal:ru}}" hreflang="ru" lang="ru"{{here:ru}}>RU</a></nav>
+  </div>
+  <div class="calib" id="calib" aria-hidden="true">
+    <svg class="rings"><circle/><circle/><circle/></svg>
+    <div class="core"><svg class="dial" viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="59.5"/><circle class="arc" cx="60" cy="60" r="58" transform="rotate(-90 60 60)"/></svg><span class="pct"><span id="pct">0</span><small>%</small></span></div>
+    <div class="phase" id="phase"></div>
+  </div>
+  <main class="texts" id="main" hidden>
+    <header>
+      <h1>{{say:journal.title}}</h1>
+      <p class="kicker" id="kicker"></p>
+      <div class="intro" id="intro"></div>
+    </header>
+    <ul class="legend" id="legend"></ul>
+    <div class="field" id="field"><ol class="scale" id="scale"></ol></div>
+    <nav class="more" id="more"></nav>
+    <footer class="foot"><a href="{{home}}">deviniska.com</a></footer>
+  </main>
+</div>
+<script type="application/json" id="data">{{json}}</script>
+<script>
+(function(){
+  'use strict';
+  // the texts and entries come inside the page (data/, brought by update.mjs), the photos lie in photos/
+  var LANG = document.documentElement.lang, DATA = JSON.parse(document.getElementById('data').textContent), PHOTOS = '{{here}}photos/';
+  var LINKS = {index: '{{to:index}}', journal: '{{to:journal}}', lab: '{{to:lab}}', atlas: '{{to:grmzk-atlas}}'};
+
+  // false takes the link to the page "Take part" away from the foot
+  var LAB_READY = true;
+
+  // interface texts; the title, the line under it and the intro come from the Pages tab of the sheet
+  var I18N = {
+    en: {sleeping: 'Sleeping', awakening: 'Awakening', awakened: 'Awakened', state: 'State: ', noPhoto: 'No photo record',
+      photo: 'Photo record', enlarge: 'Show the whole photo', entries: 'Entries', legend: 'State of the node',
+      load1: 'Reading the entries', load2: 'Checking the dates', load3: 'Developing the images',
+      atlas: 'GRMZK Atlas', lab: 'Take part in the research'},
+    lv: {sleeping: 'Guļ', awakening: 'Mostas', awakened: 'Pamodusies', state: 'Stāvoklis: ', noPhoto: 'Fotofiksācijas nav',
+      photo: 'Fotofiksācija', enlarge: 'Rādīt visu attēlu', entries: 'Ieraksti', legend: 'Mezgla stāvoklis',
+      load1: 'Ierakstu lasīšana', load2: 'Datumu pārbaude', load3: 'Attēlu attīstīšana',
+      atlas: 'GRMZK Atlants', lab: 'Piedalīties pētījumā'},
+    ru: {sleeping: 'Спит', awakening: 'Просыпается', awakened: 'Пробуждена', state: 'Состояние: ', noPhoto: 'Фотофиксации нет',
+      photo: 'Фотофиксация', enlarge: 'Показать снимок целиком', entries: 'Записи', legend: 'Состояние узла',
+      load1: 'Чтение записей', load2: 'Сверка дат', load3: 'Проявление снимков',
+      atlas: 'Атлас ГРМЗК', lab: 'Участие в исследовании'}
+  };
+  function t(k){ var d = I18N[LANG]; return d[k] != null ? d[k] : I18N.en[k]; }
+  function $(id){ return document.getElementById(id); }
+  function make(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function to(a, page){ a.href = LINKS[page]; return a; }
+
+  // the stems, one after another, in px of the wide page; 0 puts the circle on the rail itself.
+  // Neighbours must differ by 50 or more, or the circles touch
+  var STEMS = [44, 98, 48, 150, 50, 0, 122, 46, 0];
+  // what the circle shows of a photo: centre x, centre y (0..1) and how many times closer. A date not listed here gets NEAR
+  var NEAR = [.5, .42, 1.1];
+  var FOCUS = {
+    '2025-07-18': [.68, .32, 1.05], '2025-08-20': [.45, .36, 1.05], '2025-08-21': [.5, .33, 1],     '2025-10-06': [.52, .42, 1.3],
+    '2025-10-08': [.5, .33, 1.4],   '2025-10-11': [.48, .4, 1.05],  '2026-01-15': [.55, .4, 1],     '2026-03-10': [.37, .4, 2],
+    '2026-04-25': [.48, .48, 1.05], '2026-05-08': [.62, .47, 1.4],  '2026-05-09': [.48, .47, 1.05], '2026-05-17': [.48, .74, 1.6],
+    '2026-06-26': [.5, .45, 1.1],   '2026-07-01': [.62, .5, 1.6],   '2026-07-05': [.5, .4, 1.3],    '2026-07-20': [.35, .4, 1.5],
+    '2026-08-01': [.42, .3, 1.2],   '2026-08-03': [.45, .4, 1.1],   '2026-09-04': [.42, .5, 1.2],   '2026-09-09': [.48, .64, 1.4],
+    '2026-09-23': [.5, .42, 1.1],   '2026-09-25': [.5, .45, 1.25],  '2026-09-28': [.47, .6, 1.8],   '2026-10-03': [.5, .4, 1.2],
+    '2026-10-08': [.48, .4, 1.5],   '2026-10-13': [.52, .4, 3.2],   '2026-10-25': [.46, .5, 1.2],   '2026-11-01': [.6, .5, 1.2],
+    '2026-11-13': [.53, .42, 1.9],  '2026-11-14': [.42, .3, 1.35],  '2026-11-15': [.5, .38, 1.3],   '2026-12-02': [.53, .55, 2]
+  };
+
+  function load(){
+    var dial = calibrate();
+    dial.finish(function(){ $('calib').hidden = true; show(DATA); });
+  }
+
+  function show(d){
+    var p = d.pages || {};
+    $('kicker').textContent = p['journal.kicker'] ? '· ' + p['journal.kicker'] + '\u00a0·' : '';
+    String(p['journal.intro'] || '').split(/\n+/).forEach(function(s){ if (s.trim()) $('intro').appendChild(make('p', '', s.trim())); });
+    $('legend').setAttribute('aria-label', t('legend'));
+    ['sleeping', 'awakening', 'awakened'].forEach(function(s){
+      var li = make('li', s); li.appendChild(make('span', 'dot')); li.appendChild(make('span', '', t(s))); $('legend').appendChild(li);
+    });
+
+    $('scale').setAttribute('aria-label', t('entries'));
+    var n = 0;
+    d.stages.forEach(function(s){
+      var list = d.entries.filter(function(e){ return e.stage === s.code; });
+      if (!list.length) return;
+      var li = make('li', s.state), head = make('div', 'row head');
+      head.appendChild(make('span', 'when', s.period));
+      head.appendChild(make('span', 'rail'));
+      var h = make('div');
+      h.appendChild(make('h2', '', s.code + ' · ' + s.title));
+      h.appendChild(make('p', '', t('state') + t(s.state).toLowerCase()));
+      head.appendChild(h); li.appendChild(head);
+      var ol = make('ol');
+      list.forEach(function(e){ ol.appendChild(entry(e, s, n++)); });
+      li.appendChild(ol); $('scale').appendChild(li);
+    });
+
+    var more = [['GRMZK-1', 'index']];
+    if (LAB_READY) more.push([p['grmzk1.lab'] || t('lab'), 'lab']);
+    more.push([p['grmzk1.atlas'] || t('atlas'), 'atlas']);
+    more.forEach(function(m){ $('more').appendChild(to(make('a', '', m[0]), m[1])); });
+
+    $('main').hidden = false;
+    void $('main').offsetWidth;
+    $('wrap').classList.add('ready');
+
+    // nothing is open at first; only an address with a date opens that entry
+    var asked = /^#\d{4}-\d{2}-\d{2}$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (asked) { asked.scrollIntoView({block: 'center'}); asked.look(); }
+  }
+
+  function entry(e, stage, i){
+    var li = make('li', 'row entry'), when = e.date ? e.date.split('-').reverse().join('.') : stage.period;
+    if (e.date && !document.getElementById(e.date)) li.id = e.date;
+    li.style.setProperty('--d', (-(i * 1.7) % 11).toFixed(1) + 's');       // the waves do not beat in step
+    li.appendChild(make('span', 'when', when));
+    li.appendChild(make('span', 'rail'));
+    var stem = STEMS[i % STEMS.length], branch = make('div', 'branch'), node = make('button', 'node'), dot = make('span', 'dot');
+    branch.style.setProperty('--s', stem);
+    if (!stem) branch.classList.add('on-rail');
+    node.type = 'button'; node.tabIndex = -1; node.setAttribute('aria-hidden', 'true');
+    if (e.photos && e.photos.length) dot.appendChild(face(e.photos[0], FOCUS[e.date] || NEAR, branch)); else branch.classList.add('bare');
+    node.appendChild(dot);
+
+    var name = make('button', 'name', e.title), text = String(e.text || '').split(/\n+/).filter(function(s){ return s.trim(); });
+    name.type = 'button';
+    branch.appendChild(make('span', 'stem')); branch.appendChild(node); branch.appendChild(name); li.appendChild(branch);
+    name.appendChild(make('span', 'sr', '. ' + text.join(' ')));
+
+    li.look = function(){ look(li, {when: when, title: e.title, text: text, photos: e.photos || [], focus: FOCUS[e.date] || NEAR, state: stage.state, dot: dot}); };
+    // the mouse only has to pause on a circle or a title; a short wait keeps the photos from flickering as it passes by
+    var wait = 0;                                                          // and if it stays longer, the circle opens into the whole photo
+    [node, name].forEach(function(el){
+      el.addEventListener('pointerenter', function(ev){ if (ev.pointerType !== 'touch' && WIDE.matches) { clearTimeout(wait); wait = setTimeout(li.look, PAUSE); if (now && now.li === li) now.stay(true); } });
+      el.addEventListener('pointerleave', function(){ clearTimeout(wait); if (now && now.li === li) now.stay(false); });
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation(); clearTimeout(wait);
+        if (now && now.li === li) now.whole(); else li.look();
+        if (li.id && history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + li.id);
+      });
+    });
+    name.addEventListener('focus', function(){ if (WIDE.matches && name.matches(':focus-visible')) li.look(); });
+    return li;
+  }
+
+  // ---- the enlarged photo ----
+  var PAUSE = 90, UNFOLD = 1300;                                           // ms: to open the circle; then, if the mouse is still there, the whole photo
+  var WIDE = matchMedia('(min-width:900px)'), STILL = matchMedia('(prefers-reduced-motion:reduce)'), now = null;
+
+  function look(li, e){
+    if (now && now.li === li) return;
+    shut();
+    var view = make('div', 'view ' + e.state), lens, note = make('div', 'note'), size, dims = null, whole = false, n = 0;
+    $('field').appendChild(view);
+    size = view.offsetWidth;
+
+    if (e.photos.length) {
+      lens = make('button', 'lens'); lens.type = 'button';
+      lens.setAttribute('aria-label', t('enlarge')); lens.setAttribute('aria-pressed', 'false');
+      lens.addEventListener('click', function(ev){ ev.stopPropagation(); now.whole(); });
+      fill(0);
+    } else lens = make('div', 'lens none', t('noPhoto'));
+    lens.style.height = size + 'px';
+    view.appendChild(lens);
+
+    var which = make('p', 'which', e.title); which.insertBefore(make('small', '', e.when), which.firstChild); note.appendChild(which);
+    e.text.forEach(function(s){ note.appendChild(make('p', '', s)); });
+    view.appendChild(note);
+    if (e.photos.length > 1) {                                             // 2026-09-23b.jpg and on: small circles under the text
+      var others = make('div', 'others');
+      e.photos.forEach(function(url, k){
+        var b = make('button'); b.type = 'button'; b.setAttribute('aria-label', t('photo') + ' ' + (k + 1));
+        if (!k) b.setAttribute('aria-current', 'true');
+        b.appendChild(face(url, k ? NEAR : e.focus, b));
+        function pick(){
+          if (n === k) return;
+          others.children[n].removeAttribute('aria-current'); b.setAttribute('aria-current', 'true'); n = k; fill(k); if (whole) now.whole();
+        }
+        b.addEventListener('pointerenter', function(ev){ if (ev.pointerType !== 'touch') pick(); });
+        b.addEventListener('click', function(ev){ ev.stopPropagation(); pick(); });
+        others.appendChild(b);
+      });
+      view.appendChild(others);
+    }
+
+    // the small copy is already here, so the circle is never empty; the sharp one comes over it
+    function fill(k){
+      var pane = make('span', 'pane'), f = k ? NEAR : e.focus, old = lens.querySelector('.pane');
+      f = [f[0], f[1], 1 + (f[2] - 1) * .35];                              // the large circle takes in more of the photo than the small one
+      [small(e.photos[k]), PHOTOS + e.photos[k]].forEach(function(url){
+        var img = make('img'); img.decoding = 'async';
+        img.alt = url === PHOTOS + e.photos[k] ? t('photo') + ', ' + e.when + ': ' + e.title : '';
+        img.addEventListener('load', function(){ dims = [img.naturalWidth, img.naturalHeight]; img.crop = f; crop(img, whole ? null : f); img.classList.add('in'); });
+        img.src = url; pane.appendChild(img);
+      });
+      dims = null;
+      if (old) old.replaceWith(pane); else lens.appendChild(pane);
+    }
+
+    li.classList.add('active'); $('field').classList.add('open');
+    var timer = 0;
+    function stay(on){
+      clearTimeout(timer);
+      if (on && !whole) timer = setTimeout(function(){ if (!now || now.view !== view || whole) return; if (dims) now.whole(); else stay(true); }, UNFOLD);
+    }
+    view.addEventListener('pointerenter', function(ev){ if (ev.pointerType !== 'touch') stay(true); });
+    view.addEventListener('pointerleave', function(ev){ if (ev.pointerType !== 'touch') stay(false); });
+    now = {li: li, view: view, stay: stay, whole: function(){
+      clearTimeout(timer);
+      if (!dims) return;
+      whole = !whole;
+      lens.classList.toggle('whole', whole); lens.setAttribute('aria-pressed', String(whole));
+      var h = whole ? Math.round(size * dims[1] / dims[0]) : size;
+      lens.style.height = h + 'px';
+      lens.querySelectorAll('img').forEach(function(img){ if (img.crop) crop(img, whole ? null : img.crop); });
+      place(h);
+    }};
+
+    // beside its entry, but always inside the part of the page that is on the screen
+    function place(h, first){
+      seen(function(top, bottom){
+        if (!now || now.view !== view) return;
+        var a = $('field').getBoundingClientRect(), d = e.dot.getBoundingClientRect();
+        if (WIDE.matches && top <= 0) top = -84;                            // near the start it may rise beside the legend
+        var rest = view.offsetHeight - lens.offsetHeight, full = h + rest, y;
+        if (first && full > bottom - top - 32) {                            // a low window: the circle gives way to the text
+          h = size = Math.round(Math.max(Math.min(240, size), bottom - top - 32 - rest)); full = h + rest;
+          lens.style.width = lens.style.height = size + 'px';
+        }
+        y = WIDE.matches ? d.top + d.height / 2 - a.top - h / 2 : (top + bottom - full) / 2;
+        y = Math.max(Math.min(y, bottom - full - 16, a.height - full), top + 16);
+        if (first) view.style.transition = 'none';
+        view.style.top = y + 'px';
+        if (!first) return;
+        view.style.visibility = ''; void view.offsetWidth; view.style.transition = '';
+        if (!STILL.matches && lens.animate) {                              // the circle grows out of the small one
+          var b = lens.getBoundingClientRect();
+          lens.animate([{transform: 'translate(' + (d.left + d.width / 2 - b.left - b.width / 2) + 'px,' + (d.top + d.height / 2 - b.top - b.height / 2) + 'px) scale(' + d.width / b.width + ')'}, {transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)'});
+          note.animate([{opacity: 0}, {opacity: 0, offset: .4}, {opacity: 1}], {duration: 520});
+        }
+        if (!WIDE.matches && window.IntersectionObserver) {                // on a phone it goes back by itself when scrolled away
+          var away = new IntersectionObserver(function(x){ if (x[0].isIntersecting) return; away.disconnect(); if (now && now.view === view) shut(); });
+          away.observe(view);
+        }
+      });
+    }
+    view.style.visibility = 'hidden';
+    place(size, true);
+    stay(true);
+  }
+
+  function shut(){
+    if (!now) return;
+    var v = now.view;
+    now.li.classList.remove('active'); $('field').classList.remove('open'); now = null;
+    v.classList.add('out'); setTimeout(function(){ v.remove(); }, 200);
+  }
+  $('field').addEventListener('click', function(){ if (!WIDE.matches) shut(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') shut(); });
+  var width = innerWidth;
+  addEventListener('resize', function(){ if (innerWidth !== width) { width = innerWidth; shut(); } });
+
+  // which part of the scale is on the screen. Inside deviniska.com the frame is as tall as the page and knows nothing of the scroll;
+  // an observer does: it reports what the visitor really sees
+  function seen(done){
+    var el = $('field'), all = function(){ done(0, el.offsetHeight); };
+    if (!window.IntersectionObserver) return all();
+    var io = new IntersectionObserver(function(x){
+      io.disconnect();
+      var v = x[0].intersectionRect, b = x[0].boundingClientRect;
+      if (v.height < 80) all(); else done(v.top - b.top, v.bottom - b.top);
+    });
+    io.observe(el);
+  }
+
+  // the round photo of an entry: a small copy of the same file, moved so that the chosen place is in the circle
+  function face(url, f, branch){
+    var box = make('span', 'face'), img = make('img');
+    img.alt = ''; img.loading = 'lazy';
+    img.style.width = '100%';
+    img.addEventListener('load', function(){ crop(img, f); img.classList.add('in'); });
+    img.addEventListener('error', function(){ branch.classList.add('bare'); });
+    img.src = small(url);
+    box.appendChild(img);
+    return box;
+  }
+  function small(f){ return PHOTOS + 'small/' + f; }
+  // moves the photo inside its round window; without f the window has the shape of the photo and shows all of it
+  function crop(img, f){
+    var w = img.naturalWidth, h = img.naturalHeight, side = f ? Math.min(w, h) / f[2] : w;
+    function edge(c, full){ return Math.max(0, Math.min(full - side, c * full - side / 2)); }
+    img.style.width = w / side * 100 + '%';
+    img.style.left = f ? -edge(f[0], w) / side * 100 + '%' : '0%';
+    img.style.top = f ? -edge(f[1], h) / side * 100 + '%' : '0%';
+  }
+
+  // The percentage is staged, not measured, as in the atlas: it slows down and closes to 100 once the data is in.
+  function calibrate(){
+    var el = $('calib'), arc = el.querySelector('.arc'), rings = el.querySelectorAll('.rings circle'), C = 2 * Math.PI * 58;
+    var MIN = 1800, FIN = 600, TAU = 2000, t0 = performance.now(), ready = null, finAt = null, from = 0, then = null, off = false, phase = 0;
+    var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    arc.style.strokeDasharray = C;
+    function staged(ms){ return 95 * (1 - Math.exp(-ms / TAU)); }
+    function frame(now){
+      if (off) return;
+      var ms = now - t0, p;
+      if (ready !== null && finAt === null && ms >= Math.max(ready, MIN - FIN)) { finAt = ms; from = staged(ms); }
+      if (finAt !== null) { var k = Math.min(1, (ms - finAt) / FIN); p = from + (100 - from) * (1 - Math.pow(1 - k, 3)); } else p = staged(ms);
+      $('pct').textContent = Math.floor(p);
+      arc.style.strokeDashoffset = C * (1 - p / 100);
+      var ph = p < 34 ? 1 : p < 67 ? 2 : 3;
+      if (ph !== phase) { phase = ph; $('phase').textContent = t('load' + ph); }
+      if (!still) {
+        var w = el.clientWidth, h = el.clientHeight, cy = h / 2 - 18, R = w / 2;
+        rings.forEach(function(c, i){
+          var f = (ms / 2600 + i / 3) % 1;
+          c.setAttribute('cx', w / 2); c.setAttribute('cy', cy); c.setAttribute('r', 66 + Math.max(0, R - 66) * f);
+          c.style.opacity = String((1 - f) * .9);
+        });
+      }
+      if (finAt !== null && ms - finAt >= FIN) { off = true; el.classList.add('done'); setTimeout(then, 380); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    return {finish: function(fn){ then = fn; ready = performance.now() - t0; }};
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
