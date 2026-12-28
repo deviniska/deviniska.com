@@ -32,7 +32,6 @@
   const list = () => (M && !listing ? M : null);
   const open = (i) => { const m = list() || (listing ? M : null), keep = m && m.includes(i) ? { q, y } : {}; return document.body.classList.contains('blogHome') && phone() && !listing ? to(url(keep), { ...keep, i }, true) : to(url({ i }), keep); };
   const step = (k) => { const m = list(), n = m ? m[m.indexOf(cur) + k] : cur + k; if (n >= 0 && n < N) open(n); };
-  const any = () => { let i; do i = Math.floor(Math.random() * N); while (i === cur); q = ''; y = 0; M = null; listing = false; open(i); };
 
   const f = new Field($('.fl'), { look: 'blog', name: T('map'), cur, from: +I[0][1].slice(0, 4), to: Math.max(new Date().getFullYear(), +I[N - 1][1].slice(0, 4)), items: I.map((p, i) => ({ date: p[1], size: p[3], get label() { return [day(p[1]), name(i)]; } })), pick: (i) => open(i), year: (k) => (y === k && listing ? leave() : to(url({ q, y: k }), {}, listing)) });
   const leave = () => { q = ''; y = 0; $('.fnd input').value = ''; return to(phone() ? url({}) : url({ i: cur }), phone() ? { i: cur } : {}); };
@@ -86,7 +85,7 @@
     if (b.dataset.go) { e.preventDefault(); if (!b.classList.contains('off')) step(b.dataset.go === 'prev' ? -1 : 1); }
     else if (b.dataset.tr) { tr = +b.dataset.tr; put('blogTr', tr); if (listing) rows(); say(); }
     else if (b.classList.contains('fd')) { e.preventDefault(); open(+b.dataset.i); }
-    else if (b.dataset.do === 'any') any(); else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url({ q, y }));
+    else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url({ q, y }));
     else if (b.dataset.do === 'back') { e.preventDefault(); const m = list(); m ? to(url({ q, y })) : to(url({}), { i: cur }); }
   });
   const inp = $('.fnd input'); inp.addEventListener('focus', load, { once: true });

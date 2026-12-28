@@ -36,7 +36,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .water{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wet>:not(.water){position:relative}
 .wet>.vh{position:absolute}
-.wet .hw span{background:none}
 
 /* поле с кругами */
 .fl{position:relative;flex:1;min-height:0;min-width:0;margin-top:14px}
@@ -49,13 +48,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .tip span{display:block;font-size:16px;color:var(--soft-light)}
 .rp{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){.rp{animation:rp 1.1s cubic-bezier(.2,.7,.3,1)}@keyframes rp{from{transform:scale(.25);opacity:0}}}
-.hw{position:relative;margin:0;padding-top:8px;color:var(--soft-dark);font-size:17px;line-height:1.36;text-wrap:pretty}
-.hw span{background:var(--dark);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.dk{position:relative;margin:0;height:158px;padding-top:16px;font:19px/1.36 var(--serif);text-wrap:pretty}
+.gd{position:relative;padding-top:14px;font-size:17px;line-height:1.4;text-wrap:pretty}
+.gd p{margin:0}
+.gd p:first-child{margin-bottom:6px;color:var(--soft-dark)}
+.tc{display:none}
 
 /* плитки */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 30px}
 .tile{display:flex;flex-direction:column;text-decoration:none;scroll-margin-top:14px}
+.im{position:relative;display:block;overflow:hidden}
+.wv{position:absolute;inset:0;display:none}
+.sea .wv{display:block}
+.ov{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:14px 18px 13px;background:rgb(11 19 21/.84);color:#fff;font:16px/1.3 var(--serif);text-wrap:pretty;opacity:0;transition:opacity .22s}
+.sea .ov{background:none}
+.open .ov{opacity:1;transition:opacity .35s .08s}
+.pr{font:16px/1.25 var(--sans);color:var(--on-dark);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.im{container-type:inline-size}
+@container(min-width:400px){.ov{padding:24px 26px 22px;font-size:20px}.pr{font-size:17px}}
+@container(min-width:520px){.ov{padding:30px 34px 28px;font-size:23px}}
 .tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#c3cfce}
 .tx{position:relative;display:flex;flex-direction:column;gap:3px;padding-top:12px;overflow:hidden}
 .tr{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
@@ -63,8 +73,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .tile.on .nm{text-decoration-color:currentColor}
 .y1,.gn{position:relative;color:var(--soft-light);font-size:17px}
 .y1{flex:none}
-.y2,.ds,.sign{display:none}
+.y2,.ds,.mr,.sign{display:none}
 .ds{position:relative;padding-top:7px;font:19px/1.36 var(--serif);text-wrap:pretty}
+.mr{padding-top:6px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .sign{position:absolute;right:0;top:0}
 
 /* чтение: запись блога, проект, об авторе */
@@ -112,7 +123,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .fnd input::placeholder{color:var(--soft-dark);opacity:1}
 .fnd input::-webkit-search-cancel-button{display:none}
 .fnd button{position:absolute;right:20px;top:2px}
-.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 28px}
 .fd{display:block;width:100%;padding:15px 0 17px;border-top:1px solid var(--line);text-align:left;text-decoration:none}
 .fd small{display:block;font-size:16px;color:var(--soft-light)}
 .fd b{display:block;font:400 23px/1.2 var(--serif)}
@@ -133,8 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 @media(max-width:1180px){.hd{gap:0 12px}.hv{gap:0 14px}}
 @media(max-width:1000px){.trl{gap:0 9px;font-size:16px}.about article .ld{font-size:27px}}
-@media(max-height:780px){.dk{height:112px;font-size:17px}}
-@media(hover:none){.tile .ds{display:block}.home .dk{display:none}}
+@media(hover:none){.tile .ds,.tile .mr{display:block}.ov,.ms{display:none}.tc{display:block}}
 
 /* телефон и узкое окно: чёрная колонка становится полосой сверху */
 @media(max-width:819px){
@@ -146,9 +155,11 @@ body{background:var(--light)}
 .l1{display:none}
 .l2{display:flex;flex-basis:100%;margin-left:-12px}
 .fl{flex:none;height:300px;margin-top:4px}
-.dk{display:none}
+.gd{padding-top:8px}
+.ov,.ms{display:none}
+.tc{display:block}
 .grid{gap:38px 30px}
-.tile .ds,.sign{display:block}.y1{display:none}.y2{display:inline}.nm{text-decoration:none!important}
+.tile .ds,.tile .mr,.sign{display:block}.y1{display:none}.y2{display:inline}.nm{text-decoration:none!important}
 .art h1{font-size:34px}
 .read .pn{display:none}
 .read .sh{padding-top:8px}
@@ -167,7 +178,7 @@ body{background:var(--light)}
 .blogHome .pn .trl span{color:var(--soft-dark)}
 .blogHome .fnd{margin-top:2px}
 .blogHome .fl{height:clamp(300px,100svh - 460px,420px);margin-top:12px}
-.blogHome .ft{display:none}
+.blogHome .gd{display:none}
 .blogHome .pnbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding-top:4px}
 .blogHome .pnbar button{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .blogHome .pnbar span.ps{color:var(--soft-dark)}
