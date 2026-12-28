@@ -123,4 +123,4 @@ node check.mjs
 
 ## Чужое
 
-Шрифт Roboto, лицензия SIL Open Font License, текст в `shared/fonts/LICENSE-roboto.txt`.
+Шрифт Onest, лицензия SIL Open Font License, текст в `shared/fonts/LICENSE-onest.txt`.

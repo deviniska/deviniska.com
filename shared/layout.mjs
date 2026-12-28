@@ -52,8 +52,8 @@ export function page({ L, root, title, desc, image, paths, at = paths[L], body, 
 ${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${links(site, at, paths)}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}shared/fonts/roboto-${L ? 'latin' : 'cyrillic'}-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}shared/fonts/roboto.css${version.q}"><link rel="stylesheet" href="${root}shared/site.css${version.q}">
+<link rel="preload" href="${root}shared/fonts/onest-${L ? 'latin' : 'cyrillic'}-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}shared/fonts/onest.css${version.q}"><link rel="stylesheet" href="${root}shared/site.css${version.q}">
 </head>
 <body class="${cls}" data-root="${root}" data-v="${version.q}">
 ${body}

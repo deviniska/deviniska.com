@@ -1,6 +1,6 @@
 
 /* Правило сайта: слева чёрная колонка, по ней ищут; справа светлый лист, на нём смотрят и читают */
-:root{--dark:#0b1315;--on-dark:#e7eeec;--soft-dark:#a3b8b6;--ring:#8fb5b3;--light:#dfe7e7;--on-light:#13201f;--soft-light:#35504d;--line:#a9bdbb;--font:Roboto,Arial,sans-serif;--side:clamp(24px,4vw,56px)}
+:root{--dark:#0b1315;--on-dark:#e7eeec;--soft-dark:#a3b8b6;--ring:#8fb5b3;--light:#dfe7e7;--on-light:#13201f;--soft-light:#35504d;--line:#a9bdbb;--font:Onest,Arial,sans-serif;--side:clamp(24px,4vw,56px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:#93aaa8 var(--light)}
 body{margin:0;background:linear-gradient(90deg,var(--dark) 50%,var(--light) 50%);color:var(--on-light);font:16px/1.4 var(--font)}
