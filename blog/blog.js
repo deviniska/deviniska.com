@@ -4,7 +4,7 @@
   const ROOT = new URL(document.body.dataset.root, location.href).href, phone = () => innerWidth < 820;
   const get = (k) => { try { return localStorage[k]; } catch (e) { return ''; } }, put = (k, v) => { try { localStorage[k] = v; } catch (e) {} };
   $$('a[href],link[rel=icon]').forEach((a) => { a.href = a.href; });
-  const I = await (await fetch(ROOT + 'blog/index.json')).json(), N = I.length, byPath = new Map(I.map((p, i) => [p[0], i]));
+  const I = await (await fetch(ROOT + 'blog/index.json' + document.body.dataset.v)).json(), N = I.length, byPath = new Map(I.map((p, i) => [p[0], i]));
   let tr = +get('blogTr') || 0, texts = null, index = null, cur = +$('.art').dataset.i, q = '', y = 0, listing = false, M = null, shown = 60, job = 0;
   const site = { lv: 1, en: 2 }[get('lang')] || 0, L = () => tr || site, T = (k) => W[k][L()];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
@@ -15,7 +15,7 @@
   const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
   const stem = (w) => { if (!/^[а-я]{5,}$/.test(w)) return w; const a = w.replace(/[аеиоуыэюяйь]{1,2}$/, ''), b = w.replace(/[аеиоуыэюяйь]$/, ''); return a.length > 3 ? a : b.length > 3 ? b : w; };
   const words = (s) => norm(s).split(/[\s,.;:!?«»"]+/).filter(Boolean).map(stem).map((x) => new RegExp('(^|[^\\p{L}\\d])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u'));
-  async function load() { if (texts) return; texts = await (await fetch(ROOT + 'blog/texts.json')).json(); index = I.map((p, i) => norm(day(p[1], 0) + '\n' + p[2] + '\n' + texts[i])); }
+  async function load() { if (texts) return; texts = await (await fetch(ROOT + 'blog/texts.json' + document.body.dataset.v)).json(); index = I.map((p, i) => norm(day(p[1], 0) + '\n' + p[2] + '\n' + texts[i])); }
   function match() { const w = words(q); if (!w.length && !y) return null; const m = []; for (let i = 0; i < N; i++) if ((!y || I[i][1].startsWith(y + '-')) && w.every((r) => r.test(index ? index[i] : norm(I[i][2])))) m.push(i); return m; }
   function snip(i) {
     const src = (texts ? texts[i] : '').replace(/\s+/g, ' '), low = norm(src); let at = -1, len = 0;

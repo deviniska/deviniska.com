@@ -2,8 +2,9 @@
 // Слова лежат в data/ (их пишет таблица), код и картинки проектов в projects/<папка>/
 import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { rootOf, go, HOME, ABOUT, esc, header, text } from './shared/layout.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text, version } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
@@ -12,6 +13,9 @@ import { post, words, tidy } from './blog/page.mjs';
 const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), pages = new Map();
 const put = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
 const add = (path, html) => { if (pages.has(path)) throw new Error(`Два раза один адрес: /${path}/ (${pages.get(path)})`); pages.set(path, html.length); put(join(path, 'index.html'), html); };
+const mark = createHash('sha256'), stamp = (d) => { for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isDirectory()) stamp(p); else if (/\.(m?js|css|json)$/.test(f)) mark.update(read(p)); } };
+['shared', 'home', 'project', 'blog', 'about', 'data'].forEach(stamp);
+version.q = '?v=' + mark.digest('hex').slice(0, 8);
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
 
 // записи блога: все файлы из data/blog, в том числе новые из формы
@@ -36,7 +40,7 @@ for (const L of [0, 1, 2]) {
 }
 // своя страница проекта: любой html, в котором доступны {{lang}}, {{root}}, {{here}}, {{title}}, {{about}}, {{years}}, {{header}}, {{text}}, {{data}}
 function own(p, i, L) {
-  const root = rootOf(p.path[L]), V = { lang: LANGS[L], root, here: `${root}projects/${p.slug}/`, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[LANGS[L]]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', data: JSON.stringify({ slug: p.slug, lang: LANGS[L], name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: p.path.map((x) => go(root, x)) }).replace(/</g, '\\u003c') };
+  const root = rootOf(p.path[L]), V = { lang: LANGS[L], root, v: version.q, here: `${root}projects/${p.slug}/`, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), text: text(p.text?.[LANGS[L]]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', data: JSON.stringify({ slug: p.slug, lang: LANGS[L], name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: p.path.map((x) => go(root, x)) }).replace(/</g, '\\u003c') };
   return read(`projects/${p.slug}/index.html`, 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in V)) throw new Error(`projects/${p.slug}/index.html: не знаю {{${k}}}`); return V[k]; });
 }
 

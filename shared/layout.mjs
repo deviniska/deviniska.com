@@ -1,4 +1,6 @@
 import { W, LANGS } from './words.mjs';
+// номер версии в адресе стилей и скриптов: браузер не смешает новую страницу со старыми файлами из кэша
+export const version = { q: '' };
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const text = (s) => esc(s).replace(/ — /g, '\u00a0— ');
 const URLS = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]/g;
@@ -28,11 +30,11 @@ ${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property=
 <meta property="og:description" content="${esc(desc)}">
 ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${paths ? paths.map((p, i) => `<link rel="alternate" hreflang="${LANGS[i]}" href="${go(root, p)}">`).join('\n') + '\n' : ''}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}shared/fonts/alegreya-sans-${L ? 'latin' : 'cyrillic'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}shared/site.css">
+<link rel="stylesheet" href="${root}shared/site.css${version.q}">
 </head>
-<body class="${cls}" data-root="${root}">
+<body class="${cls}" data-root="${root}" data-v="${version.q}">
 ${body}
-${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${scripts.map((s) => `<script src="${root}${s}" defer></script>`).join('\n')}
+${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${scripts.map((s) => `<script src="${root}${s}${version.q}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
