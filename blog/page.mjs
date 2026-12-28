@@ -1,12 +1,12 @@
 import { BLOG, W, day } from '../shared/words.mjs';
-import { page, header, text, esc, paragraphs, rootOf, go } from '../shared/layout.mjs';
+import { page, header, text, esc, paragraphs, rootOf, go, social } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
 import { img, player } from '../shared/pictures.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
 const t = (k, cls = '') => `<span data-t="${k}"${cls && ` class="${cls}"`}>${BLOG[k][0]}</span>`;
-const switcher = '<div class="trl" role="group"><button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
+const switcher = '<div class="trl" role="group">' + social() + '<button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
 
 // В старых записях строки оборваны посреди предложения: склеиваю, абзацы оставляю
 export function tidy(s) {
@@ -53,6 +53,7 @@ ${switcher}
 <div class="bar found" aria-live="polite" hidden><span class="fc"></span><button type="button" class="und" data-do="clear">${t('reset')}</button></div>
 ${article(p, i, root)}
 <div class="ls" hidden></div>
+${social(' end')}
 </main>
 </div>` });
 }

@@ -22,13 +22,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px}
 .hn{font:21px/44px var(--serif);white-space:nowrap;text-decoration:none}
 .hv{display:flex;flex-wrap:wrap;gap:0 26px}
-.hv a,.lang a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hv a,.lang a,.soc a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .hv a[aria-current]{text-decoration:underline}
-.hd a:hover{text-decoration:underline}
+.hd a:hover,.soc a:hover{text-decoration:underline}
 .lang{display:flex}
 .lang a{min-width:44px;justify-content:center;color:var(--soft-light)}
 .lang a[aria-current]{color:var(--on-light)}
-.l1{justify-content:flex-end;min-height:60px;margin-right:-12px}
+.soc{display:flex;gap:0 20px}
+.soc a{color:var(--soft-light)}
+.soc.end{display:none}
+.row{display:flex;justify-content:space-between;gap:0 12px;margin-right:-12px}
+.l1{margin-bottom:16px}
 .l2{display:none}
 .l2 a{color:var(--soft-dark)}.l2 a[aria-current]{color:var(--on-dark)}
 
@@ -112,7 +116,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .bk{display:none}
 
 /* блог */
-.trl{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 18px;min-height:60px}
+.trl{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 18px;min-height:44px;margin-bottom:16px}
+.trl .soc{margin-right:auto}
 .trl button{min-height:44px}
 .trl button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
 .trl span{color:var(--soft-light)}
@@ -142,6 +147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .about article .ld{margin-bottom:22px;font-size:32px;line-height:1.27}
 
 @media(max-width:1180px){.hd{gap:0 12px}.hv{gap:0 14px}}
+@media(max-width:1080px){.trl .soc{display:none}.soc.end{display:flex;margin-top:28px}}
 @media(max-width:1000px){.trl{gap:0 9px;font-size:16px}.about article .ld{font-size:27px}}
 @media(hover:none){.tile .ds,.tile .mr{display:block}.ov,.ms{display:none}.tc{display:block}}
 
@@ -153,7 +159,7 @@ body{background:var(--light)}
 .sh,.read .sh,.about .sh,.blogHome .sh{min-height:0;padding:26px clamp(16px,4vw,40px) 60px}
 .hv{gap:0 18px}
 .l1{display:none}
-.l2{display:flex;flex-basis:100%;margin-left:-12px}
+.l2{display:flex;flex-basis:100%}
 .fl{flex:none;height:300px;margin-top:4px}
 .gd{padding-top:8px}
 .ov,.ms{display:none}
@@ -166,15 +172,15 @@ body{background:var(--light)}
 .read .bk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .bk a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .bk .ps{color:var(--soft-light)}
-.read .l1{display:flex;justify-content:flex-start;margin:0 0 6px -12px;min-height:44px}
+.read .l1{display:flex;margin-bottom:6px}
 .read .bar{position:sticky;top:auto;bottom:0;order:9;margin:28px calc(-1*clamp(16px,4vw,40px)) 0;padding:4px clamp(16px,4vw,40px) 8px;border-top:1px solid var(--line);max-width:none}
 .read .bar .ps{display:none}
 .read .sh{display:flex;flex-direction:column;padding-bottom:0;min-height:100svh}
 .read .art{flex:1}
-.sh .trl{justify-content:flex-start;min-height:44px;font-size:17px}
+.sh .trl{justify-content:flex-start;margin-bottom:0;font-size:17px}
 /* первая страница блога: круги, под ними начало записи */
 .blogHome .pn{padding-bottom:4px}
-.blogHome .pn .trl{display:flex;justify-content:flex-start;min-height:44px;font-size:17px}
+.blogHome .pn .trl{display:flex;justify-content:flex-start;margin-bottom:0;font-size:17px}
 .blogHome .pn .trl span{color:var(--soft-dark)}
 .blogHome .fnd{margin-top:2px}
 .blogHome .fl{height:clamp(300px,100svh - 460px,420px);margin-top:12px}
@@ -190,6 +196,7 @@ body{background:var(--light)}
 .blogHome .art .dt{margin:0;font-size:16px}
 .blogHome .lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:5px 0 0;font-size:18px;line-height:1.4}
 .blogHome .btns{display:flex;gap:12px;padding-top:14px}
+.soc.end{margin-top:18px}
 .btns a,.btns button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #6f8c8a;border-radius:24px;text-decoration:none}
 .btns a{border-color:var(--on-light);background:var(--on-light);color:var(--on-dark)}
 .blogHome.list .fl,.blogHome.list .pnbar{display:none}
