@@ -144,6 +144,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 /* об авторе */
 .about .pn{overflow:hidden}
 .about .pn{cursor:default}
+/* портрет рисует сама вода, чтобы волны шли поверх него. Без WebGL остаётся обычная картинка */
+.afloat .mx img{opacity:0}
 .about .hd{position:relative}
 .mx{position:relative;margin:auto 0;padding:18px 0 58px}
 .mx img{display:block;width:min(100%,100vh - 170px);height:auto;aspect-ratio:1;margin:0 auto;object-fit:cover}
