@@ -78,7 +78,9 @@ files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('
 for (const f of ['home/home.js', 'about/about.js', 'blog/blog.js']) put(f, read(f));
 put('.nojekyll', '');
 put('404.html', `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>404</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0b1315;color:#e7eeec;font:20px/1.5 Georgia,serif}a{color:inherit}</style><body><p>This page does not exist. Šādas lapas nav. Такой страницы нет.</p><p><a id="h" href="/">deviniska.com</a></p><script>// записи раньше открывались и по адресам /ru/… и /lv/…: блог теперь один
-var m=location.pathname.match(/^(.*?)\\/(ru|lv)\\/([^/]+)\\/?$/),b=location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/':'/';document.getElementById('h').href=b;if(m){var u=m[1]+'/'+m[3]+'/';fetch(u,{method:'HEAD'}).then(function(r){if(r.ok)location.replace(u)})}</script></body></html>`);
+var m=location.pathname.match(/^(.*?)\\/(ru|lv)\\/([^/]+)\\/?$/),b=location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/':'/';document.getElementById('h').href=b;if(m){var u=m[1]+'/'+m[3]+'/';fetch(u,{method:'HEAD'}).then(function(r){if(r.ok)location.replace(u)})}
+// запись была дважды, осталась одна
+if(/\\/bez-zagolovka-23-7-2014\\/?$/.test(location.pathname))location.replace(b+'znayu/')</script></body></html>`);
 put('robots.txt', site.noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 if (!site.noindex) put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages.keys()].map((p) => `<url><loc>${site.url}/${p ? p + '/' : ''}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Готово: страниц ${pages.size}, проектов ${P.length}, записей ${posts.length}`);
