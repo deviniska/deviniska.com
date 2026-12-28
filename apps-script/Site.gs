@@ -3,7 +3,7 @@
  *
  * Что делает:
  *   1. Запись из Google-формы сразу появляется в листе «Блог» и на сайте. Перевод делает Google.
- *   2. Меню «Сайт → Обновить сайт» отправляет на сайт всё, что изменено в таблице.
+ *   2. Меню «Site → Update site» отправляет на сайт всё, что изменено в таблице.
  *   3. Считает просмотры страниц проектов и раз в сутки переводит их в волны («Резонанс чужой»).
  *
  * Скрипт живёт в таблице: Extensions → Apps Script. Ключ GitHub лежит не здесь, а в свойствах скрипта (GITHUB_TOKEN).
@@ -29,15 +29,15 @@ function setup() {
   let form = props.getProperty('FORM_ID') && FormApp.openById(props.getProperty('FORM_ID'));
   if (!form) {
     form = FormApp.create('Новая запись в блог', true);
-    form.setDescription('Запись сразу появится на deviniska.com. Опечатки потом правятся в таблице, меню «Сайт → Обновить сайт».');
     form.addTextItem().setTitle(ASK.title);
     form.addParagraphTextItem().setTitle(ASK.text).setRequired(true);
     form.addParagraphTextItem().setTitle(ASK.caps).setHelpText('Можно не заполнять. По одной подписи в строке, в том же порядке, что и фотографии.');
     form.addTextItem().setTitle(ASK.video).setHelpText('Адрес на YouTube или Vimeo. Можно не заполнять.');
     form.addDateItem().setTitle(ASK.date).setHelpText('Пустая дата значит сегодня.');
-    form.setConfirmationMessage(`Записано. Через две-три минуты запись будет здесь: ${SITE}blog/`).setCollectEmail(true);
+    form.setCollectEmail(true);
     props.setProperty('FORM_ID', form.getId());
   }
+  form.setDescription('Запись сразу появится на deviniska.com. Опечатки потом правятся в таблице, меню «Site → Update site».').setConfirmationMessage(`Записано. Через две-три минуты запись будет здесь: ${SITE}blog/`);
   // события: ответ на форму и ежедневный пересчёт волн
   ScriptApp.getProjectTriggers().forEach((t) => { if (['onPost', 'countWaves'].includes(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onPost').forForm(form).onFormSubmit().create();
@@ -46,11 +46,11 @@ function setup() {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Сайт')
-    .addItem('Обновить сайт', 'updateSite')
-    .addItem('Открыть форму для записи', 'showForm')
+  SpreadsheetApp.getUi().createMenu('Site')
+    .addItem('Update site', 'updateSite')
+    .addItem('Open post form', 'showForm')
     .addSeparator()
-    .addItem('Проверить связь', 'check')
+    .addItem('Check connection', 'check')
     .addToUi();
 }
 
@@ -108,11 +108,11 @@ function onPost(e) {
     commit_({ [file]: JSON.stringify(list, null, 1), ...pics }, 'Запись: ' + (title || date));
     if (problems.length) mail_('Запись опубликована, но не всё получилось', problems.join('\n') + `\n\n${SITE}${path}/`);
   } catch (err) {
-    mail_('Запись не попала на сайт', `${err.message}\n\nТекст сохранён в ответах формы. Если запись уже стоит в листе «Блог», нажми в таблице «Сайт → Обновить сайт».`); throw err;
+    mail_('Запись не попала на сайт', `${err.message}\n\nТекст сохранён в ответах формы. Если запись уже стоит в листе «Блог», нажми в таблице «Site → Update site».`); throw err;
   } finally { lock.releaseLock(); }
 }
 
-// ─── Кнопка «Обновить сайт» ───
+// ─── Меню «Update site» ───
 
 function updateSite() {
   const lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return say_('Сейчас публикуется запись. Попробуй через минуту.'); let answer;
