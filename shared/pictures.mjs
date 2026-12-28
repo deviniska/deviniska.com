@@ -11,6 +11,8 @@ export function size(f) {
   else if (b[0] === 0xff && b[1] === 0xd8) for (let i = 2; i + 9 < n;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m === 0xff) { i++; continue; } if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { r = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; } i += 2 + (m >= 0xd0 && m <= 0xd9 ? 0 : b.readUInt16BE(i + 2)); }
   memo.set(f, r); return r;
 }
+// ширина снимка: вся колонка, но не выше окна и не больше чем в 1,3 раза крупнее самого файла, иначе видны точки
+export const box = (f) => { const z = existsSync(f) && size(f); return z ? ` style="--w:${z[0]};--h:${z[1]}"` : ''; };
 // file: путь в репозитории. sizes: какую часть окна занимает картинка, браузер сам возьмёт маленькую или большую
 export function img(root, file, alt, sizes, lazy) {
   const z = existsSync(file) && size(file), s = z && existsSync(SMALL + file) && size(SMALL + file);

@@ -1,7 +1,7 @@
 import { BLOG, W, day } from '../shared/words.mjs';
 import { page, header, text, esc, paragraphs, plain, relink, rootOf, go, social } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
-import { img, player, size } from '../shared/pictures.mjs';
+import { img, player, box } from '../shared/pictures.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
@@ -14,9 +14,6 @@ export function tidy(s) {
   if (rows.length < 2 || s.length / rows.length <= 90) return s;
   return rows.reduce((p, x) => !p ? x : p + (/[\p{L},]$/u.test(p) && /^\p{Ll}/u.test(x) ? ' ' : '\n\n') + x, '');
 }
-
-// ширина снимка: вся колонка, но не выше окна и не больше чем в 1,3 раза крупнее самого файла, иначе видны точки
-const box = (f) => { const z = existsSync(f) && size(f); return z ? ` style="--w:${z[0]};--h:${z[1]}"` : ''; };
 
 export function article(p, i, root) {
   const pics = (p.files || []).map((f, k) => `<figure class="ph"${box(f)}>${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 899px) 92vw, 52vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');

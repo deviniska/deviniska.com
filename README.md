@@ -123,4 +123,4 @@ node check.mjs
 
 ## Чужое
 
-Шрифты Alegreya и Alegreya Sans: Huerta Tipográfica, лицензия SIL Open Font License, текст в `shared/fonts/OFL.txt`.
+Шрифт Roboto, лицензия SIL Open Font License, текст в `shared/fonts/LICENSE-roboto.txt`.
