@@ -3,8 +3,16 @@ import { W, LANGS } from './words.mjs';
 export const version = { q: '' };
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const text = (s) => esc(s).replace(/ — /g, '\u00a0— ');
-const URLS = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]/g;
-export const linked = (s) => { let out = '', at = 0; for (const m of s.matchAll(URLS)) { out += text(s.slice(at, m.index)) + `<a href="${esc(m[0])}">${esc(m[0])}</a>`; at = m.index + m[0].length; } return out + text(s.slice(at)); };
+// Ссылки в тексте: [слова](https://адрес) или просто адрес. Пробел между скобками прощается: его может вставить переводчик
+const MARK = /\[([^[\]\n]+)\] ?\( ?((?:https?:\/\/|mailto:)?[^\s()<>"]+\.(?:[^\s()<>"]|\([^\s()<>"]*\))+) ?\)/g, URLS = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]/g;
+const to = (u) => /^(https?:\/\/|mailto:)/.test(u) ? u : 'https://' + u;
+const bare = (s) => { let out = '', at = 0; for (const m of s.matchAll(URLS)) { out += text(s.slice(at, m.index)) + `<a href="${esc(m[0])}">${esc(m[0])}</a>`; at = m.index + m[0].length; } return out + text(s.slice(at)); };
+export const linked = (s) => { let out = '', at = 0; for (const m of s.matchAll(MARK)) { out += bare(s.slice(at, m.index)) + `<a href="${esc(to(m[2]))}">${text(m[1].trim())}</a>`; at = m.index + m[0].length; } return out + bare(s.slice(at)); };
+// тот же текст без скобок и адресов: для начала записи, поиска и поисковиков
+export const plain = (s) => s.replace(MARK, '$1');
+// в переводе адреса ставятся из оригинала: машинный переводчик может их испортить
+const LOOSE = /\[([^[\]\n]+)\]\s*\(\s*(?:https?:|mailto:|[^\s()]+\.)[^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)/gi;
+export const relink = (s, from) => { const a = [...from.matchAll(MARK)], b = [...s.matchAll(LOOSE)]; let k = 0; return a.length && a.length === b.length ? s.replace(LOOSE, (m, w) => `[${w}](${a[k++][2]})`) : s; };
 export const paragraphs = (s) => s.split(/\n\s*\n/).filter((x) => x.trim()).map((p) => `<p>${linked(p.trim()).replace(/\n/g, '<br>')}</p>`).join('\n');
 // Ссылки относительные: сайт одинаково работает на github.io, на своём домене и на малинке
 export const rootOf = (path) => '../'.repeat(path ? path.split('/').length : 0) || './';

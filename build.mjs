@@ -4,7 +4,7 @@ import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsS
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links } from './shared/layout.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links, plain } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
@@ -58,8 +58,8 @@ posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => 'media/' + x).f
 posts.forEach((p, i) => add(p.path, post(posts, i, site)));
 add('blog', post(posts, posts.length - 1, site, true));
 for (const l of ['ru', 'lv']) put(`${l}/blog/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../blog/"><meta name="robots" content="noindex"><a href="../../blog/">Blog</a>`);
-put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, p.text.length])));
-put('blog/texts.json', JSON.stringify(posts.map((p) => p.text)));
+put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, plain(p.text).length])));
+put('blog/texts.json', JSON.stringify(posts.map((p) => plain(p.text))));
 put('blog/words.js', words());
 
 // файлы как есть
