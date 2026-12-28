@@ -21,7 +21,10 @@ rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT);
 
 // записи блога: все файлы из data/blog, в том числе новые из формы
 const B = []; (function walk(d) { for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.json')) B.push(...[json(p)].flat()); } })('data/blog');
-const posts = B.filter((p) => p.show !== false).map((p, n) => [p, n]).sort(([a, x], [b, z]) => (a.date < b.date ? -1 : a.date > b.date ? 1 : x - z)).map(([p]) => p);
+// запись с одним адресом в двух годах: дату в таблице перенесли, а файл старого года остался. Остаётся та, что в более полном файле, сайт из-за этого не стоит
+const year = (p) => p.date.slice(0, 4), many = {}, one = new Map(); B.forEach((p) => { many[year(p)] = (many[year(p)] || 0) + 1; });
+B.forEach((p) => { const q = one.get(p.path); if (q) console.warn(`Два раза один адрес: /${p.path}/ (${q.date} и ${p.date})`); if (!q || many[year(p)] > many[year(q)]) one.set(p.path, p); });
+const posts = [...one.values()].filter((p) => p.show !== false).map((p, n) => [p, n]).sort(([a, x], [b, z]) => (a.date < b.date ? -1 : a.date > b.date ? 1 : x - z)).map(([p]) => p);
 const now = Math.max(new Date().getFullYear(), +posts.at(-1).date.slice(0, 4));
 
 // проекты: строка в data/projects.json и, если есть, папка projects/<папка>

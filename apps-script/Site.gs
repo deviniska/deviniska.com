@@ -145,6 +145,8 @@ function send_() {
   retranslate_();
   try { askTags_(FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID')), table_('Блог')); } catch (e) { console.log('Теги в форме: ' + e.message); }
   const f = files_(); if (f.bad.length) return 'На сайт ничего не ушло. Поправь и нажми ещё раз:\n\n' + f.bad.slice(0, 12).join('\n') + (f.bad.length > 12 ? `\nи ещё ${f.bad.length - 12}` : '');
+  // год, в котором записей больше нет: дату перенесли или запись скрыли
+  gh_('get', `/contents/data/blog?ref=${BRANCH}`).forEach((x) => { if (/^\d{4}\.json$/.test(x.name) && !f.files['data/blog/' + x.name]) f.files['data/blog/' + x.name] = '[]'; });
   const s = JSON.parse(raw_('data/settings.json')); s.order = f.order; f.files['data/settings.json'] = JSON.stringify(s, null, 1);
   const late = late_(f.photos); Object.assign(f.files, late.files);
   const done = commit_(f.files, 'Правки из таблицы') ? `Отправлено. Через две-три минуты правки будут на сайте:\n${SITE}` : 'На сайте уже всё как в таблице.';
