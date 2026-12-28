@@ -58,5 +58,24 @@
   "pics": [
    "photo_2026-02-19_15-35-43.jpg"
   ]
+ },
+ {
+  "date": "2026-12-28",
+  "title": "test",
+  "path": "blog/2026-12-28-test",
+  "text": "testtest",
+  "pics": [
+   "2026-12-28-test-1.jpg"
+  ],
+  "tr": {
+   "lv": {
+    "title": "pārbaude",
+    "text": "testa tests"
+   },
+   "en": {
+    "title": "test",
+    "text": "test test"
+   }
+  }
  }
 ]
