@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
 const t = (k, cls = '') => `<span data-t="${k}"${cls && ` class="${cls}"`}>${BLOG[k][0]}</span>`;
-const switcher = '<div class="trl" role="group">' + social() + '<button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
+const switcher = '<div class="trl" role="group"><button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
 
 // В старых записях строки оборваны посреди предложения: склеиваю, абзацы оставляю
 export function tidy(s) {

@@ -52,7 +52,7 @@
   function say() {
     document.documentElement.lang = ['ru', 'lv', 'en'][L()];
     $$('[data-t]').forEach((e) => { e.textContent = T(e.dataset.t); });
-    $$('.hv a,.hn').forEach((a) => { const k = a.dataset.t; a.href = ROOT + (k === 'blog' ? 'blog/' : ['ru/', 'lv/', ''][L()] + (k === 'about' ? 'about/' : '')); });
+    $$('.hv a').forEach((a) => { const k = a.dataset.t; a.href = ROOT + (k === 'blog' ? 'blog/' : ['ru/', 'lv/', ''][L()] + (k === 'about' ? 'about/' : '')); });
     $$('[data-tr]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.tr === tr));
     const inp = $('.fnd input'); inp.placeholder = T('find'); inp.setAttribute('aria-label', T('find'));
     const a = $('.art'), h = $('h1', a), body = $('.body', a), nt = $('.nt', a);

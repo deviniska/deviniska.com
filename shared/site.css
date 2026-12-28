@@ -14,7 +14,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .sh{min-height:100vh;padding:16px var(--side) 60px 40px;background:var(--light)}
 
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px}
-.hn{font:500 18px/44px var(--font);white-space:nowrap;text-decoration:none}
 .hv{display:flex;flex-wrap:wrap;gap:0 26px}
 .hv a,.lang a,.soc a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .hv a[aria-current]{text-decoration:underline}
@@ -22,10 +21,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .lang{display:flex}
 .lang a{min-width:44px;justify-content:center;color:var(--soft-light)}
 .lang a[aria-current]{color:var(--on-light)}
-.soc{display:flex;gap:0 20px}
-.soc a{color:var(--soft-light)}
+.soc{display:flex;margin-left:-9px}
+.soc a{justify-content:center;min-width:36px}
+.soc.end a{color:var(--soft-light)}
 .soc.end{display:none}
-.row{display:flex;justify-content:space-between;gap:0 12px;margin-right:-12px}
+.row{display:flex;justify-content:flex-end;gap:0 12px;margin-right:-12px}
 .l1{margin-bottom:16px}
 .l2{display:none}
 .l2 a{color:var(--soft-dark)}.l2 a[aria-current]{color:var(--on-dark)}
@@ -110,7 +110,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 
 /* блог */
 .trl{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 18px;min-height:44px;margin-bottom:16px}
-.trl .soc{margin-right:auto}
 .trl button{min-height:44px}
 .trl button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
 .trl span{color:var(--soft-light)}
@@ -155,7 +154,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .about article .ld{margin-bottom:.9em;font-size:calc(var(--fs)*1.45);line-height:1.35}
 
 @media(max-width:1180px){.hd{gap:0 12px}.hv{gap:0 14px}}
-@media(max-width:1080px){.trl .soc{display:none}.soc.end{display:flex;margin-top:28px}}
 @media(max-width:1000px){.trl{gap:0 9px;font-size:14.5px}}
 @media(hover:none){.tile .ds,.tile .mr{display:block}.ov,.ms{display:none}.tc{display:block}}
 
@@ -197,7 +195,7 @@ body{background:var(--light)}
 .blogHome .gd,.blogHome .sh>.trl{display:none}
 .blogHome .sh{padding-top:14px}
 .blog .nav .up{display:inline-flex}
-.soc.end{margin-top:18px}
+.read .soc.end{display:flex;margin-top:18px}
 .blogHome.list .fl{display:none}
 .blogHome.list .pn{padding-bottom:14px}
 .about .pn{position:relative;padding:0}

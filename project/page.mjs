@@ -1,6 +1,6 @@
 // Простая общая страница проекта. Работает, пока у проекта нет своей: projects/<папка>/index.html
 import { W } from '../shared/words.mjs';
-import { page, header, langbar, text, esc, paragraphs, rootOf, go, HOME } from '../shared/layout.mjs';
+import { page, header, langbar, social, text, esc, paragraphs, rootOf, go, HOME } from '../shared/layout.mjs';
 import { panel, fieldData } from '../home/home.mjs';
 import { img, player, box } from '../shared/pictures.mjs';
 
@@ -37,6 +37,7 @@ ${panel(P, L, p.slug)}
 ${langs('l1')}
 <nav class="bar nav">${nav(prev, W.prev[L], LEFT, '')}<span class="ps">${i + 1} ${W.of[L]} ${P.length}</span>${nav(next, W.next[L], '', RIGHT)}</nav>
 ${body}
+${social(' end')}
 </main>
 </div>` });
 }

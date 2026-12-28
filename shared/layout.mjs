@@ -19,14 +19,17 @@ export const rootOf = (path) => '../'.repeat(path ? path.split('/').length : 0) 
 export const go = (root, path) => root + (path ? path + '/' : '');
 export const HOME = ['ru', 'lv', '']; export const ABOUT = ['ru/about', 'lv/about', 'about'];
 
+// страницы Дениса в сетях: две буквы слева в шапке, на телефоне ещё и под записью, где шапки нет
+export const SOCIAL = { fb: ['Facebook', 'https://www.facebook.com/violet.evin'], ig: ['Instagram', 'https://www.instagram.com/violet.evin'] };
+export const social = (cls = '') => `<div class="soc${cls}">${Object.entries(SOCIAL).map(([k, [n, u]]) => `<a href="${u}" rel="me" title="${n}" aria-label="${n}">${k}</a>`).join('')}</div>`;
+
 export function header({ L, root, cur, langs = '', keys = false }) {
   const a = (k, path, w) => `<a href="${go(root, path)}"${cur === k ? ' aria-current="page"' : ''}${keys ? ` data-t="${k}"` : ''}>${W[w][L]}</a>`;
-  return `<header class="hd"><a class="hn" href="${go(root, HOME[L])}"${keys ? ' data-t="me"' : ''}>${W.me[L]}</a><nav class="hv" aria-label="${W.menu[L]}">${a('projects', HOME[L], 'projects')}${a('blog', 'blog', 'blog')}${a('about', ABOUT[L], 'about')}</nav>${langs}</header>`;
+  return `<header class="hd">${social()}<nav class="hv" aria-label="${W.menu[L]}">${a('projects', HOME[L], 'projects')}${a('blog', 'blog', 'blog')}${a('about', ABOUT[L], 'about')}</nav>${langs}</header>`;
 }
-// верхняя строка листа: слева страницы Дениса в сетях, справа языки. Порядок языков один на весь сайт: EN, LV, RU
-export const SOCIAL = { Facebook: 'https://www.facebook.com/violet.evin', Instagram: 'https://www.instagram.com/violet.evin' }, ORDER = ['en', 'lv', 'ru'];
-export const social = (cls = '') => `<div class="soc${cls}">${Object.entries(SOCIAL).map(([n, u]) => `<a href="${u}" rel="me">${n}</a>`).join('')}</div>`;
-export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}">${social()}<div class="lang" role="group" aria-label="${W.langs[L]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`; }).join('')}</div></div>`;
+// языки справа в верхней строке листа. Порядок один на весь сайт: EN, LV, RU
+const ORDER = ['en', 'lv', 'ru'];
+export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}"><div class="lang" role="group" aria-label="${W.langs[L]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`; }).join('')}</div></div>`;
 
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
 export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';
