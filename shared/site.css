@@ -52,9 +52,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .tip span{display:block;font-size:16px;color:var(--soft-light)}
 .rp{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){.rp{animation:rp 1.1s cubic-bezier(.2,.7,.3,1)}@keyframes rp{from{transform:scale(.25);opacity:0}}}
-.gd{position:relative;padding-top:14px;font-size:17px;line-height:1.4;text-wrap:pretty}
+.gd{position:relative;padding-top:14px;color:var(--soft-dark);font-size:17px;line-height:1.4;text-wrap:balance}
 .gd p{margin:0}
-.gd p:first-child{margin-bottom:6px;color:var(--soft-dark)}
 .tc{display:none}
 
 /* плитки */
@@ -144,6 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .mx img{display:block;width:min(100%,100vh - 170px);height:auto;aspect-ratio:1;margin:0 auto;object-fit:cover}
 .about article{max-width:660px;font:21px/1.48 var(--serif);text-wrap:pretty}
 .about article p{margin:0 0 18px}
+.about .again{margin-top:26px;min-height:44px;color:var(--soft-light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .about article .ld{margin-bottom:22px;font-size:32px;line-height:1.27}
 
 @media(max-width:1180px){.hd{gap:0 12px}.hv{gap:0 14px}}

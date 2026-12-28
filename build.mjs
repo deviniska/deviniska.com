@@ -4,7 +4,7 @@ import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsS
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, links } from './shared/layout.mjs';
+import { rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
@@ -51,7 +51,7 @@ function own(p, i, L, file = 'index', at = p.path) {
   const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '' };
   const html = read(f, 'utf8').replace(/\{\{([\w-]+)((?::[\w.-]+)*)\}\}/g, (m, k, a) => { const r = a ? F[k]?.(...a.slice(1).split(':')) : V[k]; if (r === undefined) throw new Error(`${f}: не знаю ${m}`); return r; });
   // счётчик стоит на всех страницах проекта, у которых есть три языка, вход с выбором языка не считается
-  return at.every(Boolean) ? html.replace('</body>', () => counter(site, root, p.slug, [p.path, ...Object.values(p.sub).filter((a) => a.every(Boolean))].flat()) + '</body>') : html;
+  return html.replace('</body>', () => (at.every(Boolean) ? counter(site, root, p.slug, [p.path, ...Object.values(p.sub).filter((a) => a.every(Boolean))].flat()) : '') + analytics(site, root) + '</body>');
 }
 
 posts.forEach((p) => { if (p.pics) { const f = p.pics.map((x) => 'media/' + x).filter((x) => there(x, p.path)); if (f.length) p.files = f; } });

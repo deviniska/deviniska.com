@@ -19,6 +19,7 @@ ${langs('l1')}
 <p class="ld">${lead}</p>
 ${T.slice(1).map((p) => `<p>${text(p)}</p>`).join('\n')}
 </article>
+${site.analytics ? `<button type="button" class="again" data-ask hidden>${W.askAgain[L]}</button>` : ''}
 </main>
 </div>` });
 }

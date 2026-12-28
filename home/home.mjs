@@ -2,14 +2,13 @@
 import { W } from '../shared/words.mjs';
 import { page, header, langbar, text, esc, rootOf, go, HOME } from '../shared/layout.mjs';
 
-export const how = (P, L) => [W.how[L], P.some((p) => p.mine) ? W.howMine[L] : W.howBulk[L], P.some((p) => p.others) && W.howOthers[L]].filter(Boolean).join(' ');
 export const fieldData = (P, L, root, cur, now) => {
   const S = [...P].sort((a, b) => a.n - b.n);
   return { map: W.mapProjects[L], from: Math.min(...S.map((p) => +p.start.slice(0, 4))), to: now, cur: S.findIndex((p) => p.slug === cur), first: S.indexOf(P[0]),
     items: S.map((p) => ({ id: p.slug, at: p.at, size: p.size, others: p.others, years: p.years[L], name: p.name[L], about: p.about[L], href: go(root, p.path[L]) })) };
 };
 export const panel = (P, L, cur) => `<div class="fl"></div>
-<div class="gd"><p>${how(P, L)}</p><p class="ms">${cur ? W.doPage[L] : W.doHome[L]}</p><p class="tc">${cur ? W.tapPage[L] : W.tapHome[L]}</p></div>`;
+<div class="gd"><p class="ms">${cur ? W.doPage[L] : W.doHome[L]}</p><p class="tc">${cur ? W.tapPage[L] : W.tapHome[L]}</p></div>`;
 
 const sign = (p) => { if (!p.mine && !p.others) return ''; const r = 5 + 2.6 * p.size; return `<svg class="sign" viewBox="-130 0 130 130" width="130" height="130" aria-hidden="true"><g fill="none" stroke="#6f9896"><circle r="${r}" stroke-width="2" stroke-opacity=".9"/>${Array.from({ length: p.others || 0 }, (_, i) => `<circle r="${r + 11 * (i + 1)}" stroke-opacity="${Math.max(.12, .7 - .055 * i).toFixed(2)}"/>`).join('')}</g></svg>`; };
 

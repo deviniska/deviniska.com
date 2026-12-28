@@ -43,7 +43,7 @@ ${header({ L: 0, root, cur: 'blog', keys: true })}
 ${switcher}
 <form class="fnd" role="search" action="${root}blog/"><svg width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.7 12.7L18 18" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" name="q" autocomplete="off" aria-label="${BLOG.find[0]}" placeholder="${BLOG.find[0]}"><button type="button" class="und" data-do="clear" hidden>${t('clear')}</button></form>
 <div class="fl"></div>
-<div class="gd"><p>${t('how')}</p><p>${t('act')}</p></div>
+<div class="gd"><p>${t('act')}</p></div>
 <div class="pnbar"><button type="button" data-go="prev">${LEFT}${t('prev')}</button><span class="ps">${pos}</span><button type="button" data-go="next">${t('next')}${RIGHT}</button></div>
 </section>
 <main class="sh">

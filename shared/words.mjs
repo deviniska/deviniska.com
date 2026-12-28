@@ -9,10 +9,6 @@ export const W = {
   menu: ['Разделы', 'Sadaļas', 'Sections'],
   allProjects: ['Все проекты', 'Visi projekti', 'All projects'],
   since: ['с', 'kopš', 'since'],
-  how: ['Строка это год, круг это проект.', 'Rinda ir gads, aplis ir projekts.', 'A row is a year, a circle is a project.'],
-  howBulk: ['Больше материала, шире круг.', 'Vairāk materiāla, platāks aplis.', 'More material, wider circle.'],
-  howMine: ['Шире круг, важнее мне.', 'Platāks aplis, svarīgāks man.', 'Wider circle, matters more to me.'],
-  howOthers: ['Больше волн, чаще его открывают.', 'Vairāk viļņu, biežāk to atver.', 'More waves, opened more often.'],
   // что делать: мышью и пальцем, на главной и на странице проекта
   doHome: ['Наведите на круг или на картинку, чтобы узнать о проекте. Нажмите, чтобы его открыть.', 'Novietojiet kursoru uz apļa vai attēla, lai uzzinātu par projektu. Noklikšķiniet, lai to atvērtu.', 'Point at a circle or a picture to learn about the project. Click to open it.'],
   tapHome: ['Нажмите на круг, чтобы найти карточку проекта.', 'Pieskarieties aplim, lai atrastu projekta kartīti.', 'Tap a circle to find the project’s card.'],
@@ -26,6 +22,9 @@ export const W = {
   of: ['из', 'no', 'of'],
   links: ['Ссылки', 'Saites', 'Links'],
   soon: ['Страница проекта сейчас', 'Projekta lapa pašlaik', 'The current project page'],
+  // Google Analytics: вопрос, да, нет, и строка на странице «Об авторе»
+  ask: [['Можно считать посещения через Google Analytics? Он сохранит cookies в вашем браузере.', 'Разрешить', 'Нет'], ['Vai drīkst skaitīt apmeklējumus ar Google Analytics? Tas saglabās sīkdatnes jūsu pārlūkā.', 'Atļaut', 'Nē'], ['May this site count visits with Google Analytics? It stores cookies in your browser.', 'Allow', 'No']],
+  askAgain: ['Cookies: изменить выбор', 'Sīkdatnes: mainīt izvēli', 'Cookies: change your choice'],
   play: ['Смотреть видео', 'Skatīties video', 'Play video'],
   descHome: ['Архив проектов: инсталляции, перформансы, видео, тексты', 'Projektu arhīvs: instalācijas, performances, video, teksti', 'Project archive: installations, performances, video, texts'],
 };
@@ -41,7 +40,6 @@ export const BLOG = {
   toList: [', к списку', ', uz sarakstu', ', back to list'],
   read: ['Читать', 'Lasīt', 'Read'],
   more: ['Показать ещё', 'Rādīt vēl', 'Show more'],
-  how: ['Строка это год, круг это запись. Длиннее текст, шире круг.', 'Rinda ir gads, aplis ir ieraksts. Garāks teksts, platāks aplis.', 'A row is a year, a circle is a post. Longer text, wider circle.'],
   act: ['Нажмите на круг, чтобы прочитать запись, или на год, чтобы увидеть все его записи.', 'Noklikšķiniet uz apļa, lai lasītu ierakstu, vai uz gada, lai redzētu visus tā ierakstus.', 'Click a circle to read the post, or a year to see all its posts.'],
   map: ['Все записи блога: строка это год, круг это запись', 'Visi bloga ieraksti: rinda ir gads, aplis ir ieraksts', 'All posts: a row is a year, a circle is a post'],
   original: ['Оригинал', 'Oriģināls', 'Original'],

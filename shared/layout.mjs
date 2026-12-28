@@ -23,6 +23,9 @@ export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}">${s
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
 export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';
 
+// Google Analytics с вопросом посетителю: shared/analytics.js. Нет номера в data/settings.json, нет и вопроса
+export const analytics = (site, root) => site.analytics ? `<script src="${root}shared/analytics.js${version.q}" data-id="${esc(site.analytics)}" data-words="${esc(JSON.stringify(Object.fromEntries(LANGS.map((l, i) => [l, W.ask[i]]))))}" defer></script>\n` : '';
+
 // главный адрес страницы и её другие языки, для поисковиков
 export const links = (site, at, paths) => [`<link rel="canonical" href="${site.url}/${at ? at + '/' : ''}">`, ...(paths || []).map((p, i) => p === undefined ? '' : `<link rel="alternate" hreflang="${LANGS[i]}" href="${site.url}/${p ? p + '/' : ''}">`)].filter(Boolean).join('\n') + '\n';
 
@@ -44,7 +47,7 @@ ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${links(si
 <body class="${cls}" data-root="${root}" data-v="${version.q}">
 ${body}
 ${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}${scripts.map((s) => `<script src="${root}${s}${version.q}" defer></script>`).join('\n')}
-${count === undefined ? '' : counter(site, root, count, paths)}</body>
+${count === undefined ? '' : counter(site, root, count, paths)}${analytics(site, root)}</body>
 </html>
 `;
 }
