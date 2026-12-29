@@ -15,11 +15,11 @@ export function tidy(s) {
   return rows.reduce((p, x) => !p ? x : p + (/[\p{L},]$/u.test(p) && /^\p{Ll}/u.test(x) ? ' ' : '\n\n') + x, '');
 }
 
-// Лента: снимки и ролики одной высоты, каждый в своих пропорциях. --k пропорция снимка, --r самого широкого в ленте, но не шире 16:9: панорама встанет во всю колонку и будет чуть ниже соседей. Листается без скриптов, стрелки, счёт и крупный вид добавляет shared/strip.js
+// Лента: снимки и ролики одной высоты, каждый в своих пропорциях. --k пропорция снимка, --r самого широкого в ленте, но не шире 16:9: панорама встанет во всю колонку и будет чуть ниже соседей. С роликом --r не меньше 1.6, тогда 16:9 помещается в колонку целиком Листается без скриптов, стрелки, счёт и крупный вид добавляет shared/strip.js
 function strip(L) {
-  const P = L.filter((x) => x[3]).map(([k]) => k), r = Math.min(16 / 9, P.length ? Math.max(...P) : 16 / 9), n = (x) => +x.toFixed(4);
+  const P = L.filter((x) => x[3]).map(([k]) => k), r = Math.min(16 / 9, Math.max(...P, P.length < L.length ? 1.6 : 0)), n = (x) => +x.toFixed(4);
   const arrow = (cls, key, icon) => `<button type="button" class="ar ${cls}" hidden>${icon}${t(key, 'vh')}</button>`;
-  return `<div class="gal"><div class="strip" tabindex="0" style="--r:${n(r)}">${L.map(([k, x, c, b = '']) => `<figure style="--k:${n(b ? k : Math.min(k, r / .9))};${b.replace(/^ style="|"$/g, '')}">${x}${c}</figure>`).join('')}</div>${arrow('pv', 'prevPic', LEFT)}${arrow('nx', 'nextPic', RIGHT)}<p class="cnt" hidden><b>1</b> ${t('of')} ${L.length}</p></div>`;
+  return `<div class="gal"><div class="strip" tabindex="0" style="--r:${n(r)}">${L.map(([k, x, c, b = '']) => `<figure style="--k:${n(k)};${b.replace(/^ style="|"$/g, '')}">${x}${c}</figure>`).join('')}</div>${arrow('pv', 'prevPic', LEFT)}${arrow('nx', 'nextPic', RIGHT)}<p class="cnt" hidden><b>1</b> ${t('of')} ${L.length}</p></div>`;
 }
 
 export function article(p, i, root) {
