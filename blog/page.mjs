@@ -15,19 +15,21 @@ export function tidy(s) {
   return rows.reduce((p, x) => !p ? x : p + (/[\p{L},]$/u.test(p) && /^\p{Ll}/u.test(x) ? ' ' : '\n\n') + x, '');
 }
 
+const WIDE = 2.6; // такая панорама листается вбок сама по себе, иначе она станет узкой полоской
 // Лента: снимки и ролики одной высоты, каждый в своих пропорциях. --k пропорция снимка, --r самого широкого в ленте, но не шире 16:9: панорама встанет во всю колонку и будет чуть ниже соседей. С роликом --r не меньше 1.6, тогда 16:9 помещается в колонку целиком Листается без скриптов, стрелки, счёт и крупный вид добавляет shared/strip.js
 function strip(L) {
   const P = L.filter((x) => x[3]).map(([k]) => k), r = Math.min(16 / 9, Math.max(...P, P.length < L.length ? 1.6 : 0)), n = (x) => +x.toFixed(4);
   const arrow = (cls, key, icon) => `<button type="button" class="ar ${cls}" hidden>${icon}${t(key, 'vh')}</button>`;
-  return `<div class="gal"><div class="strip" tabindex="0" style="--r:${n(r)}">${L.map(([k, x, c, b = '']) => `<figure style="--k:${n(k)};${b.replace(/^ style="|"$/g, '')}">${x}${c}</figure>`).join('')}</div>${arrow('pv', 'prevPic', LEFT)}${arrow('nx', 'nextPic', RIGHT)}<p class="cnt" hidden><b>1</b> ${t('of')} ${L.length}</p></div>`;
+  return `<div class="gal"><div class="strip${L.some((x) => x[2]) ? ' cp' : ''}" tabindex="0" style="--r:${n(r)}">${L.map(([k, x, c, b = '']) => `<figure${k > WIDE ? ' class="wd"' : ''} style="--k:${n(k)};${b.replace(/^ style="|"$/g, '')}">${x}${c}</figure>`).join('')}</div>${arrow('pv', 'prevPic', LEFT)}${arrow('nx', 'nextPic', RIGHT)}<p class="cnt" hidden><b>1</b> ${t('of')} ${L.length}</p></div>`;
 }
 
 export function article(p, i, root) {
   const F = p.files || [], V = p.video || [], N = F.length + V.length, name = p.title || day(p.date, 0);
   const alt = (f, k) => ALT[f.slice(6)] || p.cap?.[k] || name + (F.length > 1 ? `, ${k + 1}` : ''), cap = (k) => p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : '', film = (u) => player(u, `${W.play[0]}: ${name}`);
   // один снимок или ролик стоит во всю колонку, несколько собираются в ленту
-  const pics = N > 1 ? strip([...V.map((u) => [16 / 9, film(u), '']), ...F.map((f, k) => { const z = size(f); return [z[0] / z[1], `<button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 90vw, 40vw', V.length + k > 1)}</button>`, cap(k), box(f)]; })])
-    : V.map((u) => `<figure>${film(u)}</figure>`).join('') + F.map((f, k) => `<figure class="ph"${box(f)}>${img(root, f, alt(f, k), '(max-width: 899px) 92vw, 52vw')}${cap(k)}</figure>`).join('');
+  const ratio = (f) => { const z = size(f); return z[0] / z[1]; };
+  const pics = N > 1 || (F.length && ratio(F[0]) > WIDE) ? strip([...V.map((u) => [16 / 9, film(u), '']), ...F.map((f, k) => [ratio(f), `<button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 90vw, 40vw', V.length + k > 1)}</button>`, cap(k), box(f)])])
+    : V.map((u) => `<figure>${film(u)}</figure>`).join('') + F.map((f, k) => `<figure class="ph"${box(f)}><button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 92vw, 52vw')}</button>${cap(k)}</figure>`).join('');
   // теги нажимаются и показывают все записи с таким же тегом, музыка просто написана: её находит поиск
   const marks = (p.tags || []).map((x) => `<a class="tag" href="${root}blog/?t=${encodeURIComponent(x)}" data-tag="${esc(x)}">${esc(x)}</a>`).join('') + (p.music ? `<span class="mus"><span class="vh" data-t="music">${BLOG.music[0]}</span><span aria-hidden="true">♪</span> ${esc(p.music)}</span>` : '');
   return `<article class="art" lang="ru" data-i="${i}">

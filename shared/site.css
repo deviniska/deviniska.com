@@ -150,10 +150,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .strip::-webkit-scrollbar{display:none}
 .strip:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .strip figure{flex:none;width:min(100%,min(60svh,90%/var(--r))*var(--k));scroll-snap-align:start}
+.strip.cp{align-items:flex-start}
+.strip .wd{width:calc(min(60svh,90%/var(--r))*var(--k))}
 .zo img{display:block;width:100%;height:auto}
 .art .strip .yt{margin:0;aspect-ratio:var(--k)}
 .zo{display:block;width:100%;cursor:zoom-in}
-.ar{position:absolute;z-index:1;top:calc(50% - 40px);display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgb(11 19 21/.78);color:var(--on-dark)}
+.ar{position:absolute;z-index:1;top:var(--ay,calc(50% - 40px));display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgb(11 19 21/.78);color:var(--on-dark)}
 .ar:hover{background:var(--dark)}
 .pv{left:14px}.nx{right:14px}
 .art .cnt{margin:0;padding-top:8px;font-size:calc(var(--fs)*.8);color:var(--soft-light)}
@@ -162,8 +164,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 /* тот же ряд на весь экран */
 .big{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--dark);color:var(--on-dark);overflow:hidden}
 .big .strip{height:100%;gap:0;padding:0;scroll-snap-type:x mandatory;scroll-padding:0}
-.big figure{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;margin:0;padding:56px 0}
+.big figure{display:flex;flex-direction:column;align-items:safe center;justify-content:safe center;width:100%;height:100%;margin:0;padding:56px 0;overflow:auto}
 .big .zo,.big figure>.yt{width:min(100%,var(--w,1280)*1.6px,(100svh - 112px)*var(--k));cursor:zoom-out}
+.big .zo{flex:none}
+.big .more{cursor:zoom-in}
+.big .full .zo{width:var(--full)}
 .big figcaption{max-width:60ch;padding:8px 20px 0;font-size:16px;color:var(--soft-dark)}
 .big .ar{top:calc(50% - 26px);background:rgb(11 19 21/.6)}
 .big .cnt{position:absolute;left:0;right:0;bottom:16px;margin:0;padding:0;text-align:center;color:var(--soft-dark)}

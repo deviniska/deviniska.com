@@ -13,28 +13,41 @@
     const g = box(s), max = s.scrollWidth - s.clientWidth; if (!g) return;
     // если все снимки и так видны целиком, стрелки и счёт не нужны
     const on = max > 2 && s.lastElementChild.getBoundingClientRect().right - s.firstElementChild.getBoundingClientRect().left > s.clientWidth - pad(s);
-    $('.pv', g).hidden = !on || s.scrollLeft < 2; $('.nx', g).hidden = !on || s.scrollLeft > max - 2; $('.cnt', g).hidden = !on; $('.cnt b', g).textContent = at(s) + 1;
+    $('.pv', g).hidden = !on || s.scrollLeft < 2; $('.nx', g).hidden = !on || s.scrollLeft > max - 2; $('.cnt', g).hidden = !on || s.children.length < 2; $('.cnt b', g).textContent = at(s) + 1;
+    // стрелки стоят посередине снимка, а не снимка вместе с подписью
+    if (g.className === 'gal') { const i = s.querySelector('.zo,.yt'), y = i.getBoundingClientRect(); g.style.setProperty('--ay', Math.round(y.top - g.getBoundingClientRect().top + y.height / 2 - 26) + 'px'); }
   }
   const left = (s, f) => f.getBoundingClientRect().left - s.getBoundingClientRect().left - pad(s);
   const go = (s, f, now) => s.scrollBy({ left: left(s, f), behavior: now || calm.matches ? 'instant' : 'smooth' });
-  function step(s, k) { const L = figs(s), f = k > 0 ? L.find((x) => left(s, x) > 4) : L.reverse().find((x) => left(s, x) < -4); if (f) go(s, f); }
+  function step(s, k) { const L = figs(s), f = k > 0 ? L.find((x) => left(s, x) > 4) : L.reverse().find((x) => left(s, x) < -4); if (f && L.length > 1) go(s, f); else s.scrollBy({ left: k * s.clientWidth * .8, behavior: calm.matches ? 'instant' : 'smooth' }); }
 
-  function big(gal, k) {
-    const d = document.createElement('dialog'), from = $('.strip', gal), c = document.createElement('button'); d.className = 'big'; d.append(...[...gal.cloneNode(true).children]);
+  // крупный вид. Если файл заметно больше, чем помещается на экране (газета, панорама), второе нажатие показывает его целиком, дальше он прокручивается
+  const real = (f) => { const w = +getComputedStyle(f).getPropertyValue('--w'); return w < 1000 ? w * 1.6 : w; }, more = (f) => !f.classList.contains('full') && $('.zo', f) && real(f) > $('.zo', f).clientWidth * 1.25;
+  const hint = (d) => d.querySelectorAll('figure').forEach((f) => $('.zo', f)?.classList.toggle('more', more(f)));
+  function big(fig) {
+    const gal = fig.closest('.gal'), from = gal && $('.strip', gal), k = from ? figs(from).indexOf(fig) : 0;
+    const d = document.createElement('dialog'), c = document.createElement('button'); d.className = 'big';
+    if (gal) d.append(...gal.cloneNode(true).children); else { const s = document.createElement('div'), n = fig.cloneNode(true); s.className = 'strip'; s.tabIndex = 0; n.className = ''; const i = $('img', n); n.style.setProperty('--k', i.getAttribute('width') / i.getAttribute('height')); s.append(n); d.append(s); }
     c.type = 'button'; c.className = 'cl'; c.textContent = window.BLOG_WORDS.closePic[{ lv: 1, en: 2 }[document.documentElement.lang] || 0]; d.append(c);
     const s = $('.strip', d); s.querySelectorAll('img').forEach((i) => { if (i.sizes) i.sizes = '100vw'; });
-    document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal(); go(s, s.children[k], true); watch(s);
+    document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal(); go(s, s.children[k], true); if (gal) watch(s); hint(d);
     let n = k; s.addEventListener('scroll', () => { if (d.open) n = at(s); }, { passive: true });
     d.addEventListener('close', () => { document.documentElement.style.overflow = ''; d.remove(); if (n !== k) go(from, from.children[n], true); });
-    d.addEventListener('keydown', (e) => { const x = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (x) { e.preventDefault(); step(s, x); } });
+    d.addEventListener('keydown', (e) => { const x = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (x && gal && !$('.full', d)) { e.preventDefault(); step(s, x); } });
     addEventListener('popstate', () => d.close(), { once: true });
+  }
+  function zoom(f, e) {
+    const z = $('.zo', f), r = z.getBoundingClientRect(), x = (e.clientX - r.left) / r.width || .5, y = (e.clientY - r.top) / r.height || 0; f.style.setProperty('--full', real(f) + 'px'); f.classList.add('full');
+    f.scrollTo(z.offsetLeft - f.offsetLeft + x * z.clientWidth - innerWidth / 2, y * z.clientHeight - innerHeight / 2); hint(f.closest('.big'));
   }
 
   document.addEventListener('scroll', (e) => { if (e.target.classList?.contains('strip')) fit(e.target); }, { capture: true, passive: true });
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('.ar,.zo,.cl,.big figure'); if (!b) return; const g = box(b), s = $('.strip', g);
-    if (b.classList.contains('ar')) step(s, b.classList.contains('nx') ? 1 : -1);
-    else if (g.tagName !== 'DIALOG') big(g, figs(s).indexOf(b.parentNode));
+    const b = e.target.closest('.ar,.zo,.cl,.big figure'); if (!b) return; const g = box(b), f = b.closest('figure');
+    if (b.classList.contains('ar')) step($('.strip', g), b.classList.contains('nx') ? 1 : -1);
+    else if (g?.tagName !== 'DIALOG') big(f);
+    else if (b.classList.contains('zo') && f.classList.contains('full')) { f.classList.remove('full'); hint(g); }
+    else if (b.classList.contains('zo') && more(f)) zoom(f, e);
     else if (!e.target.closest('.yt')) g.close();
   });
   // запись в блоге меняется без перезагрузки, поэтому новые ленты ловим сами

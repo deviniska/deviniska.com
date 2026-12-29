@@ -69,7 +69,7 @@ posts.forEach((p, i) => add(p.path, post(posts, i, site)));
 add('blog', post(posts, posts.length - 1, site, true));
 for (const l of ['ru', 'lv']) put(`${l}/blog/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../blog/"><meta name="robots" content="noindex"><a href="../../blog/">Blog</a>`);
 put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title, plain(p.text).length, ...(p.tags || p.music ? [p.tags || [], p.music || ''] : [])])));
-put('blog/texts.json', JSON.stringify(posts.map((p) => plain(p.text))));
+put('blog/texts.json', JSON.stringify(posts.map((p) => plain([p.text, ...(p.cap || [])].join('\n')))));
 put('blog/words.js', words());
 
 // файлы как есть
