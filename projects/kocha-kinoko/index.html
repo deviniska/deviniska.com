@@ -54,7 +54,7 @@ section>*{grid-column:var(--c);grid-row:var(--r1,auto);margin-top:var(--y,0)}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 dialog figure{margin:0;display:contents}dialog img{width:100%;height:100%;object-fit:contain;padding:16px 16px 0}
-dialog div{display:flex;align-items:center;gap:6px;padding:8px 16px 14px}dialog figcaption{flex:1;font-size:16px}
+dialog div{display:grid;grid-template-columns:1fr auto auto 1fr;gap:6px;padding:8px 16px 14px}dialog button:first-child{grid-column:2}dialog button:last-child{justify-self:end}
 dialog button{all:unset;box-sizing:border-box;min-width:48px;min-height:48px;display:grid;place-items:center;cursor:pointer;font-size:26px;line-height:1}
 dialog button:focus-visible{outline:2px solid var(--ink)}
 .end{position:relative;z-index:1}
@@ -91,12 +91,12 @@ dialog button:focus-visible{outline:2px solid var(--ink)}
 </main>
 <footer class="end"><p>{{say:facts}}</p><nav><a href="{{to:nothing-to-be-afraid-of}}">{{say:show}}</a><a href="https://www.youtube.com/watch?v=HYE11QNjhvA">{{say:video}}</a><a href="{{home}}">{{say:all}}</a></nav></footer>
 </div>
-<dialog id="big"><figure><img alt=""><div><figcaption></figcaption><button type="button" data-d="-1" aria-label="{{say:prev}}">‹</button><button type="button" data-d="1" aria-label="{{say:next}}">›</button><button type="button" data-d="0" aria-label="{{say:close}}">×</button></div></figure></dialog>
+<dialog id="big"><figure><img alt=""><div><button type="button" data-d="-1" aria-label="{{say:prev}}">‹</button><button type="button" data-d="1" aria-label="{{say:next}}">›</button><button type="button" data-d="0" aria-label="{{say:close}}">×</button></div></figure></dialog>
 <script src="{{here}}pipes.js{{v}}" data-from="{{here}}pipes/"></script>
 <script>{
-// крупный просмотр: снимок целиком, без эффектов
+// крупный просмотр: снимок целиком, без эффектов и без подписи (решение Дениса 29.12.2026). Описания остались только в alt, для незрячих и поисковиков
 const all=[...document.querySelectorAll('.ph')],big=document.getElementById('big'),pic=big.querySelector('img');let at=0;
-const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');pic.src=all[at].href;pic.alt=m.alt;big.querySelector('figcaption').textContent=m.alt};
+const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');pic.src=all[at].href;pic.alt=m.alt};
 all.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(i);big.showModal()}));
 big.addEventListener('click',e=>{const b=e.target.closest('button');if(b)+b.dataset.d?show(at+ +b.dataset.d):big.close();else if(e.target===pic)big.close()});
 big.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
