@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .strip::-webkit-scrollbar{display:none}
 .strip:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .strip figure{flex:none;width:min(100%,min(60svh,90%/var(--r))*var(--k));scroll-snap-align:start}
-.strip img{display:block;width:100%;height:auto}
+.zo img{display:block;width:100%;height:auto}
 .art .strip .yt{margin:0;aspect-ratio:var(--k)}
 .zo{display:block;width:100%;cursor:zoom-in}
 .ar{position:absolute;z-index:1;top:calc(50% - 40px);display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgb(11 19 21/.78);color:var(--on-dark)}
