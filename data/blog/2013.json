@@ -91,6 +91,19 @@
   ]
  },
  {
+  "date": "2013-03-08",
+  "title": "Восьмое марта",
+  "path": "blog/2013-03-08-vosmoe-marta",
+  "text": "Праздник про солнце. Во всех смыслах. Спасибо.",
+  "video": [
+   "https://youtu.be/_DB9ptM6MdQ"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
+  ]
+ },
+ {
   "date": "2013-03-28",
   "title": "Терапия потерянных душ",
   "path": "blog/2013-03-28-terapiya-poteryannyh-dush",
@@ -354,6 +367,46 @@
   "tags": [
    "myself",
    "whatsup"
+  ]
+ },
+ {
+  "date": "2013-12-12",
+  "title": "Вдохновение",
+  "path": "blog/2013-12-12-vdohnovenie",
+  "text": "Мой лучший друг Андрей. У него есть план, что выгодно отличает его от меня. А ещё он умеет так. И это не может не вдохновлять.",
+  "video": [
+   "https://youtu.be/VkBAvpdfs_E"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
+  ]
+ },
+ {
+  "date": "2013-12-17",
+  "title": "Karstums",
+  "path": "blog/2013-12-17-karstums",
+  "text": "Пришло время для маленьких, нелепых, но очень важных признаний.",
+  "video": [
+   "https://youtu.be/2r8q9XalXd8"
+  ],
+  "tags": [
+   "eurotrip",
+   "myself",
+   "video"
+  ]
+ },
+ {
+  "date": "2013-12-25",
+  "title": "Дубль два",
+  "path": "blog/2013-12-25-dubl-dva",
+  "text": "Даже не знаю, сможем ли мы остановиться..",
+  "video": [
+   "https://youtu.be/2B4NgAR883I"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
   ]
  },
  {

@@ -1,5 +1,31 @@
 [
  {
+  "date": "2014-01-01",
+  "title": "С новым годом!",
+  "path": "blog/2014-01-01-s-novym-godom",
+  "text": "Всё, на что хватило сил, так это на кодировку koi8-r в cyrillic win1251. Справитесь.",
+  "video": [
+   "https://youtu.be/JLDzxXauvG0"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
+  ]
+ },
+ {
+  "date": "2014-03-07",
+  "title": "7 марта",
+  "path": "blog/2014-03-07-7-marta",
+  "text": "Для разнообразия сменили целевую аудиторию.",
+  "video": [
+   "https://youtu.be/btdFq53DvLI"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
+  ]
+ },
+ {
   "date": "2014-04-02",
   "title": "Queen и этот, как там его",
   "path": "blog/2014-04-02-queen-i-etot-kak-tam-ego",
@@ -8,6 +34,32 @@
    "nancydrew",
    "whatsup",
    "rigailoveyou"
+  ]
+ },
+ {
+  "date": "2014-04-14",
+  "title": "Urban Jungle Riga",
+  "path": "blog/2014-04-14-urban-jungle-riga",
+  "text": "Всё в голове.",
+  "video": [
+   "https://youtu.be/7E0WI3wfcRg"
+  ],
+  "tags": [
+   "rigailoveyou",
+   "video"
+  ]
+ },
+ {
+  "date": "2014-05-05",
+  "title": "Stipro Skrejiens 2014",
+  "path": "blog/2014-05-05-stipro-skrejiens-2014",
+  "text": "Я в своих риторических вопросах о силе духа совсем забыл про силу тела. А между тем, вот:",
+  "video": [
+   "https://youtu.be/YjwELH4VzfY"
+  ],
+  "tags": [
+   "whatsup",
+   "video"
   ]
  },
  {
