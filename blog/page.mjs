@@ -28,7 +28,7 @@ export function article(p, i, root) {
   const alt = (f, k) => ALT[f.slice(6)] || p.cap?.[k] || name + (F.length > 1 ? `, ${k + 1}` : ''), cap = (k) => p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : '', film = (u) => player(u, `${W.play[0]}: ${name}`);
   // один снимок или ролик стоит во всю колонку, несколько собираются в ленту
   const ratio = (f) => { const z = size(f); return z[0] / z[1]; };
-  const pics = N > 1 || (F.length && ratio(F[0]) > WIDE) ? strip([...V.map((u) => [16 / 9, film(u), '']), ...F.map((f, k) => [ratio(f), `<button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 90vw, 40vw', V.length + k > 1)}</button>`, cap(k), box(f)])])
+  const pics = N > 1 || (F.length && ratio(F[0]) > WIDE) ? strip([...V.map((u) => [16 / 9, film(u), '']), ...F.map((f, k) => [ratio(f), `<button type="button" class="zo">${img(root, f, alt(f, k), ratio(f) > WIDE ? '300vw' : '(max-width: 899px) 90vw, 40vw', V.length + k > 1)}</button>`, cap(k), box(f)])])
     : V.map((u) => `<figure>${film(u)}</figure>`).join('') + F.map((f, k) => `<figure class="ph"${box(f)}><button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 92vw, 52vw')}</button>${cap(k)}</figure>`).join('');
   // теги нажимаются и показывают все записи с таким же тегом, музыка просто написана: её находит поиск
   const marks = (p.tags || []).map((x) => `<a class="tag" href="${root}blog/?t=${encodeURIComponent(x)}" data-tag="${esc(x)}">${esc(x)}</a>`).join('') + (p.music ? `<span class="mus"><span class="vh" data-t="music">${BLOG.music[0]}</span><span aria-hidden="true">♪</span> ${esc(p.music)}</span>` : '');

@@ -29,7 +29,7 @@
     const d = document.createElement('dialog'), c = document.createElement('button'); d.className = 'big';
     if (gal) d.append(...gal.cloneNode(true).children); else { const s = document.createElement('div'), n = fig.cloneNode(true); s.className = 'strip'; s.tabIndex = 0; n.className = ''; const i = $('img', n); n.style.setProperty('--k', i.getAttribute('width') / i.getAttribute('height')); s.append(n); d.append(s); }
     c.type = 'button'; c.className = 'cl'; c.textContent = window.BLOG_WORDS.closePic[{ lv: 1, en: 2 }[document.documentElement.lang] || 0]; d.append(c);
-    const s = $('.strip', d); s.querySelectorAll('img').forEach((i) => { if (i.sizes) i.sizes = '100vw'; });
+    const s = $('.strip', d); s.querySelectorAll('img').forEach((i) => { if (i.sizes && i.sizes !== '300vw') i.sizes = '100vw'; });
     document.body.append(d); document.documentElement.style.overflow = 'hidden'; d.showModal(); go(s, s.children[k], true); if (gal) watch(s); hint(d);
     let n = k; s.addEventListener('scroll', () => { if (d.open) n = at(s); }, { passive: true });
     d.addEventListener('close', () => { document.documentElement.style.overflow = ''; d.remove(); if (n !== k) go(from, from.children[n], true); });
