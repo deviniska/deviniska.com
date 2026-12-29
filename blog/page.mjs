@@ -1,7 +1,7 @@
 import { BLOG, W, day } from '../shared/words.mjs';
 import { page, header, text, esc, paragraphs, plain, relink, rootOf, go, social } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
-import { img, player, box } from '../shared/pictures.mjs';
+import { img, player, box, size } from '../shared/pictures.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
@@ -15,8 +15,19 @@ export function tidy(s) {
   return rows.reduce((p, x) => !p ? x : p + (/[\p{L},]$/u.test(p) && /^\p{Ll}/u.test(x) ? ' ' : '\n\n') + x, '');
 }
 
+// Лента: снимки и ролики одной высоты, каждый в своих пропорциях. --k пропорция снимка, --r самого широкого в ленте, но не шире 16:9: панорама встанет во всю колонку и будет чуть ниже соседей. Листается без скриптов, стрелки, счёт и крупный вид добавляет shared/strip.js
+function strip(L) {
+  const P = L.filter((x) => x[3]).map(([k]) => k), r = Math.min(16 / 9, P.length ? Math.max(...P) : 16 / 9), n = (x) => +x.toFixed(4);
+  const arrow = (cls, key, icon) => `<button type="button" class="ar ${cls}" hidden>${icon}${t(key, 'vh')}</button>`;
+  return `<div class="gal"><div class="strip" tabindex="0" style="--r:${n(r)}">${L.map(([k, x, c, b = '']) => `<figure style="--k:${n(b ? k : Math.min(k, r / .9))};${b.replace(/^ style="|"$/g, '')}">${x}${c}</figure>`).join('')}</div>${arrow('pv', 'prevPic', LEFT)}${arrow('nx', 'nextPic', RIGHT)}<p class="cnt" hidden><b>1</b> ${t('of')} ${L.length}</p></div>`;
+}
+
 export function article(p, i, root) {
-  const pics = (p.files || []).map((f, k) => `<figure class="ph"${box(f)}>${img(root, f, ALT[f.slice(6)] || p.cap?.[k] || p.title || day(p.date, 0), '(max-width: 899px) 92vw, 52vw', k)}${p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : ''}</figure>`).join('\n');
+  const F = p.files || [], V = p.video || [], N = F.length + V.length, name = p.title || day(p.date, 0);
+  const alt = (f, k) => ALT[f.slice(6)] || p.cap?.[k] || name + (F.length > 1 ? `, ${k + 1}` : ''), cap = (k) => p.cap?.[k] ? `<figcaption>${text(p.cap[k])}</figcaption>` : '', film = (u) => player(u, `${W.play[0]}: ${name}`);
+  // один снимок или ролик стоит во всю колонку, несколько собираются в ленту
+  const pics = N > 1 ? strip([...V.map((u) => [16 / 9, film(u), '']), ...F.map((f, k) => { const z = size(f); return [z[0] / z[1], `<button type="button" class="zo">${img(root, f, alt(f, k), '(max-width: 899px) 90vw, 40vw', V.length + k > 1)}</button>`, cap(k), box(f)]; })])
+    : V.map((u) => `<figure>${film(u)}</figure>`).join('') + F.map((f, k) => `<figure class="ph"${box(f)}>${img(root, f, alt(f, k), '(max-width: 899px) 92vw, 52vw')}${cap(k)}</figure>`).join('');
   // теги нажимаются и показывают все записи с таким же тегом, музыка просто написана: её находит поиск
   const marks = (p.tags || []).map((x) => `<a class="tag" href="${root}blog/?t=${encodeURIComponent(x)}" data-tag="${esc(x)}">${esc(x)}</a>`).join('') + (p.music ? `<span class="mus"><span class="vh" data-t="music">${BLOG.music[0]}</span><span aria-hidden="true">♪</span> ${esc(p.music)}</span>` : '');
   return `<article class="art" lang="ru" data-i="${i}">
@@ -24,7 +35,7 @@ export function article(p, i, root) {
 <h1>${p.title ? text(p.title) : BLOG.untitled[0]}</h1>
 <div class="full">
 <p class="nt" hidden></p>
-${(p.video || []).map((u) => `<figure>${player(u, `${W.play[0]}: ${p.title || day(p.date, 0)}`)}</figure>`).join('\n')}${pics}
+${pics}
 <div class="body">
 ${paragraphs(tidy(p.text))}
 </div>
@@ -36,7 +47,7 @@ ${Object.entries(p.tr || {}).filter(([, x]) => x.text).map(([l, x]) => `<templat
 export function post(B, i, site, home) {
   const p = B[i], path = home ? 'blog' : p.path, root = rootOf(path), prev = B[i - 1], next = B[i + 1], pos = `${i + 1} ${BLOG.of[0]} ${B.length}`;
   const nav = (q, k, a, b) => `<a data-go="${k}"${q ? ` href="${go(root, q.path)}"` : ' class="off"'}>${a}${t(k)}${b}</a>`;
-  return page({ L: 0, root, site, at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
+  return page({ L: 0, root, site, at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'shared/strip.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
 <section class="pn">
 ${header({ L: 0, root, cur: 'blog', keys: true })}
 ${switcher}
