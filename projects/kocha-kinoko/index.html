@@ -38,7 +38,7 @@ h1+p{margin-top:28px}
 main{position:relative}
 #net{position:absolute;inset:0;pointer-events:none;overflow:visible}
 #net *{position:absolute;display:block;max-width:none}
-.pipe{background-repeat:repeat-y;box-shadow:0 0 7px 1px #000b}
+.arrow{background:linear-gradient(90deg,#1b1b1b 0 100%);clip-path:polygon(0 0,100% 35%,100% 65%,0 100%);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
 section{position:relative;z-index:1;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:start;padding-top:0;margin-top:var(--up,190px)}
 section>*{grid-column:var(--c);grid-row:var(--r1,auto);margin-top:var(--y,0)}
 .ph{display:block;aspect-ratio:var(--r);cursor:zoom-in;box-shadow:0 14px 40px #000}
@@ -59,33 +59,33 @@ dialog button{all:unset;box-sizing:border-box;min-width:48px;min-height:48px;dis
 dialog button:focus-visible{outline:2px solid var(--ink)}
 .end{position:relative;z-index:1}
 /* телефон: одна колонка, магистраль идёт сбоку и меняет сторону от раздела к разделу */
-@media(max-width:999px){body{font-size:17px}.w{max-width:680px;padding:0 16px}section{display:block;margin-top:104px;padding-left:46px}section.alt{padding-left:0;padding-right:46px}section>*{margin-top:66px}section>:first-child{margin-top:0}section.s0{margin-top:34px}.nar{max-width:76%}.alt .nar{margin-left:auto}.lst{margin-top:44px}}
+@media(max-width:999px){body{font-size:17px}.w{max-width:680px;padding:0 16px}section{display:block;margin-top:128px;padding-left:46px}section.alt{padding-left:0;padding-right:46px}section>*{margin-top:66px}section>:first-child{margin-top:0}section.s0{margin-top:34px}section.fin{margin-top:230px}.nar{max-width:76%}.alt .nar{margin-left:auto}.lst{margin-top:44px}}
 </style>
 </head>
 <body><script>document.documentElement.classList.add("js")</script>
 <div class="w">
 <div class="top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav class="lang" aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}><span>EN</span></a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}><span>LV</span></a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}><span>RU</span></a></nav></div>
 <main id="page">
-<section class="s0" style="--up:56px"><div class="tx" data-n="intro" style="--c:1/11"><h1 data-n="h1">{{title}}</h1>{{par:0}}</div><div class="nar" data-n="blue" style="--c:15/25">{{pic:studio-blue:now}}</div></section>
+<section class="s0" style="--up:56px"><div class="tx" data-n="intro" style="--c:1/11"><h1 data-n="h1">{{title}}</h1>{{par:0}}</div><div class="nar" data-n="blue" style="--c:15/25;--y:70px">{{pic:studio-blue:now}}</div></section>
 
-<section class="alt" style="--up:200px"><div class="tx" data-n="t1" style="--c:16/25;--r1:1"><h2>{{say:h1a}}<br>{{say:h1b}} <i>{{say:h1c}}</i></h2><div>{{par:1}}</div></div><div data-n="parts" style="--c:1/13;--r1:1;--y:40px">{{pic:parts}}</div></section>
+<section class="alt" style="--up:230px"><div class="tx" data-n="t1" style="--c:16/25;--r1:1"><h2>{{say:h1a}}<br>{{say:h1b}} <i>{{say:h1c}}</i></h2><div>{{par:1}}</div></div><div data-n="parts" style="--c:1/13;--r1:1;--y:40px">{{pic:parts}}</div></section>
 
-<section style="--up:210px"><div class="tx" data-n="t2" style="--c:1/10"><h2>{{say:h2}}</h2><div>{{par:2}}</div></div><div class="nar" data-n="b2" style="--c:12/18;--y:30px">{{pic:build-2}}</div><div class="nar" data-n="b3" style="--c:19/25;--y:120px">{{pic:build-3}}</div></section>
+<section style="--up:300px"><div class="tx" data-n="t2" style="--c:1/10"><h2>{{say:h2}}</h2><div>{{par:2}}</div></div><div class="nar" data-n="b2" style="--c:12/18;--y:30px">{{pic:build-2}}</div><div class="nar" data-n="b3" style="--c:19/25;--y:120px">{{pic:build-3}}</div></section>
 
-<section class="alt" style="--up:230px"><div class="tx" data-n="t3" style="--c:1/8"><h2>{{say:h3}}</h2></div><div data-n="faces" style="--c:9/17;--y:40px">{{pic:faces}}</div><div class="nar" data-n="macro" style="--c:19/25;--y:90px">{{pic:chumak-macro}}</div></section>
-<section class="alt cu2" style="--up:112px"><div class="cu" data-n="c5" style="--c:1/6;--y:22px">{{cult:5}}</div><div data-n="chumak" style="--c:7/17">{{pic:dg768084}}</div><div class="cu" data-n="c0" style="--c:19/25;--y:22px">{{cult:0}}</div></section>
-<section style="--up:110px"><div data-n="alex" style="--c:1/10;--y:20px">{{pic:dg768459}}</div><div class="nar" data-n="t8r" style="--c:12/17;--y:70px">{{pic:t800-red}}</div><div class="nar" data-n="t8s" style="--c:19/25">{{pic:t800-studio}}</div></section>
-<section style="--up:150px"><div class="cu" data-n="c1" style="--c:1/6">{{cult:1}}</div><div class="cu lst" data-n="c2" style="--c:7/12">{{cult:2}}</div><div class="cu lst" data-n="c3" style="--c:13/18">{{cult:3}}</div><div class="cu lst" data-n="c4" style="--c:19/25">{{cult:4}}</div></section>
-<section style="--up:120px"><div class="cu lst" data-n="c6" style="--c:1/6">{{cult:6}}</div><div class="cu lst" data-n="c7" style="--c:7/12">{{cult:7}}</div><div class="cu lst" data-n="c8" style="--c:13/18">{{cult:8}}</div><div class="cu lst" data-n="c9" style="--c:19/25">{{cult:9}}</div></section>
+<section class="alt" style="--up:360px"><div class="tx" data-n="t3" style="--c:1/8;--y:24px"><h2>{{say:h3}}</h2></div><div data-n="faces" style="--c:9/17;--y:26px">{{pic:faces}}</div><div class="nar" data-n="macro" style="--c:19/25;--y:92px">{{pic:chumak-macro}}</div></section>
+<section class="alt cu2" style="--up:112px"><div class="cu" data-n="c5" style="--c:13/18;--y:126px">{{cult:5}}</div><div data-n="chumak" style="--c:1/11;--r1:1">{{pic:dg768084}}</div><div class="cu" data-n="c0" style="--c:19/25;--y:126px">{{cult:0}}</div></section>
+<section style="--up:272px"><div data-n="alex" style="--c:1/10">{{pic:dg768459}}</div><div class="nar" data-n="t8r" style="--c:12/17;--y:10px">{{pic:t800-red}}</div><div class="nar" data-n="t8s" style="--c:19/25">{{pic:t800-studio}}</div></section>
+<section style="--up:212px"><div class="cu" data-n="c1" style="--c:1/6">{{cult:1}}</div><div class="cu lst" data-n="c2" style="--c:7/12">{{cult:2}}</div><div class="cu lst" data-n="c3" style="--c:14/19;--y:92px">{{cult:3}}</div><div class="cu lst" data-n="c4" style="--c:20/25">{{cult:4}}</div></section>
+<section style="--up:162px"><div class="cu lst" data-n="c6" style="--c:1/6">{{cult:6}}</div><div class="cu lst" data-n="c7" style="--c:7/12">{{cult:7}}</div><div class="cu lst" data-n="c8" style="--c:14/19;--y:28px">{{cult:8}}</div><div class="cu lst" data-n="c9" style="--c:20/25;--y:28px">{{cult:9}}</div></section>
 
-<section class="alt" style="--up:220px"><div class="nar" data-n="grib" style="--c:1/9;--r1:1">{{pic:539944447_760876516580664_1699929876568527612_n}}</div><div class="tx" data-n="t4" style="--c:12/25;--r1:1;--y:20px"><h2>{{say:h4}}</h2><div>{{par:3}}</div></div></section>
+<section class="alt" style="--up:200px"><div class="nar" data-n="grib" style="--c:1/9;--r1:1">{{pic:539944447_760876516580664_1699929876568527612_n}}</div><div class="tx" data-n="t4" style="--c:12/25;--r1:1;--y:20px"><h2>{{say:h4}}</h2><div>{{par:3}}</div></div></section>
 
-<section style="--up:210px"><div class="tx" data-n="t5" style="--c:1/9"><h2>{{say:h5}}</h2><p class="sub">{{say:h5s}}</p></div><div data-n="man" style="--c:11/25">{{pic:dg769030}}</div></section>
-<section style="--up:120px"><div data-n="red" style="--c:1/12">{{pic:dg768089}}</div><div data-n="hand" style="--c:14/25;--y:80px">{{pic:dg769187}}</div></section>
-<section style="--up:130px"><div class="nar" data-n="lang" style="--c:3/8;--y:50px">{{pic:screenshot-2026-02-19-105651}}</div><div class="nar" data-n="rules" style="--c:10/17">{{pic:screenshot-2026-02-19-105615}}</div><p class="but" data-n="but" style="--c:20/25;--y:220px">{{say:but}}</p></section>
+<section style="--up:270px"><div class="tx" data-n="t5" style="--c:1/9"><h2>{{say:h5}}</h2><p class="sub">{{say:h5s}}</p></div><div data-n="man" style="--c:11/25">{{pic:dg769030}}</div></section>
+<section style="--up:205px"><div data-n="red" style="--c:1/12">{{pic:dg768089}}</div><div data-n="hand" style="--c:14/25;--y:80px">{{pic:dg769187}}</div></section>
+<section style="--up:192px"><div class="nar" data-n="lang" style="--c:3/8;--y:40px">{{pic:screenshot-2026-02-19-105651}}</div><div class="nar" data-n="rules" style="--c:10/17">{{pic:screenshot-2026-02-19-105615}}</div><p class="but" data-n="but" style="--c:20/25;--y:220px">{{say:but}}</p></section>
 
-<section class="alt" style="--up:200px"><div class="tx" data-n="t6" style="--c:1/12"><h2>{{say:h6}}</h2><div>{{par:4}}</div></div><div data-n="brew" style="--c:15/25;--y:50px">{{pic:brew}}</div></section>
-<section class="alt" style="--up:130px"><div class="nar" data-n="bott" style="--c:3/9;--y:30px">{{pic:bottles}}</div><div data-n="box" style="--c:13/25">{{pic:box}}</div></section>
+<section class="alt" style="--up:150px"><div class="tx" data-n="t6" style="--c:1/12;--y:44px"><h2>{{say:h6}}</h2><div>{{par:4}}</div></div><div data-n="brew" style="--c:15/25">{{pic:brew}}</div></section>
+<section class="alt" style="--up:202px"><div class="nar" data-n="bott" style="--c:3/9">{{pic:bottles}}</div><div data-n="box" style="--c:13/25">{{pic:box}}</div></section>
 
 <section class="fin" style="--up:330px"><div class="evin nar" data-n="evin" style="--c:3/11">{{pic:evin}}<span class="tag" aria-hidden="true">DENIS EVIN (RIG)</span></div><p class="own" style="--c:14/25">{{say:ask}}</p></section>
 </main>
