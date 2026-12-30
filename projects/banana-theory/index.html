@@ -35,7 +35,7 @@ h1{padding:clamp(24px,2.7vw,42px) 0 clamp(32px,3.6vw,56px);font-weight:500;font-
 .film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
 .film span{position:absolute;left:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);display:flex;align-items:center;gap:.6em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ink);font-size:clamp(17px,1.9vw,28px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .film span::before,.au::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-@media(min-width:821px){.film img{aspect-ratio:2.35}}
+@media(min-width:821px){.film img{aspect-ratio:2.35;max-height:max(300px,calc(100svh - min(20vw,306px) - 40px))}}
 .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 28px;padding-top:18px;font-size:16px;line-height:1.45}
 dt,figcaption,footer{color:var(--dim)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
