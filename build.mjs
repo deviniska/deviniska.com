@@ -56,6 +56,8 @@ function own(p, i, L, file = 'index', at = p.path) {
     par: (k) => paragraphs((D?.pars?.[k] || [k]).map((n) => (p.text?.[l]?.text || '').split(/\n\s*\n/)[n] || '').join('\n\n')),
     // {{cult:0}} наклейка и история из data/<язык>.json, поле cultures
     cult: (k) => { const [n, t, tea] = D.cultures[k]; return `<span class="tag">${esc(n)}</span><p>${text(t)}<small>${esc(tea)}</small></p>`; },
+    // {{tale:story}} рассказ из data/<язык>.json, поле story, по абзацам. [слово|картинка] ставит вместо слова картинку из photos/, само слово остаётся в alt
+    tale: (k) => D[k].map((s) => `<p>${text(s).replace(/\[([^\]|]+)\|([\w-]+)\]([.,!…»”]*)/g, (m, w, n, z) => `<span class="nb"><img src="${root}projects/${p.slug}/photos/${n}.webp" width="920" height="451" alt="${w}">${z}</span>`)}</p>`).join('\n'),
     pic: (k, now) => { const s = `projects/${p.slug}/photos/${k}.jpg`, z = there(s, p.slug) && size(s), alt = D?.photos?.[k]; if (alt === undefined) throw new Error(`${f}: нет подписи к ${k}`); return z ? `<a class="ph" href="${root}${s}" style="--r:${(z[0] / z[1]).toFixed(4)}">${img(root, s, alt, `(max-width: 999px) 86vw, 45vw`, !now).replace('<img ', now ? '<img fetchpriority="high" ' : '<img decoding="async" ')}</a>` : ''; } };
   const html = read(f, 'utf8').replace(/\{\{([\w-]+)((?::[\w.-]+)*)\}\}/g, (m, k, a) => { const r = a ? F[k]?.(...a.slice(1).split(':')) : V[k]; if (r === undefined) throw new Error(`${f}: не знаю ${m}`); return r; });
   // счётчик стоит на всех страницах проекта, у которых есть три языка, вход с выбором языка не считается
