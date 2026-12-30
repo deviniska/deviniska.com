@@ -1,7 +1,7 @@
 {
  "pages": {
   "lead": "Mākslinieks karājas, skatītāji runā. Desmit gadi atsauksmju: no «Es Tevi mīlu!» līdz «pilnīgs mēsls».",
-  "lead2": "Pēdējā kartīte ir tukša, tā ir tava.",
+  "lead2": "Pēdējā lapa ir tava.",
   "c1": "Iznāca",
   "v1": "2017. gada 20. maijā",
   "c2": "Tirāža",
@@ -16,11 +16,11 @@
   "tsikl": "Cikls",
   "q2": "Vispirms skatītāja priekšā parādās «Pakārtais» — metafora par pašuzupurēšanos, māksliniekam izstādot sevi visiem apskatei darba radīšanas vārdā. «Vampīrs» — mākslinieks iegūst nemirstību savā darbā, pārtiekot no skatītāja emocijām. Un, visbeidzot, Le Pendu — tēls no Taro kārtīm, kas vizuāli apvieno iepriekšējos stāvokļus un simbolizē gūtās pieredzes pārvērtēšanu pirms jauna radīšanas cikla.",
   "q2f": "No grāmatas",
-  "yours": "Pēdējā kartīte ir tukša, tā ir tava",
+  "yours": "Pēdējā lapa ir tava",
   "write": "Tavi vārdi",
   "who": "Izlasīs tikai Deniss. Vārds nav vajadzīgs.",
   "send": "Nosūtīt",
-  "done": "Kartīte ir pie Denisa.",
+  "done": "Lapa ir pie Denisa.",
   "fail": "Neizdevās nosūtīt. Pamēģini vēlāk.",
   "f1": "Man jāsaka, sajūtas ir fēriskas. Katram tas būtu jāizdara (jāuztaisa performance, uz tās pamata jāuztaisa grāmata, jānodrukā un jāpatur rokās maza, bet lepna tirāža).",
   "it": "Aitīšnieks",
@@ -68,6 +68,9 @@
   "a-8": "Filmas kadrs: rāmis, karātavas, Deniss",
   "a-9": "Filmas kadrs: rāmis, karātavas, Deniss",
   "a-10": "Filmas kadrs: rāmis, karātavas, Deniss",
-  "ph": "Foto: Šarlote Vojevodska"
+  "ph": "Foto: Šarlote Vojevodska",
+  "book": "Grāmatas lapas",
+  "prev": "Atpakaļ",
+  "next": "Uz priekšu"
  }
 }

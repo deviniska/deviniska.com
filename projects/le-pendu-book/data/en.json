@@ -1,7 +1,7 @@
 {
  "pages": {
   "lead": "The artist hangs, the viewers talk. Ten years of comments: from “Mesmerized” to “fluffy gay narcissistic bullshit”.",
-  "lead2": "The last card is empty, it is yours.",
+  "lead2": "The last page is yours.",
   "c1": "Released",
   "v1": "20 May 2017",
   "c2": "Print run",
@@ -16,11 +16,11 @@
   "tsikl": "The Cycle",
   "q2": "First the viewer sees the “Hanged One”, a metaphor for the self-sacrifice of an artist who puts himself on public display for the sake of creating a work. The “Vampire”: the artist gains immortality in his creation, feeding on the emotions of the viewer. And finally Le Pendu, the image from the Tarot, which visually unites the previous states and symbolizes rethinking the experience gained before a new cycle of creation begins.",
   "q2f": "From the book",
-  "yours": "The last card is empty, it is yours",
+  "yours": "The last page is yours",
   "write": "Your words",
   "who": "Only Denis will read it. No name needed.",
   "send": "Send",
-  "done": "Denis has your card.",
+  "done": "Denis has your page.",
   "fail": "It was not sent. Please try later.",
   "f1": "I have to say, the feeling is phenomenal. Everyone should do this (do a performance, make a book out of it, print it and hold the small but proud print run in their hands).",
   "it": "IT guy",
@@ -76,6 +76,9 @@
   "a-8": "A frame from the film: the frame, the gallows, Denis",
   "a-9": "A frame from the film: the frame, the gallows, Denis",
   "a-10": "A frame from the film: the frame, the gallows, Denis",
-  "ph": "Photo: Šarlote Vojevodska"
+  "ph": "Photo: Šarlote Vojevodska",
+  "book": "Pages of the book",
+  "prev": "Back",
+  "next": "Forward"
  }
 }
