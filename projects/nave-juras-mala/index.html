@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | deviniska.com</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/nave-juras-mala/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<style>
+/* «Один берег». Горизонт на всей странице один: у каждого снимка записано, где он в кадре (--z), и снимок встаёт так, чтобы линии совпали.
+   --u единица размера снимков, --H высота горизонта. Цвета неба, моря и песка меняются по дороге, их задают data-c у блоков: небо, море, песок */
+:root{color-scheme:light;--H:46svh;--u:min(1svh,.86vw);--ink:#14202b;--gap:clamp(28px,5vw,84px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#c9dcea}
+body{font:clamp(17px,2.2svh,21px)/1.46 Onest,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,p,blockquote,ul,dl,dd{margin:0;padding:0}
+p,blockquote{text-wrap:pretty}
+#way{height:100svh;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#14202b80 transparent;overscroll-behavior-x:contain}
+#way:focus{outline:none}
+.shore{position:relative;display:flex;align-items:flex-start;width:max-content;height:100%;isolation:isolate}
+.sky,.sand,.sea{position:absolute;left:0;right:0;z-index:-1}
+.sky{top:0;height:var(--H)}.sand,.sea{top:var(--H);bottom:0}
+.sea{-webkit-mask:linear-gradient(#000 12%,transparent 72%);mask:linear-gradient(#000 12%,transparent 72%)}
+/* снимок */
+.f{flex:none;display:block;border:0;padding:0;background:none;cursor:zoom-in;height:calc(var(--h)*var(--u));aspect-ratio:var(--r,1.776);margin-top:calc(var(--H) - var(--z)*var(--h)*var(--u));margin-right:var(--gap)}
+.f img{display:block;width:100%;height:100%;object-fit:cover}
+/* слова: в небе (стоят на горизонте) или на песке */
+.t{flex:none;width:min(76vw,23em);margin-right:var(--gap);margin-top:calc(var(--H) + 6svh)}
+.t.up{margin-top:0;height:calc(var(--H) - 5svh);display:flex;flex-direction:column;justify-content:flex-end}
+.big{font-size:clamp(27px,4.7svh,50px);line-height:1.14;letter-spacing:-.018em;font-weight:500;text-wrap:balance}
+.t.w{width:min(84vw,13em);font-size:clamp(27px,4.7svh,50px)}
+.src{display:inline-block;margin-top:.5em;font-size:15px;line-height:1.4;padding:6px 0}
+.join{margin-right:0}
+/* начало */
+.hero{flex:none;display:flex;align-items:flex-start;padding-left:clamp(18px,4vw,64px)}
+.hero .n{width:min(86vw,calc(56*var(--u) + 4vw));height:calc(var(--H) + 48svh);margin-right:var(--gap)}
+.hero header{height:calc(var(--H) - 3svh);display:flex;flex-direction:column;justify-content:flex-end}
+h1{font-size:clamp(52px,12.5svh,132px);line-height:.94;letter-spacing:-.035em;font-weight:500}
+.hero .n>p{margin-top:9svh;max-width:24em}.hero small{display:block;font-size:16px;margin-top:.7em}
+.yt{position:relative;cursor:pointer}
+.yt i{position:absolute;left:24%;top:50%;width:clamp(64px,13svh,116px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#c8152d;transition:transform .25s}
+.yt i::after{content:"";position:absolute;inset:30% 26% 30% 38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.yt iframe{width:100%;height:100%;border:0;display:block}.yt:hover i{transform:translate(-50%,-50%) scale(1.07)}
+/* пустой берег: единственный снимок во весь экран */
+.void{flex:none;position:relative;height:100%;width:min(200svh,185vw);overflow:hidden;margin-right:var(--gap)}
+.void img{position:absolute;left:0;width:100%;height:116svh;top:calc(var(--H) - .527*116svh);object-fit:cover}
+.void p{position:absolute;left:50%;top:calc(var(--H) + 21svh);width:min(80vw,24em);transform:translateX(-50%);color:#fff;text-shadow:0 0 18px #2a2118}
+/* после */
+.days{list-style:none;width:min(82vw,30em)}.days li{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:.42em 0}
+.cr{width:min(82vw,30em)}.cr div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:.22em 0}.cr dd{font-weight:500}
+.last{padding-right:clamp(40px,12vw,200px)}
+#rope{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* управление */
+.top{position:fixed;left:clamp(18px,4vw,64px);right:clamp(10px,3vw,40px);top:10px;z-index:3;display:flex;justify-content:space-between;font-size:15px;pointer-events:none}.lang{display:flex}.lang a{justify-content:center;min-width:44px}.top .lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}.top a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.go{position:fixed;right:clamp(14px,3vw,40px);bottom:22px;z-index:3;display:flex;gap:8px}
+.go button,dialog button{all:unset;box-sizing:border-box;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#14202b;color:#fff;cursor:pointer;font-size:22px}
+.go button:focus-visible,dialog button:focus-visible{outline:3px solid #fff;outline-offset:-6px}.go button[disabled]{opacity:.3;cursor:default}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#14202b}
+dialog img{width:100%;height:100%;object-fit:contain}dialog button{position:absolute;right:16px;top:16px;background:#fff;color:#14202b}
+@media(max-height:560px){.t.days{width:44em;font-size:14px;line-height:1.32}.days li{padding:.2em 0}.t{width:30em;font-size:15px;margin-top:calc(var(--H) + 3svh)}.go{bottom:12px}}
+@media(max-width:700px){.days{width:90vw;font-size:15px}.days li{grid-template-columns:5.4em 1fr}:root{--H:43svh;--u:min(1svh,1.02vw)}h1{font-size:17.5vw}.t{margin-top:calc(var(--H) + 5svh)}.hero .n>p{margin-top:4svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav class="lang" aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}>EN</a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}>LV</a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}>RU</a></nav></div>
+<main id="way" tabindex="0" aria-label="{{say:way}}">
+<div class="shore">
+<div class="sky"></div><div class="sand"></div><div class="sea"></div><svg id="rope" aria-hidden="true"><path fill="none" stroke="#efeae0" stroke-linecap="butt"/></svg>
+
+<section class="hero" data-c="#d3dae2 #aebbc7 #d8cbb4">
+<div class="n"><header><h1 lang="lv">{{title}}</h1></header><p>{{say:intro}}<small>{{say:time}}</small></p></div>
+<a class="f yt" style="--h:76;--z:.59" data-src="https://www.youtube-nocookie.com/embed/n0AwQTmUNT4?autoplay=1" href="https://www.youtube.com/watch?v=n0AwQTmUNT4" aria-label="{{say:play}}"><img src="{{here}}photos/oblozhka.jpg" alt="{{say:a-oblozhka}}"><i></i></a>
+</section>
+
+<div class="t"><blockquote>{{say:q1}}</blockquote><a class="src" href="{{root}}manta-nave-juras-mala-liels-un-dzivs-un-nebaidos/">24.09.2014</a></div>
+
+<button class="f join" id="r1" data-c="#c6dcea #8fb2cc #ead9b2" style="--h:78;--z:.408"><img src="{{here}}photos/kadr-mika-verevka.jpg" alt="{{say:a-verevka}}"></button>
+<div class="t up" style="margin-inline:var(--gap)"><blockquote>{{say:q2}}</blockquote></div>
+<button class="f" id="r2" style="--h:47;--z:-.05"><img loading="lazy" src="{{here}}photos/kadr-magnitofon.jpg" alt="{{say:a-magnitofon}}"></button>
+<button class="f" data-c="#c6dcea #8fb2cc #ead9b2" style="--h:47;--z:-.05"><img loading="lazy" src="{{here}}photos/kadr-mika-pesok.jpg" alt="{{say:a-pesok}}"></button>
+
+<div class="t" data-c="#ffffff #ffffff #ffffff" style="margin-left:calc(var(--gap)*2)"><blockquote>{{say:q3}}</blockquote></div>
+<button class="f" data-c="#ffffff #ffffff #ffffff" style="--h:84;--z:.42;margin-right:calc(var(--gap)*3)"><img loading="lazy" src="{{here}}photos/mika.jpg" alt="{{say:a-mika}}"></button>
+
+<button class="f" data-c="#d7dbe1 #abb5c0 #c3b49c" style="--h:49;--z:0"><img loading="lazy" src="{{here}}photos/kadr-tanets-pesok.jpg" alt="{{say:a-tpesok}}"></button>
+<div class="t up"><blockquote>{{say:q4}}</blockquote></div>
+<button class="f" style="--h:60;--z:.675"><img loading="lazy" src="{{here}}photos/kadr-tanets-ruka.jpg" alt="{{say:a-ruka}}"></button>
+<button class="f" style="--h:62;--z:.172"><img loading="lazy" src="{{here}}photos/kadr-tanets-opora.jpg" alt="{{say:a-opora}}"></button>
+<div class="t"><blockquote>{{say:q5}}</blockquote></div>
+<button class="f" style="--h:84;--z:.42"><img loading="lazy" src="{{here}}photos/kadr-tanets-sidya.jpg" alt="{{say:a-sidya}}"></button>
+<button class="f" style="--h:56;--z:.727;--r:1.51"><img loading="lazy" src="{{here}}photos/stich.jpg" alt="{{say:a-stich}}"></button>
+<div class="t"><blockquote>{{say:q6}}</blockquote></div>
+<button class="f" data-c="#c9ced6 #98a3af #a8977d" style="--h:73;--z:.577"><img loading="lazy" src="{{here}}photos/kadr-tanets-shag.jpg" alt="{{say:a-shag}}"></button>
+<div class="t up w"><blockquote class="big">{{say:q7}}</blockquote></div>
+<button class="f" data-c="#dcdcdd #b2b5b8 #b9b0a2" style="--h:75;--z:.3;--r:1.51"><img loading="lazy" src="{{here}}photos/denis.jpg" alt="{{say:a-denis}}"></button>
+<div class="t"><blockquote>{{say:q8}}</blockquote></div>
+
+<section class="void" data-c="#a5a7ab #8a8f98 #6b5a45"><img loading="lazy" src="{{here}}photos/kadr-pustoy-bereg.jpg" alt="{{say:a-bereg}}"><p>{{say:q9}}</p></section>
+
+<button class="f" data-c="#dfe8f0 #a3bed4 #e0cba6" style="--h:63;--z:.216"><img loading="lazy" src="{{here}}photos/kadr-dedushka.jpg" alt="{{say:a-dedushka}}"></button>
+<div class="t"><blockquote>{{say:q10}}</blockquote><a class="src" href="{{root}}manta-nave-juras-mala-liels-un-dzivs-un-nebaidos/">{{say:full}}</a></div>
+<button class="f" data-c="#b9d3e8 #8ba7c4 #d9c3a4" style="--h:86;--z:.5;--r:1.51"><img loading="lazy" src="{{here}}photos/dedushka.jpg" alt="{{say:a-litso}}"></button>
+<div class="t"><blockquote>{{say:q11}}</blockquote><a class="src" href="https://www.youtube.com/watch?v=n0AwQTmUNT4">{{say:yt}}</a></div>
+<div class="t up w"><blockquote class="big">{{say:q12}}</blockquote><a class="src" href="{{root}}dedushka/">18.05.2016</a></div>
+
+<button class="f" data-c="#d3dae2 #aebbc7 #d8cbb4" style="--h:60;--z:.5"><img loading="lazy" src="{{here}}photos/kadr-bobina.jpg" alt="{{say:a-bobina}}"></button>
+<ul class="t days">
+<li><span>05.09.2014</span><span>{{say:d1}}</span></li>
+<li><span>11.09.2014</span><span><a href="https://www.youtube.com/watch?v=n0AwQTmUNT4">Checkpoint.</a></span></li>
+<li><span>15.09.2014</span><span>{{say:d3}}</span></li>
+<li><span>09.06.2015</span><span><a href="{{root}}k/">{{say:d4}}</a></span></li>
+</ul>
+<div class="t last" data-c="#d3dae2 #aebbc7 #d8cbb4" style="width:auto"><dl class="cr" lang="en"><div><dt>director, editing</dt><dd>Denis Evin</dd></div><div><dt>camera</dt><dd>Denis Evin, Artur Nurbegian</dd></div><div><dt>performed by</dt><dd>Ansamblis Manta</dd></div><div><dt>music</dt><dd>Edgars Šubrovskis</dd></div><div><dt>lyrics</dt><dd>Klāvs Elsbergs</dd></div></dl><a class="src" href="{{home}}">{{say:all}}</a></div>
+</div>
+</main>
+<nav class="go" aria-label="{{say:nav}}"><button type="button" data-d="-1" aria-label="{{say:prev}}">←</button><button type="button" data-d="1" aria-label="{{say:next}}">→</button></nav>
+<dialog id="big"><img alt=""><button type="button" aria-label="{{say:close}}">×</button></dialog>
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>{
+const W=document.getElementById('way'),S=W.firstElementChild,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// цвета берега: у блока с data-c стоит свой цвет, между блоками он переходит плавно
+const place=()=>{const s=S.getBoundingClientRect(),X=e=>e.getBoundingClientRect(),A=[[],[],[]];
+for(const e of S.querySelectorAll('[data-c]')){const r=X(e),c=e.dataset.c.split(' '),l=r.left-s.left;c.forEach((k,i)=>A[i].push(`${k} ${l|0}px`,`${k} ${l+r.width|0}px`))}
+['.sky','.sea','.sand'].forEach((q,i)=>S.querySelector(q).style.background=`linear-gradient(90deg,${A[i]})`);
+// верёвка: выходит из кадра с Микой и входит в кадр с магнитофоном
+const a=X($('r1')),b=X($('r2')),x1=a.right-s.left-1,y1=a.top-s.top+a.height*.978,x2=b.left-s.left+1,y2=b.top-s.top+b.height*.578,p=document.querySelector('#rope path');
+p.setAttribute('d',`M${x1} ${y1} C${x1+(x2-x1)*.3} ${y1+a.height*.07} ${x1+(x2-x1)*.62} ${y2-(y1-y2)*.1} ${x2} ${y2}`);p.setAttribute('stroke-width',a.height*.0125);ends()};
+// колесо мыши ведёт вдоль берега
+let to=null,raf=0;const step=()=>{const d=to-W.scrollLeft;if(Math.abs(d)<1.5){raf=0;to=null;return}W.scrollLeft+=d*.16||Math.sign(d);raf=requestAnimationFrame(step)};
+W.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const k=e.deltaMode===1?32:e.deltaMode===2?innerHeight:1,m=W.scrollWidth-W.clientWidth;to=Math.max(0,Math.min(m,(to??W.scrollLeft)+e.deltaY*k*1.5));if(still)W.scrollLeft=to;else raf||=requestAnimationFrame(step)},{passive:false});
+const B=document.querySelectorAll('.go button'),ends=()=>{B[0].disabled=W.scrollLeft<4;B[1].disabled=W.scrollLeft>W.scrollWidth-W.clientWidth-4};
+const go=d=>{to=null;W.scrollBy({left:d*W.clientWidth*.72,behavior:still?'auto':'smooth'})};
+B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));W.addEventListener('scroll',ends,{passive:true});
+addEventListener('keydown',e=>{if(D.open)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
+// снимок целиком
+const D=$('big'),I=D.querySelector('img');
+S.querySelectorAll('button.f').forEach(b=>b.addEventListener('click',()=>{const m=b.querySelector('img');I.src=m.src;I.alt=m.alt;D.showModal()}));
+D.addEventListener('click',()=>D.close());
+new ResizeObserver(place).observe(S);addEventListener('resize',place);document.fonts?.ready.then(place);place();
+}</script>
+</body>
+</html>
