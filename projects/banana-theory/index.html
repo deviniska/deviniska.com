@@ -34,7 +34,7 @@ h1{padding:clamp(24px,2.7vw,42px) 0 clamp(32px,3.6vw,56px);font-weight:500;font-
 .film{position:relative;display:block;color:#111;background:#c9a868}
 .film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
 .film span{position:absolute;left:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);display:flex;align-items:center;gap:.6em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ink);font-size:clamp(17px,1.9vw,28px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
-.film span::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.film span::before,.au::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 @media(min-width:821px){.film img{aspect-ratio:2.35}}
 .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 28px;padding-top:18px;font-size:16px;line-height:1.45}
 dt,figcaption,footer{color:var(--dim)}
@@ -47,19 +47,28 @@ figcaption b{display:block;color:var(--ink);font-weight:400;font-size:18px}
 .tale{margin-top:clamp(120px,15vw,250px);font-size:clamp(22px,2.4vw,42px);line-height:1.6;letter-spacing:-.012em}
 .tale p{max-width:27em}.tale p+p{margin-top:.85em}.nb{white-space:nowrap}
 .tale p:last-child{margin-top:1.9em;max-width:15em;font-size:1.9em;line-height:1.36;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
-.half{width:min(100%,920px);margin:clamp(72px,8vw,136px) auto 0}
-.end{margin-top:clamp(96px,11vw,190px);align-items:end}
+.rec{margin-top:clamp(120px,15vw,250px)}
+h2{font-size:clamp(26px,2.5vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
+.rec h2{margin-bottom:1.1em}
+.rec .two{row-gap:clamp(56px,6vw,100px)}
+.half{align-self:center}
+.au{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 20px 0 18px;margin-bottom:20px;border-radius:24px;color:#111;background:linear-gradient(90deg,#ffc514 var(--p,0%),var(--ink) var(--p,0%));font-weight:500;font-size:16px;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums}
+.au::before{width:.85em;height:1em}.au.on::before{clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0)}
+.talk div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 12px;max-width:34em}.talk div+div{margin-top:.75em}
+.talk .tr{grid-column:2;color:var(--dim);margin-top:.2em}.tr:empty{display:none}
+.end{margin-top:clamp(120px,15vw,250px);align-items:end}
 .end .big{font-size:clamp(40px,6vw,96px);line-height:1.04;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
 .end blockquote p+p{margin-top:1.4em;max-width:30em}
 .end figure img{width:min(100%,600px)}
 .list{margin-top:clamp(84px,10vw,168px);padding-top:22px;border-top:1px solid #4a4a46}
-.list h2{font-size:18px;font-weight:500;line-height:1.4;margin-bottom:.6em}
+.list h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:.6em}
 .list ul{list-style:none}.list li{display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding:.28em 0;font-variant-numeric:tabular-nums}.list li>:first-child{color:var(--dim)}
 @media(max-width:820px){
 body{font-size:17px}.two{grid-template-columns:minmax(0,1fr);gap:44px}
 .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.film{margin:0 calc(-1*var(--x))}
-.end figure{order:2}
+.half{order:-1;width:78%}.end figure{order:2}
 }
+@media(max-width:380px){.talk div{grid-template-columns:1fr}.talk .tr{grid-column:1}}
 </style>
 </head>
 <body>
@@ -87,7 +96,25 @@ body{font-size:17px}.two{grid-template-columns:minmax(0,1fr);gap:44px}
 {{tale:story}}
 </section>
 
+<section class="rec">
+<h2>{{say:rec}}</h2>
+<div class="two">
+<blockquote class="talk"><a class="au" href="{{here}}audio/etiketka.mp3" aria-label="{{say:listen}}, 0:24"><span>0:24</span></a>
+<div><span>Julia</span><p lang="en">When I found the bananas in the first store, they were organic, fair trade, and then they tasted nice. So I thought these are the perfect bananas. But the bananas in the other store, they don’t have any label, they are just bananas.</p><p class="tr">{{say:l1}}</p></div>
+<footer>{{say:may}}</footer></blockquote>
 <img class="half" src="{{here}}photos/banan-polovina-n.webp" width="920" height="451" alt="{{say:a-half}}" loading="lazy">
+<blockquote class="talk"><a class="au" href="{{here}}audio/pervyy-raz.mp3" aria-label="{{say:listen}}, 0:23"><span>0:23</span></a>
+<div><span>Denis</span><p lang="en">Tell it to me for the first time ever. For the first time ever. Because I don’t know you. I think you are just a silent girl in the corner of a cafeteria, and you have to do something, because tomorrow you are leaving and there’s no connection between us.</p><p class="tr">{{say:d1}}</p></div>
+<footer>{{say:june}}</footer></blockquote>
+<blockquote class="talk"><a class="au" href="{{here}}audio/horoshiy-banan.mp3" aria-label="{{say:listen}}, 0:29"><span>0:29</span></a>
+<div><span>Julia</span><p lang="en">And that obviously wasn’t the way to have a good life.</p><p class="tr">{{say:f1}}</p></div>
+<div><span>Denis</span><p lang="en">And a good banana.</p><p class="tr">{{say:f2}}</p></div>
+<div><span>Julia</span><p lang="en">And a good banana.</p><p class="tr">{{say:f3}}</p></div>
+<div><span>Denis</span><p lang="en">Can you tell me the phrase like “that was obviously not the best way to have a good banana”? […] I think it will be a good final.</p><p class="tr">{{say:f4}}</p></div>
+<div><span>Julia</span><p lang="en">That was obviously not the way to have a good banana.</p><p class="tr">{{say:f5}}</p></div>
+<footer>{{say:june}}</footer></blockquote>
+</div>
+</section>
 
 <section class="end two">
 <figure><img src="{{here}}photos/kostyum.webp" width="600" height="800" alt="{{say:a-suit}}" loading="lazy"><figcaption>16.05.2016, <a href="{{root}}irlandiya/">{{say:ir}}</a></figcaption></figure>
@@ -101,5 +128,21 @@ body{font-size:17px}.two{grid-template-columns:minmax(0,1fr);gap:44px}
 </main>
 {{anchor:low}}
 <script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>
+// Звук: ссылка ведёт на файл, а со скриптом играет на месте. Одновременно звучит только один
+{
+let now=null;const t=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+for(const a of document.querySelectorAll('.au')){
+  const n=a.querySelector('span'),all=n.textContent;let s=null;
+  a.setAttribute('role','button');
+  const show=()=>{const on=s&&!s.paused;a.classList.toggle('on',!!on);a.setAttribute('aria-pressed',!!on);
+    if(s){a.style.setProperty('--p',(s.duration?s.currentTime/s.duration*100:0)+'%');n.textContent=s.currentTime>0?t(s.currentTime)+' / '+all:all}};
+  a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+    if(!s){s=new Audio(a.href);for(const k of['play','pause','timeupdate'])s.addEventListener(k,show);s.addEventListener('ended',()=>{s.currentTime=0;show()})}
+    if(s.paused){if(now&&now!==s)now.pause();now=s;s.play().catch(()=>open(a.href,'_blank','noopener'))}else s.pause()});
+  a.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();a.click()}});
+}
+}
+</script>
 </body>
 </html>
