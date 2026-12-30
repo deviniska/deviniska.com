@@ -1,4 +1,4 @@
-// Поле с кругами. Одно и то же для проектов и блога: строка это год, место в строке это дата.
+// Поле с кругами. Одно и то же для проектов и блога: строка это год (внизу первый, наверху нынешний), место в строке это дата.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const ring = (x, y, r) => `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
@@ -17,7 +17,7 @@
     const now = el(svg, 'path', { fill: o.look === 'blog' ? '#e7eeec2e' : '#29363a', stroke: '#fff', 'stroke-width': o.look === 'blog' ? 2.25 : 2 });
     const hov = el(svg, 'path', { fill: 'none', stroke: '#fff', 'stroke-width': 1.75 });
     const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
-    const years = []; for (let y = o.from; y <= o.to; y++) { const b = document.createElement(o.year ? 'button' : 'span'); b.className = 'yr'; b.textContent = y; if (o.year) { b.type = 'button'; b.onclick = () => o.year(y); } box.appendChild(b); years.push(b); }
+    const years = []; for (let y = o.to; y >= o.from; y--) { const b = document.createElement(o.year ? 'button' : 'span'); b.className = 'yr'; b.textContent = y; if (o.year) { b.type = 'button'; b.onclick = () => o.year(y); } box.appendChild(b); years.push(b); }
     box.appendChild(tip);
 
     function measure() {
@@ -25,11 +25,11 @@
       const n = Math.max(1, o.to - o.from), small = w < 400, c = [];
       if (o.look === 'blog') {
         const pad = small ? 13 : 20, step = (h - 2 * pad) / n, s = Math.max(.34, Math.min(1, step / 48) * (small ? 1 : Math.min(1, w / 600))), left = small ? 12 : 22, right = small ? 56 : 78;
-        items.forEach((q) => c.push([left + (w - left - right) * (q.d - 1) / 365, pad + step * (q.y - o.from), Math.max(1.6, (3 + Math.sqrt(q.size) * .36) * s)]));
+        items.forEach((q) => c.push([left + (w - left - right) * (q.d - 1) / 365, pad + step * (o.to - q.y), Math.max(1.6, (3 + Math.sqrt(q.size) * .36) * s)]));
         g = { w, h, pad, step, u: 28, c };
       } else {
         const pad = Math.min(30, h * .055), step = (h - 2 * pad) / n, u = Math.min(step, 46), R = (v) => u * (.13 + .034 * v), left = R(10) + 1, right = 58, wide = w - left - right, gap = u * .3, by = {};
-        items.forEach((q, i) => { c.push([left + wide * q.d / 366, pad + step * (q.y - o.from), R(q.size)]); (by[q.y] = by[q.y] || []).push(c[i]); });
+        items.forEach((q, i) => { c.push([left + wide * q.d / 366, pad + step * (o.to - q.y), R(q.size)]); (by[q.y] = by[q.y] || []).push(c[i]); });
         // круги одного года не налезают друг на друга
         Object.values(by).forEach((L) => { L.sort((a, b) => a[0] - b[0]); for (let k = 0; k < 60; k++) { for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], x = a[2] + b[2] + gap - (b[0] - a[0]); if (x > 0) { a[0] -= x / 2; b[0] += x / 2; } } L.forEach((q) => { q[0] = Math.max(q[2] + 1, Math.min(left + wide, q[0])); }); } });
         g = { w, h, pad, step, u, c };
@@ -50,7 +50,7 @@
       waves.textContent = '';
       if (wet && look !== 'blog') g.c.forEach(([x, y, r], i) => el(waves, 'circle', { cx: x, cy: y, r: (i === cur ? 3.2 : 1.9) + r * .04, fill: i === cur ? '#fff' : '#a9c7c5', stroke: 'none' }));
       if (show && !wet) { const [x, y, r] = g.c[cur], n = items[cur].waves ?? 2, L = o.look === 'blog' ? [[r + 10, .42], [r + 21, .2]] : Array.from({ length: n }, (_, k) => [r + g.u * .2 * (k + 1), Math.max(.12, .5 - .055 * k)]); L.forEach(([q, a]) => el(waves, 'circle', { class: 'rp', cx: x, cy: y, r: q.toFixed(1), 'stroke-opacity': a })); }
-      years.forEach((b, k) => { if (o.year) b.setAttribute('aria-pressed', o.from + k === year); });
+      years.forEach((b, k) => { if (o.year) b.setAttribute('aria-pressed', o.to - k === year); });
       label();
     }
     function label() {
