@@ -139,7 +139,7 @@ const stop=()=>{off();off=()=>{};if(!now)return;now.querySelector('iframe,video'
     if(state===0)return stop();
     if(state===1&&!sought){sought=true;clearTimeout(timer);say({event:'command',func:'seekTo',args:[from,true]});return}
     if(sought&&state===1&&at>=from-.05){a.classList.add('say');if(!f.dataset.end){f.dataset.end=1;clearTimeout(timer);timer=setTimeout(stop,(to-at)*1000)}}};
-  addEventListener('message',hear);f.addEventListener('load',()=>{say({event:'listening'});timer=setTimeout(()=>{if(!sought)a.classList.add('say');timer=setTimeout(stop,(to-from+3)*1000)},2500)});
+  addEventListener('message',hear);f.addEventListener('load',()=>{say({event:'listening'});timer=setTimeout(stop,12000)});
   off=()=>{clearTimeout(timer);removeEventListener('message',hear)};a.append(f)};/*PLAYER*/
 box.addEventListener('click',(e)=>{const a=e.target.closest('.cut');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
   const same=a===now;stop();if(same)return;now=a;a.classList.add('on');box.classList.add('play');player(a,+a.dataset.a,+a.dataset.b)});
