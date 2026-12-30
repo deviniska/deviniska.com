@@ -5,6 +5,7 @@
  *   1. Запись из Google-формы сразу появляется в листе «Блог» и на сайте. Перевод делает Google.
  *   2. Меню «Site → Update site» отправляет на сайт всё, что изменено в таблице.
  *   3. Считает просмотры страниц проектов и раз в сутки переводит их в волны («Резонанс чужой»).
+ *   4. Принимает карточки со страницы книги Le Pendu: лист «Карточки» и письмо.
  *
  * Скрипт живёт в таблице: Extensions → Apps Script. Ключ GitHub лежит не здесь, а в свойствах скрипта (GITHUB_TOKEN).
  * Рабочая копия этого файла: apps-script/Site.gs в репозитории.
@@ -239,6 +240,7 @@ function late_(list) {
 // сайт сообщает папку проекта, когда страницу читали не меньше десяти секунд. Ни адресов, ни cookies здесь нет
 function doPost(e) {
   const slug = String((e && e.postData && e.postData.contents) || '').trim(), cache = CacheService.getScriptCache();
+  if (slug[0] === '{') return ContentService.createTextOutput(card_(slug, cache) ? 'card' : 'no'); // страница говорит «отправлено» только в ответ на «card»
   let list = cache.get('slugs'); if (!list) { list = table_('Проекты').rows.map((r) => r['Папка в коде']).filter(Boolean).join(' '); cache.put('slugs', list, 21600); }
   if (list.split(' ').includes(slug)) {
     const lock = LockService.getScriptLock(); if (lock.tryLock(20000)) try {
@@ -251,7 +253,20 @@ function doPost(e) {
   }
   return ContentService.createTextOutput('ok');
 }
-function doGet() { return ContentService.createTextOutput('Счётчик deviniska.com работает'); }
+// карточка со страницы книги Le Pendu: текст, язык страницы и минута. Имени и адреса нет. Видит её только хозяин таблицы: лист «Карточки» и письмо
+function card_(raw, cache) {
+  let c; try { c = JSON.parse(raw); } catch (e) { return false; } const text = String(c.card || '').trim().slice(0, 600), lang = ['en', 'lv', 'ru'].includes(c.lang) ? c.lang : ''; if (!text) return false;
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return false; let ok = false; try {
+    const n = +(cache.get('cards') || 0); if (n >= 30) return false; cache.put('cards', String(n + 1), 3600); // не больше тридцати карточек в час
+    const book = SpreadsheetApp.getActive(); let s = book.getSheetByName('Карточки');
+    if (!s) { s = book.insertSheet('Карточки', book.getNumSheets()); s.getRange(1, 1, 1, 4).setValues([['Когда', 'Текст', 'Язык страницы', 'Берём']]).setFontWeight('bold'); s.setFrozenRows(1); }
+    // формат «простой текст» ставится до записи: строка, которая начинается с «=», не станет формулой
+    s.getRange(s.getLastRow() + 1, 1, 1, 4).setNumberFormat('@').setValues([[Utilities.formatDate(new Date(), ZONE, 'dd/MM/yyyy EEE HH:mm'), text, lang, '']]); SpreadsheetApp.flush(); ok = true;
+  } finally { lock.releaseLock(); }
+  if (ok) try { mail_('карточка Le Pendu', text); } catch (e) { console.log(e.message); } // письмо не дошло, но карточка уже в таблице
+  return ok;
+}
+function doGet() { return ContentService.createTextOutput('Счётчик и карточки deviniska.com работают'); }
 
 // просмотр теряет половину веса за десять дней, через месяц его почти не видно. Самый читаемый проект получает 10
 function waves_(rows, today) {
