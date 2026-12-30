@@ -23,19 +23,7 @@
   "done": "Denis has your card.",
   "fail": "It was not sent. Please try later.",
   "f1": "I have to say, the feeling is phenomenal. Everyone should do this (do a performance, make a book out of it, print it and hold the small but proud print run in their hands).",
-  "i1": "— Where are you coming from?",
-  "i2": "— Work.",
-  "i3": "— What is that on your luggage rack?",
-  "i4": "— A print run of a book.",
-  "i5": "— And in the roll?",
-  "i6": "— Stencils for graffiti.",
-  "i7": "— And in the bag?",
-  "i8": "— Lights for a shoot.",
-  "i9": "— So what do you do for a living?",
-  "i10": "— I am an IT guy.",
-  "i11": "— I see. Makes sense.",
   "it": "IT guy",
-  "pa": "I walked Lyosha to the entrance of the Eiffel Tower, and they refused to let him in because his bag turned out to contain my book, tied with a hangman’s noose. […] Contemporary art and ordinary life are incompatible.",
   "time": "If you want to obtain your own hard copy of the book, go back in time.",
   "l1": "Blog posts",
   "l2": "Thank you",
@@ -45,8 +33,6 @@
   "a-verevka": "The book tied with rope, held in hands",
   "a-prish": "Cards pegged to a rope",
   "a-petlya": "The book hanging in a noose",
-  "a-bag": "A bicycle, on its front rack a red package with the print run",
-  "a-paris": "The book in a noose in front of the Eiffel Tower",
   "k1-1": "Sadness that people sacrifice themselves, their lives, for purposes no one understands. A person is ready to feel pain and give themselves to others without even knowing how much, or whether, anyone needs it, and whether they value it",
   "k1-2": "Evin! I’ve got a basin of jam, it burnt, a shame to just throw it out. Don’t you need it for an artistic concept?",
   "k2-1": "I see your freedom and I think how WIDE a person really is. If they don’t make up limits.",
@@ -90,6 +76,7 @@
   "a-7": "A frame from the film: the frame, the gallows, Denis",
   "a-8": "A frame from the film: the frame, the gallows, Denis",
   "a-9": "A frame from the film: the frame, the gallows, Denis",
-  "a-10": "A frame from the film: the frame, the gallows, Denis"
+  "a-10": "A frame from the film: the frame, the gallows, Denis",
+  "ph": "Photo: Šarlote Vojevodska"
  }
 }

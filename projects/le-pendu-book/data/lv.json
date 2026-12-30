@@ -23,19 +23,7 @@
   "done": "Kartīte ir pie Denisa.",
   "fail": "Neizdevās nosūtīt. Pamēģini vēlāk.",
   "f1": "Man jāsaka, sajūtas ir fēriskas. Katram tas būtu jāizdara (jāuztaisa performance, uz tās pamata jāuztaisa grāmata, jānodrukā un jāpatur rokās maza, bet lepna tirāža).",
-  "i1": "— No kurienes brauc?",
-  "i2": "— No darba.",
-  "i3": "— Kas tev uz bagāžnieka?",
-  "i4": "— Grāmatas tirāža.",
-  "i5": "— Un rullī?",
-  "i6": "— Trafareti grafiti.",
-  "i7": "— Un somā?",
-  "i8": "— Gaismas filmēšanai.",
-  "i9": "— Par ko tu strādā?",
-  "i10": "— Par aitīšnieku.",
-  "i11": "— Skaidrs, saprotams.",
   "it": "Aitīšnieks",
-  "pa": "Pavadīju Ļošu līdz Eifeļa torņa ieejai, bet viņu atteicās laist iekšā, jo somā izrādījās mana grāmatiņa, pārsieta ar karātavu cilpu. […] Laikmetīgā māksla un ikdienas cilvēka dzīve nav savienojamas.",
   "time": "Ja gribi savu drukāto eksemplāru, atgriezies pagātnē.",
   "l1": "Ieraksti blogā",
   "l2": "Paldies",
@@ -45,8 +33,6 @@
   "a-verevka": "Ar virvi pārsieta grāmata rokās",
   "a-prish": "Kartītes, ar knaģiem piespraustas pie virves",
   "a-petlya": "Grāmata karājas cilpā",
-  "a-bag": "Velosipēds, uz priekšējā bagāžnieka sarkana paka ar tirāžu",
-  "a-paris": "Grāmata cilpā pie Eifeļa torņa",
   "k1-2": "Evin! Ir bļoda ievārījuma, piedega, žēl vienkārši izmest. Tev mākslinieciskajai iecerei nevajag?",
   "k2-2": "Viss mežs šodien bija sajūsmā.",
   "k2-3": "Viena sieviete man šodien privātā sarakstē uzrakstīja: “ak dievs, es nezināju, ka denisam ir darbs!”",
@@ -82,6 +68,7 @@
   "a-7": "Filmas kadrs: rāmis, karātavas, Deniss",
   "a-8": "Filmas kadrs: rāmis, karātavas, Deniss",
   "a-9": "Filmas kadrs: rāmis, karātavas, Deniss",
-  "a-10": "Filmas kadrs: rāmis, karātavas, Deniss"
+  "a-10": "Filmas kadrs: rāmis, karātavas, Deniss",
+  "ph": "Foto: Šarlote Vojevodska"
  }
 }
