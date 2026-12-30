@@ -48,7 +48,7 @@ h1{font-size:clamp(52px,12.5svh,132px);line-height:.94;letter-spacing:-.035em;fo
 .yt{position:relative;cursor:pointer}
 .yt i{position:absolute;left:24%;top:50%;width:clamp(64px,13svh,116px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#c8152d;transition:transform .25s}
 .yt i::after{content:"";position:absolute;inset:30% 26% 30% 38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
-.yt iframe{width:100%;height:100%;border:0;display:block}.yt:hover i{transform:translate(-50%,-50%) scale(1.07)}
+.yt iframe{width:100%;height:100%;border:0;display:block}.f.yt.on{height:auto;width:min(100vw,calc(76*var(--u)*1.776));aspect-ratio:16/9;cursor:default}.yt:hover i{transform:translate(-50%,-50%) scale(1.07)}
 /* пустой берег: единственный снимок во весь экран */
 .void{flex:none;position:relative;height:100%;width:min(200svh,185vw);overflow:hidden;margin-right:var(--gap)}
 .void img{position:absolute;left:0;width:100%;height:116svh;top:calc(var(--H) - .527*116svh);object-fit:cover}
@@ -141,6 +141,8 @@ const B=document.querySelectorAll('.go button'),ends=()=>{B[0].disabled=W.scroll
 const go=d=>{to=null;W.scrollBy({left:d*W.clientWidth*.72,behavior:still?'auto':'smooth'})};
 B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));W.addEventListener('scroll',ends,{passive:true});
 addEventListener('keydown',e=>{if(D.open)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
+// ролик при запуске встаёт по центру и целиком помещается в окно
+const Y=document.querySelector('.yt');Y.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||Y.classList.contains('on'))return;Y.classList.add('on');to=null;W.scrollTo({left:Y.getBoundingClientRect().left+W.scrollLeft-(W.clientWidth-Y.offsetWidth)/2,behavior:still?'auto':'smooth'})});
 // снимок целиком
 const D=$('big'),I=D.querySelector('img');
 S.querySelectorAll('button.f').forEach(b=>b.addEventListener('click',()=>{const m=b.querySelector('img');I.src=m.src;I.alt=m.alt;D.showModal()}));
