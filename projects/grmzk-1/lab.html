@@ -12,6 +12,7 @@
 {{alternate}}
 <link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
 :root{--page:#ffffff;--ink:#1D1E20;--muted:#4A4A43;--soft:#8A8A82;--line:#D9D9D4;--wine:#651C2A;--ask-bg:#1D1E20;--ask-ink:#ffffff}
 *{box-sizing:border-box}
@@ -21,12 +22,11 @@ a{color:inherit;text-decoration:none}
 a:hover{color:var(--wine)}
 a:focus-visible,button:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
 [hidden]{display:none!important}
-.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:30px}
-.back{display:inline-flex;align-items:center;gap:10px;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.lang{display:flex;gap:6px}
-.lang a{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);font-size:11px;line-height:1;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.lang a:hover,.lang a[aria-current]{background:var(--ink);color:var(--page)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 40px}
+/* the place of the way back and of the languages is set by shared/anchor.css, only the drawing is ours */
+.anchor{color:var(--muted)}.anchor .out{font-size:12px;text-transform:uppercase;letter-spacing:.08em}.anchor .back i{margin-right:10px}
+.lang span{box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);font-size:11px;line-height:1;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.lang a:hover span,.lang a[aria-current] span{background:var(--ink);color:var(--page)}
 .texts{opacity:0;transition:opacity .6s}
 .ready .texts{opacity:1}
 header{margin-top:40px;text-align:center}
@@ -98,7 +98,7 @@ figure{margin:0;order:2}
   figure{order:0;width:100%;max-width:440px;margin:0 auto}
 }
 @media (max-width:640px){
-  .wrap{padding:24px 16px 32px}
+  .wrap{padding:0 16px 32px}
   h1{font-size:34px}
   .steps li{grid-template-columns:32px minmax(0,1fr);column-gap:14px}
 }
@@ -110,11 +110,8 @@ figure{margin:0;order:2}
 </style>
 </head>
 <body>
+{{anchor}}
 <div class="wrap" id="wrap">
-  <div class="top">
-    <a class="back" href="{{to:index}}"><span aria-hidden="true">←</span>GRMZK-1</a>
-    <nav class="lang"><a href="{{to:lab:en}}" hreflang="en" lang="en"{{here:en}}>EN</a><a href="{{to:lab:lv}}" hreflang="lv" lang="lv"{{here:lv}}>LV</a><a href="{{to:lab:ru}}" hreflang="ru" lang="ru"{{here:ru}}>RU</a></nav>
-  </div>
   <header>
     <h1>{{say:lab.title}}</h1>
     <p class="kicker texts" id="kicker"></p>

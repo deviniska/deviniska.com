@@ -1,0 +1,15 @@
+/* Якорь: слева вверху дорога назад на deviniska.com, справа вверху языки EN, LV, RU.
+   Место у них одно на весь сайт и записано только здесь: --an-x от края окна, --an-y сверху, строка 44 точки, буква языка тоже 44.
+   Общие страницы берут отсюда же поля шапки. Страница проекта меняет только рисунок: цвет, рамку, черту, но не место */
+:root{--an-x:clamp(24px,4vw,56px);--an-y:16px}
+@media(max-width:899px){:root{--an-x:clamp(16px,4vw,40px);--an-y:8px}}
+/* полоса прокрутки занимает место и на короткой странице, иначе всё, что справа, сдвигается на её ширину */
+html{scrollbar-gutter:stable}
+.anchor{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--an-y) calc(var(--an-x) - 12px) 0 var(--an-x);font:400 16px/1.4 Onest,Arial,sans-serif;letter-spacing:0}
+.anchor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.anchor .out{display:flex;flex-wrap:wrap;gap:0 .7em;min-width:0}
+.anchor .out a{white-space:nowrap}
+.anchor .back i{font-style:normal;margin-right:.35em}
+.anchor .up::before{content:"/";margin-right:.7em;opacity:.5}
+.anchor .lang{display:flex;flex:none}
+.anchor .lang a{justify-content:center;width:44px}

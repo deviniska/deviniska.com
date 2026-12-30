@@ -29,7 +29,10 @@ export function header({ L, root, cur, langs = '', keys = false }) {
 }
 // языки справа в верхней строке листа. Порядок один на весь сайт: EN, LV, RU
 const ORDER = ['en', 'lv', 'ru'];
-export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}"><div class="lang" role="group" aria-label="${W.langs[L]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`; }).join('')}</div></div>`;
+const langs = (L, root, paths) => `<div class="lang" role="group" aria-label="${W.langs[L]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}><span>${l.toUpperCase()}</span></a>`; }).join('')}</div>`;
+export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}">${langs(L, root, paths)}</div>`;
+// то же на своих страницах проектов: слева возврат, справа языки. Место задаёт shared/anchor.css, up это первая страница проекта, если мы внутри него
+export const anchor = ({ L, root, paths, up }) => `<div class="anchor"><div class="out"><a class="back" href="${go(root, HOME[L])}"><i aria-hidden="true">←</i>deviniska.com</a>${up ? `<a class="up" href="${go(root, up.path)}">${esc(up.name)}</a>` : ''}</div>${paths.every(Boolean) ? langs(L, root, paths) : ''}</div>`;
 
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
 export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';
@@ -53,7 +56,7 @@ ${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property=
 <meta property="og:description" content="${esc(desc)}">
 ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${links(site, at, paths)}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}shared/fonts/onest-${L ? 'latin' : 'cyrillic'}-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}shared/fonts/onest.css${version.q}"><link rel="stylesheet" href="${root}shared/site.css${version.q}">
+<link rel="stylesheet" href="${root}shared/fonts/onest.css${version.q}"><link rel="stylesheet" href="${root}shared/anchor.css${version.q}"><link rel="stylesheet" href="${root}shared/site.css${version.q}">
 </head>
 <body class="${cls}" data-root="${root}" data-v="${version.q}">
 ${body}

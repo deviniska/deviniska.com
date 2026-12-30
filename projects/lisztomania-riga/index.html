@@ -12,6 +12,7 @@
 {{alternate}}
 <link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
 /* «С четырёх до восьми». Красный взят из письма думы: там подчёркнуто время съёмки. Эта же черта идёт дальше по странице, пока время не вышло.
    Слева от черты кадры ролика, справа то, что было вокруг: фотографии и слова 2010 года. Черта это разделительная полоса моста */
@@ -25,11 +26,9 @@ h1,h2,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
 h1,h2{font-weight:500;text-wrap:balance}
 p,blockquote{text-wrap:pretty}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.top{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:15px}
-.top a,.end a{display:inline-flex;align-items:center;min-height:44px}
-.top>a{text-decoration:none;color:var(--dim)}.top>a:hover,.lang a:hover{color:var(--ink)}
-.lang{display:flex;gap:6px}.lang a{justify-content:center;min-width:44px;text-decoration:none;color:var(--dim)}
-.lang span{padding:4px 3px;border-bottom:3px solid transparent}.lang a[aria-current]{color:var(--ink)}.lang a[aria-current] span{border-color:var(--red)}
+.end a{display:inline-flex;align-items:center;min-height:44px}
+.anchor a{color:var(--dim)}.anchor a:hover{color:var(--ink)}
+.lang span{padding:4px 3px;border-block:3px solid transparent}.lang a[aria-current]{color:var(--ink)}.lang a[aria-current] span{border-bottom-color:var(--red)}
 /* начало: название и ролик */
 .hero{padding-top:clamp(28px,4vw,52px)}
 .hero header{display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between;align-items:end;margin-bottom:clamp(22px,2.6vw,34px)}
@@ -100,7 +99,7 @@ dialog button:focus-visible{outline:2px solid var(--ink)}
 </style>
 </head>
 <body>
-<div class="w top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav class="lang" aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}><span>EN</span></a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}><span>LV</span></a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}><span>RU</span></a></nav></div>
+{{anchor}}
 <main>
 <section class="w hero">
 <header><h1>{{title}}</h1><p class="lead">{{say:lead}}<small>{{say:kind}}</small></p></header>

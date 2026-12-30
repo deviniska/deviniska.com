@@ -12,6 +12,7 @@
 {{alternate}}
 <link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
 /* Архив: фильм, откуда взялся текст, что было вокруг съёмок, лицо. Живая деталь одна, это лицо */
 :root{color-scheme:light;--bg:#efefed;--ink:#111;--dim:#5c5c58;--x:clamp(16px,3.6vw,56px);--gap:clamp(20px,2.6vw,40px)}
@@ -23,10 +24,8 @@ img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:focus-visible,.face:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h2{font-size:clamp(26px,2.5vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:500}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--x)}
-.top{display:flex;justify-content:space-between;font-size:15px;padding:6px 0}
-.top a,.top span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none}
-.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.wrap{max-width:1440px;margin:0 auto;padding:4px var(--x) 0}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .film,.tz{position:relative;display:block;color:#fff;background:#0b0b0c}
 .film span,.tz span{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(10px,1.6vw,22px);display:flex;align-items:center;gap:.6em;font-size:clamp(17px,1.7vw,24px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .film span::before,.tz span::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -68,8 +67,8 @@ body{font-size:17px}
 </style>
 </head>
 <body>
+{{anchor}}
 <div class="wrap">
-<div class="top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}>EN</a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}>LV</a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}>RU</a></nav></div>
 <main>
 <a class="film yt" data-src="https://www.youtube-nocookie.com/embed/JXGSvCo-HAU?autoplay=1" href="https://www.youtube.com/watch?v=JXGSvCo-HAU" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="1800" height="943" alt="{{say:a-film}}" fetchpriority="high"><span>7:17</span></a>
 <header class="head two">

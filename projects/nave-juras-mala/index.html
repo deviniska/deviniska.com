@@ -12,6 +12,7 @@
 {{alternate}}
 <link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
 /* «Один берег». Горизонт на всей странице один: у каждого снимка записано, где он в кадре (--z), и снимок встаёт так, чтобы линии совпали.
    --u единица размера снимков, --H высота горизонта. Цвета неба, моря и песка меняются по дороге, их задают data-c у блоков: небо, море, песок */
@@ -59,7 +60,8 @@ h1{font-size:clamp(52px,12.5svh,132px);line-height:.94;letter-spacing:-.035em;fo
 .last{padding-right:clamp(40px,12vw,200px)}
 #rope{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 /* управление */
-.top{position:fixed;left:clamp(18px,4vw,64px);right:clamp(10px,3vw,40px);top:10px;z-index:3;display:flex;justify-content:space-between;font-size:15px;pointer-events:none}.lang{display:flex}.lang a{justify-content:center;min-width:44px}.top .lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}.top a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+/* страница идёт вбок, полосы прокрутки справа нет: --sb её ширина на других страницах, чтобы языки стояли там же */
+html{scrollbar-gutter:auto}.anchor{position:fixed;left:0;right:var(--sb,0px);top:0;z-index:3;pointer-events:none}.anchor a{pointer-events:auto}.lang a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .go{position:fixed;right:clamp(14px,3vw,40px);bottom:22px;z-index:3;display:flex;gap:8px}
 .go button,dialog button{all:unset;box-sizing:border-box;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#14202b;color:#fff;cursor:pointer;font-size:22px}
 .go button:focus-visible,dialog button:focus-visible{outline:3px solid #fff;outline-offset:-6px}.go button[disabled]{opacity:.3;cursor:default}
@@ -71,7 +73,8 @@ dialog img{width:100%;height:100%;object-fit:contain}dialog button{position:abso
 </style>
 </head>
 <body>
-<div class="top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav class="lang" aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}>EN</a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}>LV</a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}>RU</a></nav></div>
+{{anchor}}
+<script>{const d=document.body.appendChild(document.createElement("div"));d.style.cssText="position:absolute;width:99px;height:99px;overflow:scroll;visibility:hidden";document.documentElement.style.setProperty("--sb",d.offsetWidth-d.clientWidth+"px");d.remove()}</script>
 <main id="way" tabindex="0" aria-label="{{say:way}}">
 <div class="shore">
 <div class="sky"></div><div class="sand"></div><div class="sea"></div><svg id="rope" aria-hidden="true"><path fill="none" stroke="#efeae0" stroke-linecap="butt"/></svg>

@@ -11,6 +11,7 @@
 <meta property="og:image" content="{{site}}/projects/grmzk-1/cover.jpg">
 <link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
 /* Вход: выбор языка. Сердце бьётся, антенна вспыхивает, сигнал идёт по пунктиру к LV, она стоит в Риге, и дальше к EN и RU. Один круг длится --T */
 body{margin:0;background:#651C2A;font-family:Onest,Arial,sans-serif;--ask-bg:#ffffff;--ask-ink:#651C2A}
@@ -76,11 +77,13 @@ nav{position:relative;margin-top:calc(56*var(--u));width:calc(512*var(--u));disp
 .stem{position:relative;flex:none;width:0;height:calc(56*var(--u));border-left:var(--b) dashed var(--ln)}
 .sg{left:calc(-2.5*var(--u) - var(--b)/2);width:calc(5*var(--u));height:calc(5*var(--u));margin-top:calc(-2.5*var(--u))}
 .fig{display:block;position:relative;left:calc(-57*var(--u));width:calc(222*var(--u));height:calc(332*var(--u));margin-top:calc(-9.9*var(--u));overflow:visible;flex:none}
-.home{position:absolute;bottom:calc(20*var(--u));left:0;right:0;margin:0;text-align:center;font-size:max(12px,calc(12*var(--u)));line-height:1.33;letter-spacing:.04em}
-.home a{color:rgba(255,255,255,.7)}.home a:hover{color:#fff}
+/* место возврата задаёт shared/anchor.css, языков в углу нет: они и есть эта страница */
+.anchor{position:absolute;left:0;right:0;top:0;z-index:1}.anchor .out{font-size:12px;text-transform:uppercase;letter-spacing:.08em}.anchor .back i{margin-right:10px}
+.anchor a{color:rgba(255,255,255,.7)}.anchor a:hover{color:#fff}
 @media(max-width:640px) and (orientation:portrait){
-  .pg{--ws:1.85;--d:84;--u:min(calc(100vh/690),calc(100vw/384))}
-  @supports(height:1svh){.pg{--u:min(calc(100svh/690),calc(100vw/384))}}
+  /* верхняя строка занята возвратом, рисунок начинается под ней */
+  .pg{--ws:1.85;--d:84;--u:min(calc((100vh - 48px)/666),calc(100vw/384));padding:calc(var(--an-y) + 40px) 0 0}
+  @supports(height:1svh){.pg{--u:min(calc((100svh - 48px)/666),calc(100vw/384))}}
   h1{font-size:calc(34*var(--u))}
   .kicker{font-size:max(10px,calc(11*var(--u)));line-height:1.55;max-width:calc(260*var(--u))}
   nav{margin-top:calc(48*var(--u));width:calc(324*var(--u))}
@@ -89,19 +92,19 @@ nav{position:relative;margin-top:calc(56*var(--u));width:calc(512*var(--u));disp
 }
 /* телефон боком: название уходит влево, кругам и фигуре достаётся вся высота */
 @media(max-height:520px) and (orientation:landscape){
-  .pg{--ws:1.7;--d:84;--u:min(calc(100vh/390),calc(100vw/760));padding:0 0 0 calc(150*var(--u))}
+  .pg{--ws:1.7;--d:84;--u:min(calc(100vh/390),calc(100vw/760));--h:max(calc(28*var(--u)),calc(var(--an-y) + 42px));padding:0 0 0 calc(150*var(--u))}
   @supports(height:1svh){.pg{--u:min(calc(100svh/390),calc(100vw/760))}}
-  h1{position:absolute;left:max(calc(36*var(--u)),env(safe-area-inset-left));top:calc(28*var(--u));font-size:calc(34*var(--u))}
-  .kicker{position:absolute;left:max(calc(36*var(--u)),env(safe-area-inset-left));top:calc(70*var(--u));margin:0;max-width:calc(190*var(--u));text-align:left;font-size:max(10px,calc(11*var(--u)))}
+  h1{position:absolute;left:var(--an-x);top:var(--h);font-size:calc(34*var(--u))}
+  .kicker{position:absolute;left:var(--an-x);top:calc(var(--h) + 42*var(--u));margin:0;max-width:calc(190*var(--u));text-align:left;font-size:max(10px,calc(11*var(--u)))}
   nav{margin-top:0;width:calc(384*var(--u))}
   .cd{font-size:max(14px,calc(16*var(--u)))}.nm{font-size:max(10px,calc(11*var(--u)))}
   .stem{height:calc(28*var(--u))}
   .fig{left:calc(-40*var(--u));width:calc(157*var(--u));height:calc(235*var(--u));margin-top:calc(-7*var(--u))}
-  .home{right:auto;left:max(calc(36*var(--u)),env(safe-area-inset-left));bottom:calc(28*var(--u))}
 }
 </style>
 </head>
 <body>
+{{anchor}}
 <div class="pg">
   <h1>GRMZK-1</h1>
   <p class="kicker">· Gravitational Resonance Modulator of Zone K ·</p>
@@ -127,7 +130,6 @@ nav{position:relative;margin-top:calc(56*var(--u));width:calc(512*var(--u));disp
     <circle class="dot db" cx="332" cy="393.7" r="5"/>
     <circle class="dot br2" cx="230.6" cy="440.2" r="7.5"/>
   </svg>
-  <p class="home"><a href="{{home}}">deviniska.com</a></p>
 </div>
 </body>
 </html>

@@ -33,7 +33,7 @@ ${header({ L, root, cur: 'projects' })}
 ${panel(P, L, p.slug)}
 </section>
 <main class="sh">
-<div class="bk"><a href="${go(root, HOME[L])}">${LEFT}<span>${W.allProjects[L]}</span></a><span class="ps">${i + 1} ${W.of[L]} ${P.length}</span></div>
+<div class="bk"><a href="${go(root, HOME[L])}">${LEFT}<span>${W.allProjects[L]}</span></a>${langs('l2')}</div>
 ${langs('l1')}
 <nav class="bar nav">${nav(prev, W.prev[L], LEFT, '')}<span class="ps">${i + 1} ${W.of[L]} ${P.length}</span>${nav(next, W.next[L], '', RIGHT)}</nav>
 ${body}

@@ -1,17 +1,17 @@
 
 /* Правило сайта: слева чёрная колонка, по ней ищут; справа светлый лист, на нём смотрят и читают */
-:root{--dark:#0b1315;--on-dark:#e7eeec;--soft-dark:#a3b8b6;--ring:#8fb5b3;--light:#dfe7e7;--on-light:#13201f;--soft-light:#35504d;--line:#a9bdbb;--font:Onest,Arial,sans-serif;--side:clamp(24px,4vw,56px)}
+:root{--dark:#0b1315;--on-dark:#e7eeec;--soft-dark:#a3b8b6;--ring:#8fb5b3;--light:#dfe7e7;--on-light:#13201f;--soft-light:#35504d;--line:#a9bdbb;--font:Onest,Arial,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:#93aaa8 var(--light)}
-body{margin:0;background:linear-gradient(90deg,var(--dark) 50%,var(--light) 50%);color:var(--on-light);font:16px/1.4 var(--font)}
+body{margin:0;background:var(--light) linear-gradient(90deg,var(--dark) 50%,var(--light) 50%);color:var(--on-light);font:16px/1.4 var(--font)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .sp{display:grid;grid-template-columns:clamp(420px,40%,600px) minmax(0,1fr)}
-.pn{position:sticky;top:0;height:100vh;min-height:600px;padding:16px 36px 24px var(--side);display:flex;flex-direction:column;background:var(--dark);color:var(--on-dark)}
-.sh{min-height:100vh;padding:16px var(--side) 60px 40px;background:var(--light)}
+.pn{position:sticky;top:0;height:100vh;min-height:600px;padding:var(--an-y) 36px 24px var(--an-x);display:flex;flex-direction:column;background:var(--dark);color:var(--on-dark)}
+.sh{min-height:100vh;padding:var(--an-y) var(--an-x) 60px 40px;background:var(--light)}
 
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px}
 .hv{display:flex;flex-wrap:wrap;gap:0 26px}
@@ -28,7 +28,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .row{display:flex;justify-content:flex-end;gap:0 12px;margin-right:-12px}
 .l1{margin-bottom:16px}
 .l2{display:none}
-.l2 a{color:var(--soft-dark)}.l2 a[aria-current]{color:var(--on-dark)}
+.hd .l2 a{color:var(--soft-dark)}.hd .l2 a[aria-current]{color:var(--on-dark)}
 
 /* вода */
 .water{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -141,7 +141,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .art .body{margin-top:1.5em}
 
 /* лента снимков в записи: начинается вровень с текстом и уходит за оба края листа. Высота одна на всех: не выше 60% окна, а самый широкий снимок оставляет место краю следующего */
-.blog .sh{--pl:clamp(36px,4.4vw,56px);--pr:var(--side)}
+.blog .sh{--pl:clamp(36px,4.4vw,56px);--pr:var(--an-x)}
 .blog .art{max-width:none}
 .blog .art>.dt,.blog .art>h1,.blog .full>*{max-width:var(--col);margin-left:auto;margin-right:auto}
 .blog .full>.gal{position:relative;max-width:none;margin:1.4em calc(-1*var(--pr)) 0 calc(-1*var(--pl))}
@@ -195,12 +195,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 @media(max-width:899px){
 body{background:var(--light)}
 .sp{display:block}
-.pn{position:relative;height:auto;min-height:0;padding:8px clamp(16px,4vw,40px) 16px}
-.sh,.read .sh,.about .sh,.blogHome .sh{min-height:0;padding:26px clamp(16px,4vw,40px) 60px}
-.blog .sh{--pl:clamp(16px,4vw,40px);--pr:var(--pl)}
-.hv{gap:0 18px}
+.pn{position:relative;height:auto;min-height:0;padding:var(--an-y) var(--an-x) 16px}
+.sh,.read .sh,.about .sh,.blogHome .sh{min-height:0;padding:26px var(--an-x) 60px}
+.blog .sh{--pl:var(--an-x);--pr:var(--pl)}
+.hv{gap:0 18px;order:3;flex-basis:100%}
 .l1{display:none}
-.l2{display:flex;flex-basis:100%}
+.l2{display:flex}
 .fl{flex:none;height:300px;margin-top:4px}
 .gd{padding-top:8px}
 .ov,.ms{display:none}
@@ -210,13 +210,13 @@ body{background:var(--light)}
 .art h1{font-size:calc(var(--fs)*1.6)}
 .about article .ld{font-size:calc(var(--fs)*1.3)}
 .read .pn{display:none}
-.read .sh{padding-top:8px}
+.read .sh{padding-top:var(--an-y)}
 .read .bk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .bk a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .bk .ps{color:var(--soft-light)}
-.read .l1{display:flex;margin-bottom:6px}
-.read .nav,.blogHome .nav{position:sticky;top:auto;bottom:0;order:9;margin:28px calc(-1*clamp(16px,4vw,40px)) 0;padding:4px clamp(16px,4vw,40px) 8px;border-top:1px solid var(--line);max-width:none}
-.read .nav .ps,.blogHome .nav .ps{display:none}
+.read:not(.blog) .bk{margin-bottom:10px}
+.read .nav,.blogHome .nav{position:sticky;top:auto;bottom:0;order:9;margin:28px calc(-1*var(--an-x)) 0;padding:4px var(--an-x) 8px;border-top:1px solid var(--line);max-width:none}
+.blog .nav .ps{display:none}
 .read .sh,.blogHome .sh{display:flex;flex-direction:column;padding-bottom:0}
 .read .sh{min-height:100svh}
 .blogHome.list .sh{display:block;padding-bottom:40px}
@@ -226,7 +226,7 @@ body{background:var(--light)}
 .blogHome .pn .trl{display:flex;justify-content:flex-start;margin-bottom:0;font-size:15.5px}
 .blogHome .pn .trl span{color:var(--soft-dark)}
 .blogHome .fnd{margin-top:2px}
-.blogHome .fl{height:clamp(270px,100svh - 440px,560px);margin-top:12px}
+.blogHome .fl{height:clamp(270px,100svh - 484px,560px);margin-top:12px}
 .blogHome .gd,.blogHome .sh>.trl{display:none}
 .blogHome .sh{padding-top:14px}
 .blog .nav .up{display:inline-flex}
@@ -234,10 +234,10 @@ body{background:var(--light)}
 .blogHome.list .fl{display:none}
 .blogHome.list .pn{padding-bottom:14px}
 .about .pn{position:relative;padding:0}
-.about .hd{padding:8px clamp(16px,4vw,40px) 0}
-.mx{margin:0;padding:14px clamp(16px,4vw,40px) 34px}
+.about .hd{padding:var(--an-y) var(--an-x) 0}
+.mx{margin:0;padding:14px var(--an-x) 34px}
 .mx img{width:100%;max-width:460px}
-.about .sh{padding:30px clamp(16px,4vw,40px) 48px}
+.about .sh{padding:30px var(--an-x) 48px}
 }
 
 @media(max-width:380px){.trl,.sh .trl,.blogHome .pn .trl{gap:0 7px;font-size:14px}.nav{font-size:14.5px}.nav a{gap:7px}}
