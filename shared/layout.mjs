@@ -28,11 +28,14 @@ export function header({ L, root, cur, langs = '', keys = false }) {
   return `<header class="hd">${social()}<nav class="hv" aria-label="${W.menu[L]}">${a('projects', HOME[L], 'projects')}${a('blog', 'blog', 'blog')}${a('about', ABOUT[L], 'about')}</nav>${langs}</header>`;
 }
 // языки справа в верхней строке листа. Порядок один на весь сайт: EN, LV, RU
-const ORDER = ['en', 'lv', 'ru'];
+export const ORDER = ['en', 'lv', 'ru'];
 const langs = (L, root, paths) => `<div class="lang" role="group" aria-label="${W.langs[L]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<a href="${go(root, paths[i])}" lang="${l}" hreflang="${l}"${i === L ? ' aria-current="true"' : ''}><span>${l.toUpperCase()}</span></a>`; }).join('')}</div>`;
 export const langbar = ({ L, root, paths, cls }) => `<div class="row ${cls}">${langs(L, root, paths)}</div>`;
 // то же на своих страницах проектов: слева возврат, справа языки. Место задаёт shared/anchor.css, up это первая страница проекта, если мы внутри него
-export const anchor = ({ L, root, paths, up }) => `<div class="anchor"><div class="out"><a class="back" href="${go(root, HOME[L])}"><i aria-hidden="true">←</i>deviniska.com</a>${up ? `<a class="up" href="${go(root, up.path)}">${esc(up.name)}</a>` : ''}</div>${paths.every(Boolean) ? langs(L, root, paths) : ''}</div>`;
+const back = (L, root) => `<a class="back" href="${go(root, HOME[L])}"><i aria-hidden="true">←</i>deviniska.com</a>`;
+// в самом низу страницы проекта возврат стоит ещё раз
+export const low = ({ L, root }) => `<div class="anchor low"><div class="out">${back(L, root)}</div></div>`;
+export const anchor = ({ L, root, paths, up }) => `<div class="anchor"><div class="out">${back(L, root)}${up ? `<a class="up" href="${go(root, up.path)}">${esc(up.name)}</a>` : ''}</div>${paths.every(Boolean) ? langs(L, root, paths) : ''}</div>`;
 
 // счётчик посещений: адрес стоит в data/settings.json, пока его нет, на странице ничего не появляется
 export const counter = (site, root, slug, paths = []) => site.counter ? `<script src="${root}shared/count.js${version.q}" data-to="${esc(site.counter)}"${slug ? ` data-slug="${slug}" data-pages="${paths.map((p) => go(root, p)).join(' ')}"` : ''} defer></script>\n` : '';

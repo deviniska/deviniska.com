@@ -35,7 +35,7 @@ ${panel(P, L, p.slug)}
 <main class="sh">
 <div class="bk"><a href="${go(root, HOME[L])}">${LEFT}<span>${W.allProjects[L]}</span></a>${langs('l2')}</div>
 ${langs('l1')}
-<nav class="bar nav">${nav(prev, W.prev[L], LEFT, '')}<span class="ps">${i + 1} ${W.of[L]} ${P.length}</span>${nav(next, W.next[L], '', RIGHT)}</nav>
+<nav class="bar nav">${nav(prev, W.prev[L], LEFT, '')}<span class="mid"><a class="up" href="${go(root, HOME[L])}">${W.allProjects[L]}</a><span class="ps">${i + 1} ${W.of[L]} ${P.length}</span></span>${nav(next, W.next[L], '', RIGHT)}</nav>
 ${body}
 ${social(' end')}
 </main>

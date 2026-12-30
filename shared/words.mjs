@@ -46,7 +46,7 @@ export const BLOG = {
   act: ['Нажмите на круг, чтобы прочитать запись, или на год, чтобы увидеть все его записи.', 'Noklikšķiniet uz apļa, lai lasītu ierakstu, vai uz gada, lai redzētu visus tā ierakstus.', 'Click a circle to read the post, or a year to see all its posts.'],
   map: ['Все записи блога: строка это год, круг это запись', 'Visi bloga ieraksti: rinda ir gads, aplis ir ieraksts', 'All posts: a row is a year, a circle is a post'],
   original: ['Оригинал', 'Oriģināls', 'Original'],
-  machine: ['Машинный перевод:', 'Mašīntulkojums:', 'Machine translation:'],
+  machine: ['Машинный перевод', 'Mašīntulkojums', 'Machine translation'],
   all: ['Все записи', 'Visi ieraksti', 'All posts'],
   backFound: ['К найденному', 'Uz atrasto', 'Back to results'],
   found: ['Найдено:', 'Atrasts:', 'Found:'],

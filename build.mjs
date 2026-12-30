@@ -4,7 +4,7 @@ import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsS
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { W, LANGS } from './shared/words.mjs';
-import { anchor, rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links, plain, paragraphs } from './shared/layout.mjs';
+import { anchor, low, rootOf, go, HOME, ABOUT, esc, header, text, version, counter, analytics, links, plain, paragraphs } from './shared/layout.mjs';
 import { home } from './home/home.mjs';
 import { project } from './project/page.mjs';
 import { about } from './about/about.mjs';
@@ -51,7 +51,7 @@ function own(p, i, L, file = 'index', at = p.path) {
   const l = LANGS[L], f = `projects/${p.slug}/${file}.html`, root = rootOf(at[L]), words = `projects/${p.slug}/data/${l}.json`, D = existsSync(words) ? json(words) : null;
   const V = { lang: l, root, v: version.q, here: `${root}projects/${p.slug}/`, home: go(root, HOME[L]), site: site.url, title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), header: header({ L, root, cur: 'projects' }), anchor: anchor({ L, root, paths: at, up: file !== 'index' && at.every(Boolean) && { path: p.path[L], name: p.name[L] } }), text: text(p.text?.[l]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', json: JSON.stringify(D).replace(/</g, '\\u003c'),
     alternate: links(site, at[L], at.filter(Boolean).length > 1 ? at : []), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
-  const F = { to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '',
+  const F = { anchor: (k) => k === 'low' ? low({ L, root }) : undefined, to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '',
     // {{par:0}} абзацы текста из таблицы, какие вместе, записано в data/<язык>.json, поле pars. {{pic:имя}} фотография из photos/, подпись из поля photos. {{pic:имя:now}} грузится сразу, для первого экрана
     par: (k) => paragraphs((D?.pars?.[k] || [k]).map((n) => (p.text?.[l]?.text || '').split(/\n\s*\n/)[n] || '').join('\n\n')),
     // {{cult:0}} наклейка и история из data/<язык>.json, поле cultures

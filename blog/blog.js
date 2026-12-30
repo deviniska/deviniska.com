@@ -5,8 +5,10 @@
   const get = (k) => { try { return localStorage[k]; } catch (e) { return ''; } }, put = (k, v) => { try { localStorage[k] = v; } catch (e) {} };
   $$('a[href],link[rel=icon]').forEach((a) => { a.href = a.href; });
   const I = await (await fetch(ROOT + 'blog/index.json' + document.body.dataset.v)).json(), N = I.length, byPath = new Map(I.map((p, i) => [p[0], i]));
-  let tr = +get('blogTr') || 0, texts = null, index = null, cur = +$('.art').dataset.i, q = '', y = 0, tag = '', listing = false, M = null, shown = 60, job = 0;
-  const site = { lv: 1, en: 2 }[get('lang')] || 0, L = () => tr || site, T = (k) => W[k][L()];
+  let texts = null, index = null, cur = +$('.art').dataset.i, q = '', y = 0, tag = '', listing = false, M = null, shown = 60, job = 0;
+  // язык один на весь сайт: его запоминают страницы проектов и переключатель здесь. 0 это оригинал, 1 и 2 машинный перевод
+  let tr = { lv: 1, en: 2 }[get('lang')] || 0;
+  const L = () => tr, T = (k) => W[k][L()];
   const MON = [['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
   const day = (iso, l = L()) => { const [a, m, d] = iso.split('-').map(Number); return l === 1 ? `${a}. gada ${d}. ${MON[1][m - 1]}` : `${d} ${MON[l][m - 1]} ${a}`; };
   const name = (i) => I[i][2] || T('untitled');
@@ -61,7 +63,7 @@
     h.textContent = t ? t.dataset.title || T('untitled') : I[cur][2] ? a.orig.h : T('untitled'); body.innerHTML = t ? t.innerHTML : a.orig.b;
     a.lang = t ? ['', 'lv', 'en'][tr] : 'ru'; $('time', a).textContent = day(I[cur][1]); nt.hidden = !tr; nt.textContent = tr ? T(t ? 'done' : 'none') : '';
     const m = list(), n = m ? m.indexOf(cur) : cur, len = m ? m.length : N;
-    $$('.ps').forEach((e) => { const s = `${n + 1} ${T('of')} ${len}`; e.textContent = ''; if (m && e.closest('.nav')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.dataset.do = 'list'; b.textContent = s + T('toList'); e.append(b); } else e.textContent = s; });
+    $$('.ps').forEach((e) => { const s = `${n + 1} ${T('of')} ${len}`; e.textContent = ''; if (m && e.closest('.nav')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.dataset.do = 'list'; const x = document.createElement('span'); x.className = 'tl'; x.textContent = T('toList'); b.append(s, x); e.append(b); } else e.textContent = s; });
     $$('[data-go]').forEach((e) => { const k = e.dataset.go === 'prev' ? -1 : 1, i = m ? m[n + k] : cur + k, ok = i >= 0 && i < N; if (e.tagName === 'BUTTON') e.disabled = !ok; else { e.classList.toggle('off', !ok); if (ok) e.href = url({ i }); else e.removeAttribute('href'); } });
     const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url(now()) : url({}); $('.up').textContent = T(m ? 'backFound' : 'all');
     document.title = `${listing || !byPath.has(here()) ? T('blog') : name(cur)} | ${T('me')}`;
@@ -89,7 +91,7 @@
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; const b = e.target.closest('[data-do],[data-go],[data-tr],.fd,.tag'); if (!b) return;
     if (b.dataset.go) { e.preventDefault(); if (!b.classList.contains('off')) step(b.dataset.go === 'prev' ? -1 : 1); }
-    else if (b.dataset.tr) { tr = +b.dataset.tr; put('blogTr', tr); if (listing) rows(); say(); }
+    else if (b.dataset.tr) { tr = +b.dataset.tr; put('lang', ['ru', 'lv', 'en'][tr]); if (listing) rows(); say(); }
     else if (b.classList.contains('fd')) { e.preventDefault(); open(+b.dataset.i); }
     else if (b.classList.contains('tag')) { e.preventDefault(); to(url({ t: b.dataset.tag })); }
     else if (b.dataset.do === 'clear') leave(); else if (b.dataset.do === 'list') to(url(now()));

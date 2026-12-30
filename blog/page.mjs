@@ -1,12 +1,13 @@
-import { BLOG, W, day } from '../shared/words.mjs';
-import { page, header, text, esc, paragraphs, plain, relink, rootOf, go, social } from '../shared/layout.mjs';
+import { BLOG, W, LANGS, day } from '../shared/words.mjs';
+import { page, header, text, esc, paragraphs, plain, relink, rootOf, go, social, ORDER } from '../shared/layout.mjs';
 import { LEFT, RIGHT } from '../project/page.mjs';
 import { img, player, box, size } from '../shared/pictures.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 // описания снимков для тех, кто слушает страницу: имя файла → что на снимке
 const ALT = existsSync('media/alt.json') ? JSON.parse(readFileSync('media/alt.json', 'utf8')) : {};
 const t = (k, cls = '') => `<span data-t="${k}"${cls && ` class="${cls}"`}>${BLOG[k][0]}</span>`;
-const switcher = '<div class="trl" role="group"><button type="button" data-tr="0" data-t="original" aria-pressed="true">' + BLOG.original[0] + '</button><span data-t="machine">' + BLOG.machine[0] + '</span><button type="button" data-tr="2" aria-pressed="false">English</button><button type="button" data-tr="1" aria-pressed="false">Latviski</button></div>';
+// языки стоят там же, где на всём сайте: RU это оригинал, EN и LV машинный перевод, о нём сказано над текстом
+const switcher = (cls) => `<div class="row ${cls}"><div class="lang" role="group" aria-label="${W.langs[0]}">${ORDER.map((l) => { const i = LANGS.indexOf(l); return `<button type="button" data-tr="${i}" lang="${l}" title="${BLOG[i ? 'machine' : 'original'][i]}" aria-pressed="${!i}"><span>${l.toUpperCase()}</span></button>`; }).join('')}</div></div>`;
 
 // В старых записях строки оборваны посреди предложения: склеиваю, абзацы оставляю
 export function tidy(s) {
@@ -51,16 +52,15 @@ export function post(B, i, site, home) {
   const nav = (q, k, a, b) => `<a data-go="${k}"${q ? ` href="${go(root, q.path)}"` : ' class="off"'}>${a}${t(k)}${b}</a>`;
   return page({ L: 0, root, site, at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'shared/strip.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
 <section class="pn">
-${header({ L: 0, root, cur: 'blog', keys: true })}
-${switcher}
+${header({ L: 0, root, cur: 'blog', keys: true, langs: switcher('l2') })}
 <form class="fnd" role="search" action="${root}blog/"><svg width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.7 12.7L18 18" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" name="q" autocomplete="off" aria-label="${BLOG.find[0]}" placeholder="${BLOG.find[0]}"><button type="button" class="und" data-do="clear" hidden>${t('clear')}</button></form>
 <div class="fl"></div>
 <div class="gd"><p>${t('act')}</p></div>
 </section>
 <main class="sh">
-<div class="bk"><a data-do="back" href="${root}blog/">${LEFT}${t('all')}</a><span class="ps">${pos}</span></div>
-${switcher}
-<nav class="bar nav">${nav(prev, 'prev', LEFT, '')}<span class="ps">${pos}</span><button type="button" class="up" data-do="up">${t('all')}</button>${nav(next, 'next', '', RIGHT)}</nav>
+<div class="bk"><a data-do="back" href="${root}blog/">${LEFT}${t('all')}</a>${switcher('l2')}</div>
+${switcher('l1')}
+<nav class="bar nav">${nav(prev, 'prev', LEFT, '')}<span class="mid"><button type="button" class="up" data-do="up">${t('all')}</button><span class="ps">${pos}</span></span>${nav(next, 'next', '', RIGHT)}</nav>
 <div class="bar found" aria-live="polite" hidden><span class="fc"></span><button type="button" class="und" data-do="clear">${t('reset')}</button></div>
 ${article(p, i, root)}
 <div class="ls" hidden></div>

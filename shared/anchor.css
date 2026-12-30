@@ -11,5 +11,7 @@ html{scrollbar-gutter:stable}
 .anchor .out a{white-space:nowrap}
 .anchor .back i{font-style:normal;margin-right:.35em}
 .anchor .up::before{content:"/";margin-right:.7em;opacity:.5}
+/* внизу страницы проекта тот же возврат ещё раз: на том же расстоянии от краёв, что и наверху */
+.anchor.low{padding-top:clamp(36px,5vw,72px);padding-bottom:var(--an-y)}
 .anchor .lang{display:flex;flex:none}
 .anchor .lang a{justify-content:center;width:44px}
