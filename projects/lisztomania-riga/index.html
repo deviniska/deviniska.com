@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | deviniska.com</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/lisztomania-riga/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<style>
+/* «С четырёх до восьми». Красный взят из письма думы: там подчёркнуто время съёмки. Эта же черта идёт дальше по странице, пока время не вышло.
+   Слева от черты кадры ролика, справа то, что было вокруг: фотографии и слова 2010 года. Черта это разделительная полоса моста */
+:root{--night:#0b0e15;--ink:#f2efe9;--dim:#bcbec5;--red:#ea0606;--day:#e9edf0;--dark:#14181d;--g:clamp(36px,5.6vw,84px);--ask-bg:#f2efe9;--ask-ink:#0b0e15}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.6 Onest,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2{font-weight:500;text-wrap:balance}
+p,blockquote{text-wrap:pretty}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:15px}
+.top a,.end a{display:inline-flex;align-items:center;min-height:44px}
+.top>a{text-decoration:none;color:var(--dim)}.top>a:hover,.lang a:hover{color:var(--ink)}
+.lang{display:flex;gap:6px}.lang a{justify-content:center;min-width:44px;text-decoration:none;color:var(--dim)}
+.lang span{padding:4px 3px;border-bottom:3px solid transparent}.lang a[aria-current]{color:var(--ink)}.lang a[aria-current] span{border-color:var(--red)}
+/* начало: название и ролик */
+.hero{padding-top:clamp(28px,4vw,52px)}
+.hero header{display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between;align-items:end;margin-bottom:clamp(22px,2.6vw,34px)}
+h1{font-size:clamp(42px,6.6vw,92px);line-height:1;letter-spacing:-.025em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45}.lead small{display:block;font-size:16px;color:var(--dim)}
+.yt{position:relative;display:block;aspect-ratio:16/9;background:#000}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.yt i{position:absolute;left:50%;top:50%;width:clamp(64px,8vw,104px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#f2efe9;transition:transform .25s}
+.yt i::after{content:"";position:absolute;inset:31% 27% 31% 38%;background:#0b0e15;clip-path:polygon(0 0,100% 50%,0 100%)}
+.yt:hover i{transform:translate(-50%,-50%) scale(1.06)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--g)*2);padding-top:clamp(72px,9vw,130px)}
+.how p{font-size:clamp(18px,1.55vw,20px)}
+.src{display:inline-block;margin-top:12px;font-size:15px;color:var(--dim);text-decoration-color:currentColor;padding:4px 0}.src:hover{color:inherit}
+/* часы */
+#hours{position:relative;padding-top:clamp(90px,11vw,160px)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--g)*2);align-items:center}
+.r+.r{margin-top:clamp(72px,8vw,120px)}
+.r>.b{grid-column:2}
+.ph{display:block;aspect-ratio:var(--r);cursor:zoom-in}.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.let{align-items:start}
+.let h2{font-size:clamp(27px,3vw,42px);line-height:1.12;letter-spacing:-.015em}
+.let blockquote{margin-top:18px}
+.let ul{list-style:none;margin-top:14px}.let li{padding:9px 0;border-top:1px solid #ffffff2b}.let .ok{margin-top:44px;font-weight:500}
+.let .ph{background:#fff}
+blockquote{font-size:clamp(20px,1.9vw,25px);line-height:1.42}
+blockquote.big{font-size:clamp(27px,3.1vw,42px);line-height:1.18;letter-spacing:-.012em;font-weight:500}
+.ph+blockquote,.ph+.src{margin-top:22px}.now2{margin-top:26px}
+.t{position:relative;text-align:center;padding:clamp(80px,9vw,140px) 0 clamp(56px,6vw,88px)}
+.t h2{font-size:clamp(54px,8vw,112px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.t p{margin-top:8px;color:var(--dim);font-size:17px}
+.t .in{display:inline-block;padding:14px 18px}
+#t8{padding-bottom:clamp(50px,5vw,72px)}
+.ax{position:absolute;left:calc(50% - 1.5px);width:3px;pointer-events:none;background:#ffffff24}
+.ax b{position:absolute;inset:0;background:var(--red);transform-origin:top;transform:scaleY(var(--k,1))}
+.ax.h{height:3px;width:auto}.ax.h b{transform-origin:left;transform:scaleX(var(--k,1))}
+/* после восьми: те же деления, но это уже годы */
+.last{display:block}.last img{display:block;width:100%;height:auto}
+#years{background:var(--day);color:var(--dark);--dim:#55606a}
+.ys{position:relative;list-style:none;margin:0;padding:clamp(64px,7vw,100px) 0 0}
+.ys li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--g)*2);align-items:baseline;padding-bottom:clamp(30px,3vw,42px)}
+.ys li>:first-child{text-align:right;font-weight:500}.ys small{display:block;font-size:16px;font-weight:400;color:var(--dim)}
+.ys::before{content:"";position:absolute;left:calc(50% - .5px);top:0;bottom:0;width:1px;background:#14181d59}
+.ys li::before{content:"";position:absolute;left:calc(50% - 8px);top:.8em;width:16px;height:1px;background:#14181d}
+.ys .no{height:26px;padding:0}.ys .no::before{top:0;width:8px;left:calc(50% - 4px);background:#14181d80}
+.now{text-align:center;font-size:clamp(54px,8vw,112px);line-height:1;letter-spacing:-.03em;font-weight:500;padding:14px 0 clamp(80px,9vw,130px)}
+.fin{max-width:760px;margin:0 auto;padding:clamp(30px,3.4vw,48px) 0 clamp(56px,6vw,88px);text-align:center}
+.fin .d{font-weight:500;margin-bottom:22px}.ys.on{padding-top:clamp(36px,4vw,56px)}
+.fin p{font-size:clamp(18px,1.6vw,21px)}.fin p+p{margin-top:.8em}
+.fin .big{font-size:clamp(34px,5.4vw,72px);line-height:1.06;letter-spacing:-.022em;font-weight:500;margin-top:.7em;text-wrap:balance}
+.cr{border-top:1px solid #14181d40;padding:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 36px;font-size:16px;line-height:1.45}
+.cr dt{color:var(--dim)}.cr dd{font-weight:500}
+.end{padding:44px 0 34px;font-size:16px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--night);color:var(--ink);overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog figure{display:contents}dialog img{width:100%;height:100%;object-fit:contain;padding:16px 16px 0}
+dialog div{display:grid;grid-template-columns:1fr auto auto 1fr;gap:6px;padding:8px 16px 14px}dialog button:first-child{grid-column:2}dialog button:last-child{justify-self:end}
+dialog button{all:unset;box-sizing:border-box;min-width:48px;min-height:48px;display:grid;place-items:center;cursor:pointer;font-size:26px;line-height:1}
+dialog button:focus-visible{outline:2px solid var(--ink)}
+/* телефон: одна колонка, черта идёт по правому краю */
+@media(max-width:799px){body{font-size:17px}
+.how,.r{display:block}.how p+p,.how div+div{margin-top:1em}
+#hours,.ys{padding-right:30px}.r>*+*{margin-top:22px}.r+.r{margin-top:64px}.let>div+div{margin-top:44px}
+.ax{left:auto;right:4px}.t{text-align:right;padding:72px 0 44px}.t .in{padding:10px 0}.t4{display:none}
+.t h2{font-size:64px}
+.ys::before{left:auto;right:5px}.ys li{display:block}.ys li>span{display:block}.ys li>:first-child{text-align:left}.ys li::before{left:auto;right:-32px}.ys .no::before{left:auto;right:-28px}.now{text-align:right;font-size:64px}
+.fin{text-align:left}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w top"><a href="{{home}}">←&nbsp;deviniska.com</a><nav class="lang" aria-label="{{say:langs}}"><a href="{{to:index:en}}" lang="en" hreflang="en"{{here:en}}><span>EN</span></a><a href="{{to:index:lv}}" lang="lv" hreflang="lv"{{here:lv}}><span>LV</span></a><a href="{{to:index:ru}}" lang="ru" hreflang="ru"{{here:ru}}><span>RU</span></a></nav></div>
+<main>
+<section class="w hero">
+<header><h1>{{title}}</h1><p class="lead">{{say:lead}}<small>{{say:kind}}</small></p></header>
+<a class="yt" data-src="https://www.youtube-nocookie.com/embed/kmV3wUJ3rtg?autoplay=1" href="https://www.youtube.com/watch?v=kmV3wUJ3rtg" aria-label="{{say:play}}"><img src="{{here}}photos/kadr-vdvoem.jpg" alt="" fetchpriority="high"><i></i></a>
+<div class="how"><div><p>{{say:r1}} <a href="https://youtu.be/XtE-xnPKj28">{{say:r1l}}</a>{{say:r2}} <a href="https://youtu.be/U1ywFh2AZLg">{{say:r2l}}</a>{{say:r3}}</p></div><div><p>{{say:r4}}</p><a class="src" href="{{root}}lisztomania-riga-brat-pack-mashup-video/">05.10.2010</a></div></div>
+</section>
+
+<section><div class="w"><div id="hours">
+<div class="r let"><div id="letter">{{pic:pismo}}</div><div><h2 lang="en">To whom it may concern</h2><blockquote>{{say:let}}</blockquote><a class="src" href="{{root}}blog/2010-08-03-to-whom-it-may-concern/">03.08.2010</a>
+<p class="ok">{{say:ok}}</p><ul><li>{{say:l1}}</li><li>{{say:l2}}</li><li>{{say:l3}}</li><li>{{say:l4}}</li><li>{{say:l5}}</li><li>{{say:l6}}</li><li>{{say:l7}}</li></ul></div></div>
+
+<div class="t" data-bg="#0b0e15"><div class="in"><h2>04:00</h2><p class="t4">{{say:t4}}</p></div></div>
+<div class="r">{{pic:kadr-staryy-gorod}}<div><blockquote>{{say:q1}}</blockquote><a class="src" href="{{root}}blog/2010-08-09-spasibo/">09.08.2010</a></div></div>
+<div class="r">{{pic:kadr-rassvet}}<blockquote>{{say:q2}}</blockquote></div>
+
+<div class="t" data-bg="#1f1a25"><div class="in"><h2>05:32</h2><p>{{say:t5}}</p></div></div>
+<div class="r">{{pic:kadr-voshod}}{{pic:foto-kapyushon}}</div>
+<div class="r">{{pic:kadr-krysha}}{{pic:foto-krysha}}</div>
+<div class="r"><blockquote class="big b">{{say:q3}}</blockquote></div>
+
+<div class="t" data-bg="#2d2529"><div class="in"><h2>06:00</h2><p>{{say:t6}}</p></div></div>
+<div class="r">{{pic:kadr-lupo}}<blockquote>{{say:q4}}</blockquote></div>
+<div class="r">{{pic:kadr-polosa}}{{pic:foto-polosa}}</div>
+<div class="r">{{pic:kadr-vanty}}<blockquote class="big">{{say:q5}}</blockquote></div>
+<div class="r">{{pic:kadr-troe}}{{pic:foto-troe}}</div>
+<div class="r">{{pic:kadr-lestnitsa}}<blockquote>{{say:q8}}</blockquote></div>
+<div class="r"><blockquote class="big">{{say:q6}}</blockquote><div>{{pic:foto-politsiya}}<blockquote>{{say:q7}}</blockquote><a class="src" href="{{root}}lisztomania-riga-brat-pack-mashup-video-shoot/">11.08.2010</a><blockquote class="now2">{{say:q9}}</blockquote><p class="src">2026</p></div></div>
+
+<div class="t" id="t8" data-bg="#3c434c"><div class="in"><h2>08:00</h2><p>{{say:t8}}</p></div></div>
+</div></div></section>
+<div class="last">{{pic:kadr-doroga}}</div>
+
+<section id="years"><div class="w">
+<ul class="ys">
+<li><span>08.10.2010</span><span>{{say:y1}}</span></li>
+<li><span>09.10.2010</span><span><a href="https://www.youtube.com/watch?v=kmV3wUJ3rtg">{{say:y2}}</a></span></li>
+</ul>
+<div class="fin"><p class="d"><a href="{{root}}pafosnyy-post-pro-listomaniyu/">11.10.2010</a></p><p>{{say:f1}}</p><p>{{say:f2}}</p><p class="big">{{say:f3}}</p></div>
+<ul class="ys on">
+<li><span>21.10.2010<small>Proper Scale</small></span><span><a href="https://properscale.blogspot.com/2010/10/brat-pack-urbanism.html">{{say:y3}}</a></span></li>
+<li><span>2011<small>{{say:p4}}</small></span><span><a href="https://www.unibh.br/wp-content/uploads/2022/06/Autora-Edson-Andrade-Silva-Orientadora-Prof.-Dr.-Gelson-Santana-Penha-Titulo-PLAY-IT-AGAIN-SAM-a-cultura-em-fluxo-do-Remix-no-video-online_compressed.pdf#page=127">{{say:y4}}</a></span></li>
+<li><span>18.02.2012<small>Know Your Meme</small></span><span><a href="https://knowyourmeme.com/videos/32049-lisztomania-brat-pack-mashups">{{say:y5}}</a></span></li>
+<li><span>04.03.2012<small>{{say:p6}}</small></span><span><a href="https://www.caldesdemontbui.cat/actualitat/noticies/caldes-se-suma-als-pobles-del-mon-que-tenen-la-seva-lizstomania.html">{{say:y6}}</a></span></li>
+<li><span>21.06.2012<small>El Apurón</small></span><span><a href="https://elapuron.com/blogs/caleidoscopio/1181/el-verano-de-tu-vida/">{{say:y7}}</a></span></li>
+
+</ul>
+<p class="now" id="now">2026</p>
+<dl class="cr" lang="en" aria-label="{{say:cred}}"><div><dt>music by</dt><dd>phoenix</dd></div><div><dt>idea</dt><dd>coyccoyc</dd></div><div><dt>director</dt><dd>deviniska</dd></div><div><dt>camera</dt><dd>deviniska and artur</dd></div><div><dt>edit</dt><dd>deviniska</dd></div><div><dt>thanks to</dt><dd>nadya, perec, shelldan, vlad, veronika, vera, margo, alexey, aljona</dd></div><div><dt>photos</dt><dd>hoodoba</dd></div><div><dt>a tribute to a tribute</dt><dd>of avoidantconsumer's brat pack mashup</dd></div></dl>
+<footer class="end"><a href="{{home}}">{{say:all}}</a></footer>
+</div></section>
+</main>
+<dialog id="big"><figure><img alt=""><div><button type="button" data-d="-1" aria-label="{{say:prev}}">‹</button><button type="button" data-d="1" aria-label="{{say:next}}">›</button><button type="button" data-d="0" aria-label="{{say:close}}">×</button></div></figure></dialog>
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>{
+// черта: начинается там, где кончается красное подчёркивание в письме, и идёт до восьми утра. Между часами она прерывается
+const H=document.getElementById('hours'),L=document.querySelector('#letter .ph'),T=[...H.querySelectorAll('.t')],S=[];
+const END=.8734,UND=.5613; // конец подчёркивания в письме: доля ширины и высоты листа
+const add=c=>{const d=document.createElement('div');d.className='ax '+c;d.setAttribute('aria-hidden','true');d.append(document.createElement('b'));H.append(d);S.push(d);return d};
+const first=add('h');T.forEach(()=>add(''));add('');
+const place=()=>{
+const h=H.getBoundingClientRect(),l=L.getBoundingClientRect(),y0=l.top-h.top+l.height*UND,phone=matchMedia('(max-width:799px)').matches,x=phone?h.width-5.5:h.width/2,x0=l.left-h.left+l.width*END;
+first.style.cssText=`left:${x0}px;right:auto;width:${x+1.5-x0}px;top:${y0-1.5}px`;first.at=y0;
+let from=y0-1.5;T.forEach((t,i)=>{const b=t.querySelector('.in').getBoundingClientRect(),d=S[i+1],to=b.top-h.top;d.style.top=from+'px';d.style.height=Math.max(0,to-from)+'px';d.at=from;d.len=to-from;from=b.bottom-h.top});
+const e=S.at(-1);e.style.top=from+'px';e.style.height=Math.max(0,h.height-from)+'px';e.at=from;e.len=h.height-from;
+// свет: от ночи до утра, цвета стоят у часов
+const top=H.closest('section'),s=top.getBoundingClientRect();top.style.background=`linear-gradient(${T.map(t=>`${t.dataset.bg} ${Math.round(t.getBoundingClientRect().top-s.top+t.offsetHeight/2)}px`).join(',')})`;
+draw()};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const draw=()=>{const y=still?1e9:innerHeight*.62-H.getBoundingClientRect().top;first.style.setProperty('--k',Math.min(1,Math.max(0,(y-first.at+60)/60)));for(const d of S.slice(1))d.style.setProperty('--k',d.len>0?Math.min(1,Math.max(0,(y-d.at)/d.len)):0)};
+let q=0;addEventListener('scroll',()=>{q||=requestAnimationFrame(()=>{q=0;draw()})},{passive:true});
+new ResizeObserver(place).observe(H);place();document.fonts?.ready.then(place);
+// после 2012 года записей нет, остаются деления: по одному на каждый год до нынешнего. Каждый январь их становится на одно больше
+const now=new Date().getFullYear(),ys=document.querySelector('.ys.on');document.getElementById('now').textContent=now;
+for(let y=2013;y<=now;y++){const l=document.createElement('li');l.className='no';l.setAttribute('aria-hidden','true');ys.append(l)}
+// крупный просмотр: снимок целиком, без подписи
+const all=[...document.querySelectorAll('.ph')],big=document.getElementById('big'),pic=big.querySelector('img');let at=0;
+const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');pic.src=all[at].href;pic.alt=m.alt};
+all.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(i);big.showModal()}));
+big.addEventListener('click',e=>{const b=e.target.closest('button');if(b)+b.dataset.d?show(at+ +b.dataset.d):big.close();else if(e.target===pic)big.close()});
+big.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+big.addEventListener('close',()=>{pic.removeAttribute('src');all[at].scrollIntoView({block:'nearest'});all[at].focus({preventScroll:true})});
+}</script>
+</body>
+</html>

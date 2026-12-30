@@ -558,5 +558,33 @@
    "lv/metamodernism",
    "metamodernism"
   ]
+ },
+ {
+  "n": 21,
+  "slug": "lisztomania-riga",
+  "show": true,
+  "name": [
+   "Lisztomania Riga",
+   "Lisztomania Riga",
+   "Lisztomania Riga"
+  ],
+  "genre": [
+   "Музыкальное видео",
+   "Mūzikas video",
+   "Music video"
+  ],
+  "start": "2010-08",
+  "end": "2010-10",
+  "mine": null,
+  "about": [
+   "Одно утро на Вантовом мосту. Рижская версия танца, который снимали по всему миру: с четырёх до восьми, пока город не возражал.",
+   "Viens rīts uz Vanšu tilta. Rīgas versija dejai, ko filmēja visā pasaulē: no četriem līdz astoņiem, kamēr pilsēta neiebilda.",
+   "One morning on Vanšu Bridge. Riga’s version of a dance filmed all over the world: from four to eight, while the city had no objections."
+  ],
+  "path": [
+   "ru/lisztomania-riga",
+   "lv/lisztomania-riga",
+   "lisztomania-riga"
+  ]
  }
 ]
