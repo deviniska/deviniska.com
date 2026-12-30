@@ -53,7 +53,9 @@
   "a1": "Now I’ll do everything I can to bring you all together again in a month – to watch the video we shot.",
   "a2": "Last night I finished a third of the video – one minute. The rest, I feel, I’ll knock out today or tomorrow. This may be the best thing I’ve ever done.",
   "tz": "Teaser, 21 seconds",
-  "playt": "Watch the teaser, 21 seconds"
+  "playt": "Watch the teaser, 21 seconds",
+  "bts": "How it was shot, 5 minutes 44 seconds",
+  "playb": "Watch the behind-the-scenes film, 5 minutes 44 seconds"
  },
  "photos": {
   "pismo": "Letter in Latvian from the executive director of Riga: the city has no objections to filming on Vanšu Bridge on 7 August 2010 from 04:00 to 08:00. The time is underlined in red.",
@@ -72,6 +74,9 @@
   "foto-krysha": "Photograph: a girl dancing on the roof of a car while two people film her",
   "foto-troe": "Photograph: three girls dancing at the top of the stairs",
   "foto-polosa": "Photograph: a girl dancing on the median strip of the bridge",
-  "foto-politsiya": "Photograph: a police van on the bridge, an officer talking to the film crew"
+  "foto-politsiya": "Photograph: a police van on the bridge, an officer talking to the film crew",
+  "syomka-voshod": "From the shoot: the whole group walks along the bridge towards the camera as the sun rises over the city",
+  "syomka-artur": "From the shoot: Artur with a video camera against the sky",
+  "syomka-politsiya": "From the shoot: three girls laughing beside the police van"
  }
 }

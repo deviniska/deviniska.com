@@ -53,7 +53,9 @@
   "a1": "Tagad es darīšu visu, kas no manis atkarīgs, lai pēc mēneša jūs atkal sapulcinātu – kopā noskatīties uzfilmēto video.",
   "a2": "Šonakt es uztaisīju trešdaļu video – vienu minūti. Pārējo, jūtu, pabeigšu šodien vai rīt. Tas, iespējams, ir labākais, ko jebkad esmu darījis.",
   "tz": "Tīzeris, 21 sekunde",
-  "playt": "Skatīties tīzeri, 21 sekunde"
+  "playt": "Skatīties tīzeri, 21 sekunde",
+  "bts": "Kā to filmēja, 5 minūtes 44 sekundes",
+  "playb": "Skatīties filmu par filmēšanu, 5 minūtes 44 sekundes"
  },
  "photos": {
   "pismo": "Rīgas pilsētas izpilddirektora vēstule: pašvaldība neiebilst filmēšanai uz Vanšu tilta 2010. gada 7. augustā no 04.00 līdz 08.00. Laiks pasvītrots ar sarkanu.",
@@ -72,6 +74,9 @@
   "foto-krysha": "Fotogrāfija: meitene dejo uz mašīnas jumta, divi viņu filmē",
   "foto-troe": "Fotogrāfija: trīs meitenes dejo kāpņu augšā",
   "foto-polosa": "Fotogrāfija: meitene dejo uz tilta sadalošās joslas",
-  "foto-politsiya": "Fotogrāfija: policijas busiņš uz tilta, policists runā ar filmēšanas grupu"
+  "foto-politsiya": "Fotogrāfija: policijas busiņš uz tilta, policists runā ar filmēšanas grupu",
+  "syomka-voshod": "Kadrs no filmēšanas: visa kompānija nāk pa tiltu pretī kamerai, virs pilsētas lec saule",
+  "syomka-artur": "Kadrs no filmēšanas: Artūrs ar videokameru pret debesīm",
+  "syomka-politsiya": "Kadrs no filmēšanas: pie policijas busiņa smejas trīs meitenes"
  }
 }

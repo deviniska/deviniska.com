@@ -47,7 +47,6 @@ h1{font-size:clamp(42px,6.6vw,92px);line-height:1;letter-spacing:-.025em}
 #hours{position:relative;padding-top:clamp(90px,11vw,160px)}
 .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--g)*2);align-items:center}
 .r+.r{margin-top:clamp(72px,8vw,120px)}
-.r>.b{grid-column:2}
 .ph{display:block;aspect-ratio:var(--r);cursor:zoom-in}.ph img{display:block;width:100%;height:100%;object-fit:cover}
 .let{align-items:start}
 .let h2{font-size:clamp(27px,3vw,42px);line-height:1.12;letter-spacing:-.015em}
@@ -56,7 +55,7 @@ h1{font-size:clamp(42px,6.6vw,92px);line-height:1;letter-spacing:-.025em}
 .let .ph{background:#fff}
 blockquote{font-size:clamp(20px,1.9vw,25px);line-height:1.42}
 blockquote.big{font-size:clamp(27px,3.1vw,42px);line-height:1.18;letter-spacing:-.012em;font-weight:500}
-.ph+blockquote,.ph+.src{margin-top:22px}.now2{margin-top:26px}
+.ph+blockquote,.ph+.src{margin-top:22px}
 .t{position:relative;text-align:center;padding:clamp(80px,9vw,140px) 0 clamp(56px,6vw,88px)}
 .t h2{font-size:clamp(54px,8vw,112px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .t p{margin-top:8px;color:var(--dim);font-size:17px}
@@ -115,12 +114,12 @@ dialog button:focus-visible{outline:2px solid var(--ink)}
 
 <div class="t" data-bg="#0b0e15"><div class="in"><h2>04:00</h2><p class="t4">{{say:t4}}</p></div></div>
 <div class="r">{{pic:kadr-staryy-gorod}}<div><blockquote>{{say:q1}}</blockquote><a class="src" href="{{root}}blog/2010-08-09-spasibo/">09.08.2010</a></div></div>
-<div class="r">{{pic:kadr-rassvet}}<blockquote>{{say:q2}}</blockquote></div>
+<div class="r">{{pic:kadr-rassvet}}<div>{{pic:syomka-artur}}<blockquote>{{say:q2}}</blockquote></div></div>
 
 <div class="t" data-bg="#1f1a25"><div class="in"><h2>05:32</h2><p>{{say:t5}}</p></div></div>
-<div class="r">{{pic:kadr-voshod}}{{pic:foto-kapyushon}}</div>
+<div class="r">{{pic:kadr-voshod}}{{pic:syomka-voshod}}</div>
 <div class="r">{{pic:kadr-krysha}}{{pic:foto-krysha}}</div>
-<div class="r"><blockquote class="big b">{{say:q3}}</blockquote></div>
+<div class="r"><blockquote class="big">{{say:q3}}</blockquote>{{pic:foto-kapyushon}}</div>
 
 <div class="t" data-bg="#2d2529"><div class="in"><h2>06:00</h2><p>{{say:t6}}</p></div></div>
 <div class="r">{{pic:kadr-lupo}}<blockquote>{{say:q4}}</blockquote></div>
@@ -128,7 +127,8 @@ dialog button:focus-visible{outline:2px solid var(--ink)}
 <div class="r">{{pic:kadr-vanty}}<blockquote class="big">{{say:q5}}</blockquote></div>
 <div class="r">{{pic:kadr-troe}}{{pic:foto-troe}}</div>
 <div class="r">{{pic:kadr-lestnitsa}}<blockquote>{{say:q8}}</blockquote></div>
-<div class="r"><blockquote class="big">{{say:q6}}</blockquote><div>{{pic:foto-politsiya}}<blockquote>{{say:q7}}</blockquote><a class="src" href="{{root}}lisztomania-riga-brat-pack-mashup-video-shoot/">11.08.2010</a><blockquote class="now2">{{say:q9}}</blockquote><p class="src">2026</p></div></div>
+<div class="r"><blockquote class="big">{{say:q6}}</blockquote><div>{{pic:foto-politsiya}}<blockquote>{{say:q7}}</blockquote><a class="src" href="{{root}}lisztomania-riga-brat-pack-mashup-video-shoot/">11.08.2010</a></div></div>
+<div class="r"><div><blockquote>{{say:q9}}</blockquote><p class="src">2026</p></div>{{pic:syomka-politsiya}}</div>
 
 <div class="t" id="t8" data-bg="#3c434c"><div class="in"><h2>08:00</h2><p>{{say:t8}}</p></div></div>
 </div></div></section>
@@ -145,6 +145,7 @@ dialog button:focus-visible{outline:2px solid var(--ink)}
 <li><span>09.10.2010</span><span><a href="https://www.youtube.com/watch?v=kmV3wUJ3rtg">{{say:y2}}</a></span></li>
 </ul>
 <div class="fin"><p class="d"><a href="{{root}}pafosnyy-post-pro-listomaniyu/">11.10.2010</a></p><p>{{say:f1}}</p><p>{{say:f2}}</p><p class="big">{{say:f3}}</p></div>
+<div class="tz bts"><p class="d"><a href="https://www.youtube.com/watch?v=5C34GwEv9P8">16.10.2010</a></p><a class="yt" data-src="https://www.youtube-nocookie.com/embed/5C34GwEv9P8?autoplay=1" href="https://www.youtube.com/watch?v=5C34GwEv9P8" aria-label="{{say:playb}}"><img src="{{here}}photos/film-o-semkah.jpg" alt="" loading="lazy"><i></i></a><p class="tn">{{say:bts}}</p></div>
 <ul class="ys on">
 <li><span>21.10.2010<small>Proper Scale</small></span><span><a href="https://properscale.blogspot.com/2010/10/brat-pack-urbanism.html">{{say:y3}}</a></span></li>
 <li><span>2011<small>{{say:p4}}</small></span><span><a href="https://www.unibh.br/wp-content/uploads/2022/06/Autora-Edson-Andrade-Silva-Orientadora-Prof.-Dr.-Gelson-Santana-Penha-Titulo-PLAY-IT-AGAIN-SAM-a-cultura-em-fluxo-do-Remix-no-video-online_compressed.pdf#page=127">{{say:y4}}</a></span></li>
