@@ -614,5 +614,33 @@
    "lv/karums",
    "karums"
   ]
+ },
+ {
+  "n": 23,
+  "slug": "elektrosula",
+  "show": true,
+  "name": [
+   "Elektrosula",
+   "Elektrosula",
+   "Elektrosula"
+  ],
+  "genre": [
+   "Видео в Instagram",
+   "Video Instagram",
+   "Instagram videos"
+  ],
+  "start": "2016-01",
+  "end": "now",
+  "mine": null,
+  "about": [
+   "Я выбрал любого рода световые дефекты, light glitch. С тех пор мир стал играть со мной в интересную игру.",
+   "Es izvēlējos visa veida gaismas defektus, light glitch. Kopš tā laika pasaule spēlē ar mani interesantu spēli.",
+   "I chose light defects of every kind, the light glitch. Since then the world has been playing an interesting game with me."
+  ],
+  "path": [
+   "ru/elektrosula",
+   "lv/elektrosula",
+   "elektrosula"
+  ]
  }
 ]
