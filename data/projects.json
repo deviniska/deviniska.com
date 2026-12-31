@@ -340,22 +340,22 @@
   "slug": "27",
   "show": true,
   "name": [
-   "27",
-   "27",
-   "27"
+   "Пьеса №27",
+   "Luga №27",
+   "Play No. 27"
   ],
   "genre": [
-   "Видеоспектакль",
-   "Videoizrāde",
-   "Video play"
+   "Видеоспектакль, спектакль",
+   "Videoizrāde, izrāde",
+   "Video play, stage play"
   ],
   "start": "2021-05",
-  "end": "2022-10",
+  "end": "2025",
   "mine": null,
   "about": [
-   "Театральная постановка, получившая неожиданное продолжение на экране, в ответ на ограничения публичных встреч во время пандемии Covid-19.",
-   "Teātra iestudējums, kas saņēma negaidītu turpinājumu digitālajā ekrānā, reaģējot uz pulcēšanās ierobežojumiem Covid-19 pandēmijas laikā.",
-   "A theatrical production that received an unexpected continuation on screen, in response to restrictions on public gatherings during the Covid-19 pandemic."
+   "Театральная постановка, получившая неожиданное продолжение на экране в ответ на ограничения пандемии. Через полтора года вышла и на сцену. Я играю Его.",
+   "Teātra iestudējums, kas, reaģējot uz pandēmijas ierobežojumiem, guva negaidītu turpinājumu ekrānā. Pēc pusotra gada nonāca arī uz skatuves. Es spēlēju Viņu.",
+   "A theatre production that found an unexpected continuation on screen in response to pandemic restrictions. A year and a half later it reached the stage too. I play Him."
   ],
   "path": [
    "ru/27",
