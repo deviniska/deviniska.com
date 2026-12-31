@@ -44,11 +44,12 @@ dt{color:var(--dim)}
 .chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);margin-top:clamp(48px,6vw,100px)}
 .meet{max-width:30em;margin-top:clamp(48px,6vw,100px)}
 
-/* Пустые комнаты. Полоса из десяти кадров фильма, --k номер кадра; без скрипта сразу последний */
+/* Пустые комнаты. Полоса кадров фильма, --n сколько их, --k номер кадра; без скрипта сразу последний */
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4vw}
 .room{position:relative;overflow:hidden;aspect-ratio:584/328;background:#000}
 .room span{position:absolute;inset:-1px}
-.room img{position:absolute;left:0;top:0;width:100%;height:1000%;max-width:none;transform:translateY(calc(var(--k,9)*-10%))}
+.room img{position:absolute;left:0;top:0;width:100%;height:calc(var(--n,10)*100%);max-width:none;transform:translateY(calc(var(--k,var(--n,10) - 1)*-100%/var(--n,10)))}
+.room[data-w=zhena2]{--n:16}
 .stage img{width:100%}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4.4vw,80px);align-items:end;margin-top:clamp(40px,5vw,90px)}
 .pair.flip{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
@@ -106,7 +107,7 @@ h1{font-size:min(11vw,84px)}h2 .d{display:block;margin:.5em 0 0}
 <div class="room" data-w="on"><span><img src="{{here}}photos/rooms/on.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
 <div class="room" data-w="drug"><span><img src="{{here}}photos/rooms/drug.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
 <div class="room" data-w="ona"><span><img src="{{here}}photos/rooms/ona.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
-<div class="room" data-w="zhena2"><span><img src="{{here}}photos/rooms/zhena2.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
+<div class="room" data-w="zhena2"><span><img src="{{here}}photos/rooms/zhena2.webp{{v}}" width="584" height="5248" loading="lazy" alt=""></span></div>
 <div class="room" data-w="muzh"><span><img src="{{here}}photos/rooms/muzh.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
 <div class="room" data-w="zhena"><span><img src="{{here}}photos/rooms/zhena.webp" width="584" height="3280" loading="lazy" alt=""></span></div>
 </div>
@@ -184,9 +185,9 @@ for(const p of go){
 if(t>=p.at)set(p.e,Math.min(9,2+Math.floor((t-p.at)/FRAME)));
 else if(t>=p.next&&t<p.at-500){set(p.e,p.k^=1);p.next=t+1200+Math.random()*1500}
 }
-if(t>=last+1500){set(her,9);clearInterval(id);seen.disconnect()}
-else if(t>=last)set(her,8);
-else if(t>=next){set(her,h=(h+1)%8);next=t+500+Math.random()*700}
+// Жена-2 не уходит: как в фильме на 14:21, сразу после его ухода она отдёргивает занавеску и смотрит в окно. Кадры: 0–4 сидит, 5–12 встаёт, 13–15 стоит у окна
+if(t>=last&&t<last+8*FRAME)set(her,5+Math.floor((t-last)/FRAME));
+else if(t>=next){h=(h+1)%(t<last?5:3);set(her,(t<last?0:13)+h);next=t+(t<last?700:1500)+Math.random()*900}
 };
 const seen=new IntersectionObserver(([x])=>{
 const on=x.intersectionRect.height>=.5*Math.min(x.boundingClientRect.height,innerHeight);
