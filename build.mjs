@@ -74,6 +74,13 @@ put('blog/index.json', JSON.stringify(posts.map((p) => [p.path, p.date, p.title,
 put('blog/texts.json', JSON.stringify(posts.map((p) => plain([p.text, ...(p.cap || [])].join('\n')))));
 put('blog/words.js', words());
 
+// адреса, которые уже напечатаны или разошлись по ссылкам, а страница переехала: data/moved.json, откуда и куда
+for (const [from, to] of Object.entries(json('data/moved.json'))) {
+  if (pages.has(from) || !pages.has(to)) throw new Error(`data/moved.json: /${from} → /${to}/, такого перехода не сделать`);
+  const u = `${rootOf(from.endsWith('.html') ? '' : from)}${to}/`;
+  put(from.endsWith('.html') ? from : `${from}/index.html`, `<!doctype html><html lang="${to.slice(0, 2)}"><meta charset="utf-8"><title>${site.url.replace(/^https?:\/\//, '')}</title><link rel="canonical" href="${site.url}/${to}/"><meta http-equiv="refresh" content="0;url=${u}"><script>location.replace('${u}')</script><a href="${u}">${site.url}/${to}/</a>`);
+}
+
 // файлы как есть
 const files = (d, ok = () => true) => existsSync(d) && cpSync(d, join(OUT, d), { recursive: true, filter: (f) => statSync(f).isDirectory() || ok(f) });
 files('shared', (f) => !f.endsWith('.mjs')); files('media', (f) => !f.endsWith('.json')); if (existsSync(SMALL)) cpSync(SMALL, join(OUT, 'small'), { recursive: true }); files('about/img'); files('projects', (f) => !/projects\/[^/]+\/([^/]+\.(html|mjs|md)|pages\.json|data(\/.*)?)$/.test(f.replace(/\\/g, '/')));
