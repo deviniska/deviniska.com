@@ -14,8 +14,7 @@
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
 <link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
-/* Кадр включает строку. Клип смонтирован по словам: нажатие на кадр запускает его с той секунды, где Лёша говорит об этом кадре.
-   Весь зал чёрный, как поля у самого клипа, поэтому граница кадра не видна. В конце, на титрах, включается свет */
+/* Весь зал чёрный, как поля у самого клипа, поэтому граница кадра не видна. В конце, на титрах, включается свет */
 :root{color-scheme:dark;--ask-bg:#e6e3ec;--ask-ink:#000;--ink:#e6e3ec;--dim:#918d9e;--x:clamp(16px,3.6vw,56px);--air:clamp(96px,12vw,200px)}
 *{box-sizing:border-box}
 html{background:#000}
@@ -43,20 +42,9 @@ dt{color:var(--dim)}
 .chat .he{justify-self:end;text-align:right}
 .chat .kto{font-size:clamp(46px,6.4vw,104px);line-height:1;letter-spacing:-.045em;font-weight:500;padding:.12em 0 .16em}
 .kob{font-size:clamp(19px,1.55vw,24px);line-height:1.46}.kob p+p{margin-top:.85em}
-/* кадры со строкой */
+/* его слова между рассказом и титрами */
 .cuts{margin-top:var(--air)}
 .cuts h2{font-weight:500;font-size:clamp(34px,5.4vw,88px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
-.how{margin:clamp(28px,3.4vw,54px) 0 18px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.cut{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#000;transition:opacity .35s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.cut img,.cut video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.025}
-/* поля у клипа вшиты в сам ролик: плеер шире кадра на треть, и видна только картинка */
-.cut iframe{position:absolute;top:0;left:-16.667%;width:133.334%;height:100%;border:0;pointer-events:none;opacity:0}.cut.say iframe{opacity:1}
-.cut .t{left:10px;bottom:10px;padding:.5em .8em .5em .7em;font-size:15px;transition:opacity .2s}
-.cut.on .t{opacity:0}
-.grid.play .cut:not(.on){opacity:.28}
-.m{padding:.5em 10px 1.1em 0;font-size:16px;line-height:1.35}.m:empty{display:none}
-.cut:focus-visible{z-index:1;outline-offset:-3px}
 /* в зале включают свет */
 .light{color-scheme:light;--ink:#17131f;--dim:#686274;margin-top:var(--air);background:#ece9f0;color:var(--ink)}
 .end{padding-top:clamp(72px,9vw,150px)}
@@ -69,10 +57,7 @@ body{font-size:17px}
 .film img{aspect-ratio:4/3}.film .t{left:12px;bottom:12px}
 .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .who{grid-template-columns:minmax(0,1fr);gap:56px}
-.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 calc(-1*var(--x))}
-.cut .t{left:8px;bottom:8px;font-size:14px}.m{padding-inline:10px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){.cut,.cut .t{transition:none}}
 </style>
 </head>
 <body>
@@ -97,17 +82,6 @@ body{font-size:17px}
 
 <section class="cuts">
 <h2>{{say:g}}</h2><span class="src">01.12.2018, {{say:chat}}</span>
-<p class="how">{{say:how}}</p>
-<div class="grid" id="cuts">
-<div><a class="cut" data-a="22.8" data-b="28.35" data-n="shag" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=22s" aria-label="{{say:line}}, 0:23"><img src="{{here}}photos/shag.webp" width="960" height="720" alt="{{say:a-shag}}" loading="lazy"><span class="t">0:23</span></a><p class="m">{{say:m-shag}}</p></div>
-<div><a class="cut" data-a="28.45" data-b="31.2" data-n="mashinka" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=28s" aria-label="{{say:line}}, 0:28"><img src="{{here}}photos/mashinka.webp" width="960" height="720" alt="{{say:a-mashinka}}" loading="lazy"><span class="t">0:28</span></a><p class="m">{{say:m-mashinka}}</p></div>
-<div><a class="cut" data-a="48.2" data-b="51.1" data-n="probka" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=48s" aria-label="{{say:line}}, 0:48"><img src="{{here}}photos/probka.webp" width="960" height="720" alt="{{say:a-probka}}" loading="lazy"><span class="t">0:48</span></a><p class="m">{{say:m-probka}}</p></div>
-<div><a class="cut" data-a="108.35" data-b="111.6" data-n="cherep" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=108s" aria-label="{{say:line}}, 1:48"><img src="{{here}}photos/cherep.webp" width="960" height="720" alt="{{say:a-cherep}}" loading="lazy"><span class="t">1:48</span></a><p class="m">{{say:m-cherep}}</p></div>
-<div><a class="cut" data-a="111.7" data-b="114.5" data-n="golovy" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=111s" aria-label="{{say:line}}, 1:52"><img src="{{here}}photos/golovy.webp" width="960" height="720" alt="{{say:a-golovy}}" loading="lazy"><span class="t">1:52</span></a><p class="m">{{say:m-golovy}}</p></div>
-<div><a class="cut" data-a="117.1" data-b="120.05" data-n="ptitsa" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=117s" aria-label="{{say:line}}, 1:57"><img src="{{here}}photos/ptitsa.webp" width="960" height="720" alt="{{say:a-ptitsa}}" loading="lazy"><span class="t">1:57</span></a><p class="m">{{say:m-ptitsa}}</p></div>
-<div><a class="cut" data-a="120.1" data-b="122.75" data-n="detali" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=120s" aria-label="{{say:line}}, 2:00"><img src="{{here}}photos/detali.webp" width="960" height="720" alt="{{say:a-detali}}" loading="lazy"><span class="t">2:00</span></a><p class="m">{{say:m-detali}}</p></div>
-<div><a class="cut" data-a="162.6" data-b="166.2" data-n="loshad" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=162s" aria-label="{{say:line}}, 2:43"><img src="{{here}}photos/loshad.webp" width="960" height="720" alt="{{say:a-loshad}}" loading="lazy"><span class="t">2:43</span></a><p class="m">{{say:m-loshad}}</p></div>
-</div>
 </section>
 </div>
 
@@ -124,27 +98,5 @@ body{font-size:17px}
 </div>
 </main>
 <script src="{{root}}shared/video.js{{v}}" defer></script>
-<script>
-// Строка под кадром. Плеер появляется только после нажатия, говорит одну строку и уходит, на его месте снова кадр
-{
-const box=document.getElementById('cuts');let now=null,off=()=>{};
-const stop=()=>{off();off=()=>{};if(!now)return;now.querySelector('iframe,video')?.remove();now.classList.remove('on','say');box.classList.remove('play');now=null};
-/*PLAYER*/const player=(a,from,to)=>{
-  // кадр остаётся на месте, пока YouTube не дошёл до начала строки; end в адресе нужен на случай, если плеер не ответит
-  const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.title=a.getAttribute('aria-label');
-  f.src=`https://www.youtube-nocookie.com/embed/fdAfXg4CniI?autoplay=1&controls=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${Math.floor(from)}&end=${Math.ceil(to)+1}`;
-  const say=(o)=>f.contentWindow?.postMessage(JSON.stringify({id:1,channel:'widget',...o}),'*');let state=-1,at=0,sought=false,timer=0;
-  const hear=(e)=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}
-    if(typeof d.info?.playerState==='number')state=d.info.playerState;if(typeof d.info?.currentTime==='number')at=d.info.currentTime;
-    if(state===0)return stop();
-    if(state===1&&!sought){sought=true;clearTimeout(timer);say({event:'command',func:'seekTo',args:[from,true]});return}
-    if(sought&&state===1&&at>=from-.05){a.classList.add('say');if(!f.dataset.end){f.dataset.end=1;clearTimeout(timer);timer=setTimeout(stop,(to-at)*1000)}}};
-  addEventListener('message',hear);f.addEventListener('load',()=>{say({event:'listening'});timer=setTimeout(stop,12000)});
-  off=()=>{clearTimeout(timer);removeEventListener('message',hear)};a.append(f)};/*PLAYER*/
-box.addEventListener('click',(e)=>{const a=e.target.closest('.cut');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
-  const same=a===now;stop();if(same)return;now=a;a.classList.add('on');box.classList.add('play');player(a,+a.dataset.a,+a.dataset.b)});
-addEventListener('keydown',(e)=>{if(e.key==='Escape')stop()});
-}
-</script>
 </body>
 </html>
