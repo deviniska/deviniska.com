@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{me}}</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/metamodernism/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
+<style>
+/* Вся страница стоит на льду с афиши: фон снят с неё. Красное на странице только то, что красное на афише: стол и корабль */
+:root{color-scheme:light;--ice:#e2e3e5;--ink:#1b1a1f;--dim:#5d5d66;--ask-bg:#1b1a1f;--ask-ink:#fff;--x:clamp(16px,3.6vw,56px);--air:clamp(88px,11vw,190px)}
+*{box-sizing:border-box}
+html{background:var(--ice)}
+body{margin:0;background:var(--ice);color:var(--ink);font:18px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ol,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.wrap{max-width:1560px;margin:0 auto;padding:0 var(--x)}
+.d{display:block;font-size:15px;line-height:1.45;font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+h1{padding:clamp(20px,2.2vw,36px) 0 clamp(20px,2vw,32px);font-weight:500;font-size:clamp(38px,6.5vw,112px);line-height:.98;letter-spacing:-.05em}
+.top{display:grid;grid-template-columns:min(100% - 250px,max(640px,calc((100svh - 230px)*16/9))) minmax(0,1fr);gap:0 clamp(20px,2.4vw,40px);align-items:end}
+.film{position:relative;display:block;background:#000}
+.film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
+.t{position:absolute;left:clamp(12px,1.6vw,26px);bottom:clamp(12px,1.6vw,26px);display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ice);color:#000;font-weight:500;font-size:clamp(17px,1.5vw,24px);line-height:1;font-variant-numeric:tabular-nums}
+.t::before{content:"";width:.9em;height:1.05em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.facts{display:grid;gap:16px;font-size:16px;line-height:1.45}
+dt{color:var(--dim)}
+/* январь и март: сначала пишет она, потом он */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);margin-top:var(--air);font-size:clamp(20px,1.75vw,27px);line-height:1.42;letter-spacing:-.01em}
+.two p+p{margin-top:.8em}.two .d{margin-top:1.1em;letter-spacing:0}
+
+/* Лёд. Все размеры сцены считаются в точках афиши: --k это одна её точка на экране. Когда --z доходит до 1, картинка совпадает с афишей */
+.ice{display:grid;margin-top:var(--air);--s:100svh;--k:calc(var(--s)*.965/2525);--h:calc(var(--s)*.012 + 1918*var(--k));--cx:71%}
+.ice>*{grid-area:1/1;min-width:0}
+.ice>.wrap{width:100%}
+.stage{position:sticky;top:0;align-self:start;height:var(--s);overflow:hidden}
+.sky,.floe{position:absolute;left:0;right:0;background:50% 50%/100% 100% no-repeat}
+.sky{top:0;height:var(--h);background-image:url({{here}}photos/nebo.webp);-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.floe{top:var(--h);bottom:0;background-image:url({{here}}photos/led.webp);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.stage img{position:absolute;max-width:none}
+.ship{left:calc(var(--cx) - 670*var(--k));top:calc(var(--s)*.012);width:calc(1453*var(--k));height:calc(1950*var(--k));transform-origin:46.1% 99.5%;transform:translateY(calc((var(--z,1) - 1)*22*var(--k))) scale(var(--z,1));opacity:var(--o,1)}
+.table{left:calc(var(--cx) - 422*var(--k));top:calc(var(--s)*.012 + 2104*var(--k));width:calc(936*var(--k));height:calc(408*var(--k))}
+.text{position:relative;width:min(47vw,43em);padding:26svh 0 46svh}
+h2{font-size:clamp(26px,2.5vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.03em}
+h2+.d{margin-top:.8em}h2+.d a{white-space:nowrap}
+ol{list-style:none;counter-reset:n;margin-top:clamp(56px,13svh,130px);font-size:clamp(19px,1.55vw,24px);line-height:1.46}
+li{counter-increment:n;display:grid;grid-template-columns:1.7em minmax(0,1fr)}
+li::before{content:counter(n);color:var(--dim);font-variant-numeric:tabular-nums}
+li+li{margin-top:clamp(48px,12svh,120px)}
+.go{grid-column:1/-1;margin-top:.55em;font-weight:500;font-size:clamp(38px,4.7vw,78px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+
+.wall{margin-top:clamp(24px,4vw,72px)}
+.wall img{width:100%;height:auto}
+.wall .d{padding-top:14px}
+@media(max-width:899px){
+body{font-size:17px}
+h1{font-size:min(11vw,84px)}
+.top{display:block}
+.film{margin:0 calc(-1*var(--x))}
+.film img{aspect-ratio:4/3;object-position:46% 50%}
+.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:64px}
+/* на телефоне сцена стоит наверху, а манифест выходит из-подо льда */
+.ice{--s:48svh;--cx:50%}
+.ice{display:block}
+.stage{z-index:1;overflow:visible;background:var(--ice)}
+.stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--ice),#0000)}
+.floe{-webkit-mask:linear-gradient(#000 50%,#0000);mask:linear-gradient(#000 50%,#0000)}
+.text{width:auto;padding:44px 0 26svh}
+ol{margin-top:44px}li+li{margin-top:52px}
+.wall img{aspect-ratio:1/1;object-fit:cover;object-position:50.5% 50%}
+}
+</style>
+</head>
+<body>
+{{anchor}}
+<main>
+<div class="wrap">
+<h1>{{title}}</h1>
+<div class="top">
+<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/rxPVcciw22w?autoplay=1" href="https://www.youtube.com/watch?v=rxPVcciw22w" aria-label="{{say:play}}"><img src="{{here}}cover.jpg" width="1200" height="675" alt="{{say:a-film}}" fetchpriority="high"><span class="t">9:10</span></a>
+<dl class="facts">
+<div><dt>{{say:c1}}</dt><dd>Mel Kritzky,<br>Denis Evin</dd></div>
+<div><dt>{{say:c2}}</dt><dd>{{say:where}}</dd></div>
+<div><dt>{{say:c3}}</dt><dd>20.03.2021</dd></div>
+<div><dt>{{say:c4}}</dt><dd><a href="https://luketurner.com/">{{say:luke}}</a></dd></div>
+</dl>
+</div>
+
+<section class="two">
+<blockquote><p>{{say:n1}}</p><cite class="d">{{say:n-src}} <a href="https://www.youtube.com/watch?v=J58WGm0Wibo">Guido van der Werve, Nummer acht, 2007</a></cite></blockquote>
+<blockquote><p>{{say:d1}}</p><p>{{say:d2}}</p><p>{{say:d3}}</p><cite class="d">Denis Evin, 19.03.2021, <a href="{{root}}blog-metamodernism/">{{say:blog}}</a></cite></blockquote>
+</section>
+</div>
+
+<section class="ice" id="ice">
+<div class="stage" role="img" aria-label="{{say:a-ice}}"><div class="sky"></div><div class="floe"></div><img class="ship" src="{{here}}photos/korabl.webp" width="1100" height="1476" alt=""><img class="table" src="{{here}}photos/stol.webp" width="936" height="408" alt=""></div>
+<div class="wrap"><div class="text">
+<h2>{{say:mt}}</h2>
+<p class="d"><a href="https://www.metamodernism.org/">{{say:luke}}, 2011</a>, <a href="https://metamodernizm.ru/manifesto/">{{say:tr}}</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>{{say:tr2}}</p>
+<ol>
+<li><p>{{say:m1}}</p></li>
+<li><p>{{say:m2}}</p></li>
+<li><p>{{say:m3}}</p></li>
+<li><p>{{say:m4}}</p></li>
+<li><p>{{say:m5}}</p></li>
+<li><p>{{say:m6}}</p></li>
+<li><p>{{say:m7}}</p></li>
+<li><p>{{say:m8}}</p><p class="go" id="go">{{say:m9}}</p></li>
+</ol>
+</div></div>
+</section>
+
+<figure class="wall"><img src="{{here}}photos/shchit.webp" width="2200" height="1017" loading="lazy" alt="{{say:a-shchit}}"><figcaption class="wrap"><span class="d">{{say:poster}}20.03.2021, 15:52, {{say:riga}}</span></figcaption></figure>
+</main>
+{{anchor:low}}
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>
+// Ледокол подходит, пока читают манифест: на первом пункте он точка на горизонте, на последней фразе стоит за столом, как на афише.
+// К прокрутке он не привязан жёстко: идёт следом с задержкой, поэтому рывков нет, а движение замечаешь, только подняв глаза. При «меньше движения» сразу стоит на месте
+{
+const ice=document.getElementById('ice'),go=document.getElementById('go'),FAR=.018,LAG=1.3;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let at=-1,run=false,prev=0;
+  const want=()=>{const v=innerHeight,a=ice.getBoundingClientRect().top,b=go.getBoundingClientRect(),z=(b.top+b.bottom)/2-v*(innerWidth<900?.8:.62);return Math.min(1,Math.max(0,-a/(z-a)))};
+  const show=()=>{const z=FAR**(1-at);ice.style.setProperty('--z',z.toFixed(5));ice.style.setProperty('--o',Math.min(1,.55+z*1.6).toFixed(3))};
+  const step=(now)=>{const dt=Math.min(.05,(now-prev)/1000),w=want();prev=now;at+=(w-at)*(1-Math.exp(-dt/LAG));if(Math.abs(w-at)<.0004){at=w;run=false}show();if(run)requestAnimationFrame(step)};
+  const wake=()=>{if(run)return;run=true;prev=performance.now();requestAnimationFrame(step)};
+  at=want();show();
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);wake()}else{removeEventListener('scroll',wake);removeEventListener('resize',wake)}}).observe(ice);
+}
+}
+</script>
+</body>
+</html>
