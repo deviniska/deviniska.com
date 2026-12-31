@@ -66,7 +66,7 @@
     $$('.ps').forEach((e) => { const s = `${n + 1} ${T('of')} ${len}`; e.textContent = ''; if (m && e.closest('.nav')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'und'; b.dataset.do = 'list'; const x = document.createElement('span'); x.className = 'tl'; x.textContent = T('toList'); b.append(s, x); e.append(b); } else e.textContent = s; });
     $$('[data-go]').forEach((e) => { const k = e.dataset.go === 'prev' ? -1 : 1, i = m ? m[n + k] : cur + k, ok = i >= 0 && i < N; if (e.tagName === 'BUTTON') e.disabled = !ok; else { e.classList.toggle('off', !ok); if (ok) e.href = url({ i }); else e.removeAttribute('href'); } });
     const back = $('[data-do=back]'); back.lastElementChild.textContent = m ? T('backFound') : T('all'); back.href = m ? url(now()) : url({}); $('.up').textContent = T(m ? 'backFound' : 'all');
-    document.title = `${listing || !byPath.has(here()) ? T('blog') : name(cur)} | ${T('me')}`;
+    document.title = `${listing || !byPath.has(here()) ? T('blog') : name(cur)} | deviniska`;
   }
   function rows() {
     const box = $('.ls'); box.textContent = ''; const L2 = [...M].reverse();

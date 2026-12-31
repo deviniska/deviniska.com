@@ -2,6 +2,11 @@
 export const LANGS = ['ru', 'lv', 'en'];
 export const W = {
   me: ['Денис Эвин', 'Deniss Evins', 'Denis Evin'],
+  // кто такой Денис: заголовок главной, описания главной и «Об авторе» в поиске, разметка для поисковиков. На самой странице этой строки нет (решение Дениса 31.12.2026)
+  names: ['Deniss Evins, Denis Evin, deviniska', 'Denis Evin, Денис Эвин, deviniska', 'Deniss Evins, Денис Эвин, deviniska'],
+  who: ['мультимедийный и междисциплинарный художник, актёр, автор текстов', 'multimediju un starpdisciplinārs mākslinieks, aktieris, tekstu autors', 'multimedia and interdisciplinary artist, actor, writer'],
+  city: ['Рига', 'Rīga', 'Riga'],
+  titleHome: ['Денис Эвин (deviniska), художник и актёр, Рига', 'Deniss Evins (deviniska), mākslinieks un aktieris, Rīga', 'Denis Evin (deviniska), artist and actor, Riga'],
   projects: ['Проекты', 'Projekti', 'Projects'],
   blog: ['Блог', 'Blogs', 'Blog'],
   about: ['Об авторе', 'Par autoru', 'About'],
@@ -26,11 +31,12 @@ export const W = {
   ask: [['Можно считать посещения через Google Analytics? Он сохранит cookies в вашем браузере.', 'Разрешить', 'Нет'], ['Vai drīkst skaitīt apmeklējumus ar Google Analytics? Tas saglabās sīkdatnes jūsu pārlūkā.', 'Atļaut', 'Nē'], ['May this site count visits with Google Analytics? It stores cookies in your browser.', 'Allow', 'No']],
   askAgain: ['Cookies: изменить выбор', 'Sīkdatnes: mainīt izvēli', 'Cookies: change your choice'],
   play: ['Смотреть видео', 'Skatīties video', 'Play video'],
-  descHome: ['Архив проектов: инсталляции, перформансы, видео, тексты', 'Projektu arhīvs: instalācijas, performances, video, teksti', 'Project archive: installations, performances, video, texts'],
+  // вторая фраза из LinkedIn Дениса: «Existential trip into oneself by all possible means…»
+  descHome: ['Денис Эвин, мультимедийный и междисциплинарный художник, актёр, автор текстов. Экзистенциальное путешествие в себя всеми возможными средствами: инсталляции, перформансы, видео и тексты.', 'Deniss Evins, multimediju un starpdisciplinārs mākslinieks, aktieris, tekstu autors. Eksistenciāls ceļojums sevī ar visiem iespējamiem līdzekļiem: instalācijas, performances, video un teksti.', 'Denis Evin, multimedia and interdisciplinary artist, actor, writer. Existential trip into oneself by all possible means of multimedia installations, performative arts, video and written media.'],
 };
 // Надписи блога. Блог один, поэтому они уходят в браузер и меняются там
 export const BLOG = {
-  me: W.me, projects: W.projects, blog: W.blog, about: W.about,
+  projects: W.projects, blog: W.blog, about: W.about,
   find: ['Поиск по записям', 'Meklēt ierakstos', 'Search the posts'],
   clear: ['Очистить', 'Notīrīt', 'Clear'],
   reset: ['Сбросить', 'Atcelt', 'Reset'],

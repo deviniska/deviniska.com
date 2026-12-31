@@ -21,6 +21,8 @@ export const HOME = ['ru', 'lv', '']; export const ABOUT = ['ru/about', 'lv/abou
 
 // страницы Дениса в сетях: две буквы слева в шапке, на телефоне ещё и под записью, где шапки нет
 export const SOCIAL = { fb: ['Facebook', 'https://www.facebook.com/violet.evin'], ig: ['Instagram', 'https://www.instagram.com/violet.evin'] };
+// другие его страницы: только для поисковиков, на сайте их не видно
+export const PROFILES = ['https://www.instagram.com/evin.nichego/', 'https://www.linkedin.com/in/denis-evin-6647571b/', 'https://www.youtube.com/channel/UC8bzdEEHuheaqODzE-OFz0Q', 'https://follow.art/card/deviniska'];
 export const social = (cls = '') => `<div class="soc${cls}">${Object.entries(SOCIAL).map(([k, [n, u]]) => `<a href="${u}" rel="me" title="${n}" aria-label="${n}">${k}</a>`).join('')}</div>`;
 
 export function header({ L, root, cur, langs = '', keys = false }) {
@@ -46,8 +48,11 @@ export const analytics = (site, root) => site.analytics ? `<script src="${root}s
 // главный адрес страницы и её другие языки, для поисковиков
 export const links = (site, at, paths) => [`<link rel="canonical" href="${site.url}/${at ? at + '/' : ''}">`, ...(paths || []).map((p, i) => p === undefined ? '' : `<link rel="alternate" hreflang="${LANGS[i]}" href="${site.url}/${p ? p + '/' : ''}">`)].filter(Boolean).join('\n') + '\n';
 
-export function page({ L, root, title, desc, image, paths, at = paths[L], body, cls, scripts = [], site, data, count }) {
-  const full = title ? `${title} | ${W.me[L]}` : W.me[L];
+// кто автор сайта, для поисковиков и AI: на главной и в «Об авторе». Только имена и его страницы: чем он занимается, добавить сюда вместе с CV, когда это будет написано на самой странице. На страницах GRMZK этого нет: в самом проекте лишних отсылок к автору не ставим
+export const person = (site, L) => ({ '@type': 'Person', '@id': `${site.url}/#denis`, name: W.me[L], alternateName: W.names[L].split(', '), url: `${site.url}/${go('', ABOUT[L])}`, image: `${site.url}/about/img/${LANGS[L]}.jpg`, sameAs: [...Object.values(SOCIAL).map(([, u]) => u), ...PROFILES] });
+
+export function page({ L, root, title, desc, image, paths, at = paths[L], body, cls, scripts = [], site, data, count, sign = W.me[L], ld }) {
+  const full = title ? sign ? `${title} | ${sign}` : title : sign;
   return `<!doctype html>
 <html lang="${LANGS[L]}">
 <head>
@@ -58,7 +63,7 @@ export function page({ L, root, title, desc, image, paths, at = paths[L], body, 
 ${site.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${links(site, at, paths)}<link rel="icon" href="${root}shared/icon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}shared/fonts/onest-${L ? 'latin' : 'cyrillic'}-400.woff2" as="font" type="font/woff2" crossorigin>
+${ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...ld }).replace(/</g, '\\u003c')}</script>\n` : ''}<link rel="preload" href="${root}shared/fonts/onest-${L ? 'latin' : 'cyrillic'}-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}shared/fonts/onest.css${version.q}"><link rel="stylesheet" href="${root}shared/anchor.css${version.q}"><link rel="stylesheet" href="${root}shared/site.css${version.q}">
 </head>
 <body class="${cls}" data-root="${root}" data-v="${version.q}">
