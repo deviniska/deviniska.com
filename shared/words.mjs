@@ -32,7 +32,7 @@ export const W = {
   askAgain: ['Cookies: изменить выбор', 'Sīkdatnes: mainīt izvēli', 'Cookies: change your choice'],
   play: ['Смотреть видео', 'Skatīties video', 'Play video'],
   // вторая фраза из LinkedIn Дениса: «Existential trip into oneself by all possible means…»
-  descHome: ['Денис Эвин, мультимедийный и междисциплинарный художник, актёр, автор текстов. Экзистенциальное путешествие в себя всеми возможными средствами: инсталляции, перформансы, видео и тексты.', 'Deniss Evins, multimediju un starpdisciplinārs mākslinieks, aktieris, tekstu autors. Eksistenciāls ceļojums sevī ar visiem iespējamiem līdzekļiem: instalācijas, performances, video un teksti.', 'Denis Evin, multimedia and interdisciplinary artist, actor, writer. Existential trip into oneself by all possible means of multimedia installations, performative arts, video and written media.'],
+  descHome: ['Мультимедийный и междисциплинарный художник, актёр, автор текстов. Экзистенциальное путешествие в себя через инсталляции, перформансы, видео и тексты.', 'Multimediju un starpdisciplinārs mākslinieks, aktieris, tekstu autors. Eksistenciāls ceļojums sevī caur instalācijām, performancēm, video un tekstiem.', 'Multimedia and interdisciplinary artist, actor, writer. Existential trip into oneself by all possible means of installations, performance, video and text.'],
 };
 // Надписи блога. Блог один, поэтому они уходят в браузер и меняются там
 export const BLOG = {

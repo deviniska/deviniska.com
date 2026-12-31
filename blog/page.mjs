@@ -47,10 +47,13 @@ ${Object.entries(p.tr || {}).filter(([, x]) => x.text).map(([l, x]) => `<templat
 </article>`;
 }
 
+// описание для поиска: до 155 знаков, по целому слову. Длиннее поисковики всё равно обрезают
+const brief = (s) => s.length <= 155 ? s : `${s.slice(0, 154).replace(/\s+\S*$/, '')}…`;
+
 export function post(B, i, site, home) {
   const p = B[i], path = home ? 'blog' : p.path, root = rootOf(path), prev = B[i - 1], next = B[i + 1], pos = `${i + 1} ${BLOG.of[0]} ${B.length}`;
   const nav = (q, k, a, b) => `<a data-go="${k}"${q ? ` href="${go(root, q.path)}"` : ' class="off"'}>${a}${t(k)}${b}</a>`;
-  return page({ L: 0, root, site, sign: 'deviniska', at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: plain(tidy(p.text)).replace(/\s+/g, ' ').slice(0, 180), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'shared/strip.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
+  return page({ L: 0, root, site, sign: 'deviniska', at: path, cls: home ? 'blog blogHome' : 'blog read', title: home ? BLOG.blog[0] : p.title || day(p.date, 0), desc: brief(plain(tidy(p.text)).replace(/\s+/g, ' ').trim()), image: p.files ? `${site.url}/${p.files[0]}` : '', scripts: ['shared/water.js', 'shared/field.js', 'shared/video.js', 'shared/strip.js', 'blog/words.js', 'blog/blog.js'], body: `<div class="sp">
 <section class="pn">
 ${header({ L: 0, root, cur: 'blog', keys: true, langs: switcher('l2') })}
 <form class="fnd" role="search" action="${root}blog/"><svg width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.7 12.7L18 18" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" name="q" autocomplete="off" aria-label="${BLOG.find[0]}" placeholder="${BLOG.find[0]}"><button type="button" class="und" data-do="clear" hidden>${t('clear')}</button></form>
