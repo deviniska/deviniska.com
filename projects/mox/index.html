@@ -39,6 +39,9 @@ h2{font-weight:500;font-size:clamp(34px,4.6vw,76px);line-height:1.02;letter-spac
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.6vw,56px);margin-top:var(--air)}
 .pair h2{font-size:clamp(30px,3vw,50px)}
 .pair p{margin-top:.8em}
+/* комментарий Антона под клипом: тоже справа, как его реплики */
+.reply{margin:clamp(24px,2.4vw,38px) 0 0 18%}
+.reply p{margin-top:.5em;font-size:clamp(20px,1.8vw,28px);line-height:1.38;letter-spacing:-.01em}
 /* Денис слева, Антон справа: в переписке так же */
 .say{margin-top:clamp(48px,5.6vw,96px);font-size:clamp(25px,2.7vw,44px);line-height:1.22;letter-spacing:-.02em;max-width:21em}
 .say p+p{margin-top:.3em}
@@ -78,6 +81,7 @@ body{font-size:17px}
 .tea p,.old p{order:2}
 .live video{aspect-ratio:1/1}
 .he{padding-left:12vw}
+.reply{margin-left:12vw}
 }
 </style>
 </head>
@@ -99,7 +103,8 @@ body{font-size:17px}
 <section class="pair">
 <div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/-RMsonq3zSI?autoplay=1" href="https://www.youtube.com/watch?v=-RMsonq3zSI" aria-label="{{say:play2}}"><img src="{{here}}photos/les.webp" width="1280" height="720" loading="lazy" alt="{{say:a2}}"><span class="t">4:50</span></a>
 <div class="name"><h2>{{say:n2}}</h2><span class="d">{{say:o2}}17.09.2017</span></div>
-<p>Konuvere, Raplamaa, Estonia.</p></div>
+<p>Konuvere, Raplamaa, Estonia.</p>
+<blockquote class="reply"><span class="d">{{say:anton}}, YouTube, 2018</span><p>{{say:yt}}</p></blockquote></div>
 <div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/qSmIS_kXxhA?autoplay=1" href="https://www.youtube.com/watch?v=qSmIS_kXxhA" aria-label="{{say:play3}}"><img src="{{here}}photos/ulitka.webp" width="1280" height="720" loading="lazy" alt="{{say:a3}}"><span class="t">1:35</span></a>
 <div class="name"><h2>{{say:n3}}</h2><span class="d">{{say:o3}}19.08.2019</span></div>
 <p>{{say:t3}}</p></div>
