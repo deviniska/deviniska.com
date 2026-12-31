@@ -1,0 +1,69 @@
+{
+ "pages": {
+  "play": "Watch the teaser, 56 seconds",
+  "subs": "",
+  "a-film": "A still from the teaser: a grinning man in a protective suit and goggles holds a box that says “Bingo”, next to him a boy with foil on his forehead and wires, on the wall the words “Put your hat on” in Russian",
+  "film": "“An experiment on children in the name of one’s own peace of mind”, 11.03.2020, YouTube, in Russian",
+  "voice": "“Being a parent has never been as easy as it is now. With our Bingo cards you will learn to manipulate, threaten and haggle with your beloved child. Gaslighting, belittling, intimidation and blackmail: all of it will become a priceless tool in raising a reliable support for your old age. Our scientists have carried out hundreds of experiments to find the most traumatic phrases, which will become the foundation of healthy relationships in your family. Order your Bingo cards today, because tomorrow may be too late: our children grow up faster than we would like. Parental Bingo. Give your child the chance to talk about it when they grow up.”",
+  "mouth": "…my mouth, separately from me, gives birth to these beautiful phrases: “shut your mouth and eat” or “when you grow up, then we’ll talk”, and so on, and even worse.",
+  "p1": "Two years ago I wrote a post about the phrases we use to talk to our children. Put your hat on. A post about blackmail, belittling, threats, gaslighting and much else that has been stuck deep in our brains since childhood and sometimes fires off in the direction of our own children. Nobody asked you.",
+  "p2": "Well, the day has come. Flies are rarely wrong. Having worked and reworked those four hundred-odd comments (okay, half of them, as is tradition, my own), I made the cards, which I really want to print for myself and my friends. […] How about a smack on the arse?!",
+  "p3": "The set has 10 cards, and that, mind you, is 150 phrases in Russian, able to stir up in our frightened inner child the whole range of emotions, from nostalgia to horror. […] Anyway, you know yourselves, I wouldn’t be writing this if I didn’t like it all. Spitting image of your father.",
+  "rule": "When you hear a phrase […] that is on your card, cross it out. When the whole row is crossed out, shout “Bingo”.",
+  "one": "I was told this",
+  "two": "and I say it too",
+  "bingo": "Bingo.",
+  "won": "Whether you have won or lost is up to you.",
+  "next": "Another card",
+  "a-box": "Hands on a wooden table cut cardboard along a ruler, fold a box and put the cards in it",
+  "box": "In an ideal world, all that separates every owner of the bingo cards from them is these three minutes and ten seconds of my moderately meditative manipulations.",
+  "free": "As I promised, we’ll talk at home, I will make the cards freely available, so that everyone can print them for themselves",
+  "ru": "In Russian",
+  "lv": "In Latvian",
+  "s1": "Cards 1–5",
+  "s2": "Cards 6–10",
+  "rules": "Rules",
+  "want": "And if you would like it in a box,",
+  "write": "you can write to me",
+  "e1": "In bonuses and voluntary contributions we collected 130 euros, which turned into 250, because I don’t drink any more. I transferred the money to Centrs Dardedze, who deal precisely with problems of violence against children. […] Today in our office kitchen, when I mentioned this in passing, a colleague of mine lowered her eyes and said that in that case I could have bought her a cup of coffee too. These children are all around us.",
+  "e2": "My phone now has several heart-rending videos in which three generations sit at one table with these cards, and my son regularly demands obedience from me in the name of the children in Africa. None of it was in vain.",
+  "win": "…for me, for example, the winner will be the one whose child, at the age of thirty, finds these cards on the top shelf of a cupboard and has no idea what this is all about.",
+  "win-src": "Rules of the game, 2020",
+  "more": "Blog posts (in Russian)",
+  "b1": "Shut your mouth and eat",
+  "b2": "Bingo",
+  "b3": "Bingo: how it all ended",
+  "b4": "Bingo in Latvian"
+ },
+ "geo": {
+  "pic": "en",
+  "w": 2000,
+  "h": 871,
+  "x": 2.346,
+  "y": 4.786,
+  "cw": 19.062,
+  "ch": 30.076
+ },
+ "cards": [
+  {
+   "n": 1,
+   "t": [
+    "And a thank you?",
+    "Shut your mouth|and eat",
+    "But you’re|the older one",
+    "There are|countries where|children starve",
+    "I brought you|into this world,|I’ll take you out",
+    "What did|I just say?!",
+    "Why do I have|to repeat it|a hundred times?",
+    "So what|if you want it",
+    "Open your eyes|and look again",
+    "You’ll understand|when you grow up",
+    "Is that how|you talk to|your mother?",
+    "If you don’t|study, nobody|will marry you!",
+    "The only thing|to send you for|is death",
+    "Come back and|do it properly",
+    "The rubbish|on your desk|is my money"
+   ]
+  }
+ ]
+}

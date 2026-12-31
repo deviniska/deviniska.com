@@ -1,0 +1,249 @@
+{
+ "pages": {
+  "play": "Skatīties tīzeri, 56 sekundes",
+  "subs": "&cc_load_policy=1&cc_lang_pref=lv&hl=lv",
+  "a-film": "Tīzera kadrs: smaidīgs cilvēks aizsargtērpā un brillēs tur kasti «Бинго», blakus zēns ar foliju uz pieres un vadiem, uz sienas uzraksts krieviski «Uzvelc cepuri»",
+  "film": "„Eksperiments ar bērniem sava miera vārdā”, 11.03.2020, YouTube, krievu valodā ar latviešu subtitriem",
+  "voice": "",
+  "mouth": "…mana mute atsevišķi no manis rada šos brīnišķīgos formulējumus: \"aizver muti un ēd\" vai \"kad tu izaugsi, tad mēs parunāsim\" un tā tālāk, un vēl sliktāk.",
+  "p1": "Pirms diviem gadiem es uzrakstīju ierakstu par frāzēm, ar kurām mēs runājam ar saviem bērniem. Uzvelc cepuri. Ierakstu par šantāžu, noniecināšanu, draudiem, gāzlaitingu un daudz ko citu, kas kopš bērnības cieši sēž mūsu smadzeņu zemgarozā un reizēm izšauj jau mūsu pašu bērnu virzienā. Runā, runā, mana dirsa klausās.",
+  "p2": "Nu ko, šī diena ir klāt. Kā nekas nav uzdots? Apstrādājis un pārstrādājis tos vairāk nekā četrsimt komentārus (labi, puse no tiem pēc tradīcijas ir mani paša), es izveidoju kartītes, kuras ļoti gribu izdrukāt sev un saviem draugiem. […] Kur ir siksna?",
+  "p3": "Komplektā ir 10 kartītes, un tās, starp citu, ir 150 frāzes krievu valodā, kas mūsu iekšējā nobiedētajā bērnā spēj izraisīt visu emociju spektru - no nostalģijas līdz šausmām. […] Vispār jau paši zināt, es to nerakstītu, ja man pašam tas viss nepatiktu. Izteikta tēva meita.",
+  "rule": "Dzirdot frāzi […], kas ir uzrakstīta uz mūsu kartītes, atzīmējam sev. Kad atzīmētas visas frāzes, kas atrodas vienā rindā – iekliedzamies “Bingo!”.",
+  "one": "man teica",
+  "two": "un es arī saku",
+  "bingo": "Bingo!",
+  "won": "Bet tas, vai jūs uzvarējāt vai zaudējāt, ir atkarīgs no jums.",
+  "next": "Cita kartīte",
+  "a-box": "Rokas uz koka galda griež kartonu gar lineālu, loka kasti un liek tajā kartītes",
+  "box": "Ideālā pasaulē katru bingo kartīšu īpašnieku no tām šķir lūk šādas trīs minūtes un desmit sekundes manu mēreni meditatīvo manipulāciju.",
+  "free": "Kā jau solīju, mājās parunāsim, es ielikšu kartītes brīvā pieejā, lai katrs varētu tās sev izdrukāt",
+  "ru": "Krievu valodā",
+  "lv": "Latviešu valodā",
+  "s1": "Kartītes 1–5",
+  "s2": "Kartītes 6–10",
+  "rules": "Noteikumi",
+  "want": "Bet, ja gribas kastītē,",
+  "write": "varat man uzrakstīt",
+  "e1": "Ar bonusiem un brīvprātīgām iemaksām mēs savācām 130 eiro, kas pārvērtās par 250, jo es vairs nedzeru. Šo naudu es pārskaitīju Centram Dardedze, kas nodarbojas tieši ar problēmām, kuras saistītas ar vardarbību pret bērniem. […] Šodien mūsu biroja virtuvē, kad es garāmejot pastāstīju par šo akciju, viena mana kolēģe, nolaidusi acis, teica, ka tādā gadījumā es arī viņai varētu nopirkt tasīti kafijas. Šie bērni ir mums apkārt.",
+  "e2": "Manā telefonā tagad ir vairāki sirdi plosoši video, kuros pie viena galda ar šīm kartītēm sēž uzreiz trīs paaudzes, bet mans dēls laiku pa laikam pieprasa no manis paklausību Āfrikas bērnu vārdā. Tas viss nebija velti.",
+  "win": "…priekš manis, piemēram, uzvarētājs būs tas, kura bērns trīsdesmit gadu vecumā, atrodot šīs kartītes (sic!) antresolā, nesapratīs, par ko ir šī spēle.",
+  "win-src": "Spēles noteikumi, 2020",
+  "more": "Ieraksti blogā (krievu valodā)",
+  "b1": "Aizver muti un ēd",
+  "b2": "Bingo",
+  "b3": "Bingo: ar ko viss beidzās",
+  "b4": "Bingo latviski"
+ },
+ "geo": {
+  "pic": "lv",
+  "w": 2000,
+  "h": 890,
+  "x": 2.058,
+  "y": 4.624,
+  "cw": 19.177,
+  "ch": 30.25
+ },
+ "cards": [
+  {
+   "n": 1,
+   "t": [
+    "A kas notiks|ja es atradīšu?",
+    "Aizver muti",
+    "Protams!|Mamma vienmēr|ir vainīga",
+    "Ar kuru galu|tu vispār|domāji?",
+    "Uzvelc cepuri",
+    "Mutīti ciet|un ēd",
+    "Tas tev uz|dzimšanas dienu",
+    "Es neko nezinu",
+    "Dariet,|kā vēlaties.|Tikai vēlāk|nesūdzieties",
+    "Tas ir jūsu|pašu labā",
+    "Tāpēc, ka es esmu|tava mamma",
+    "Ja gribās,|iekod ribās",
+    "Ja jūs nesavāksiet|rotaļlietas|10 minūtēs -|pēc 15 tās būs|miskastē",
+    "Ja visi draugi|leks no jumta,|tad tu arī leksi?",
+    "Nemācēsi|ēst taisīt,|vīru nedabūsi"
+   ]
+  },
+  {
+   "n": 2,
+   "t": [
+    "Tev galva tikai|tāpēc, lai rumpī|rudenī lapas|iekšā nepūš?",
+    "Es taču tev teicu",
+    "Nu, protams,|Einārs teica, bet|tas, ko teica māte|- var uzpsļaut un|aizmirst!",
+    "Pagribēsi|un pāries",
+    "Noslīksi,|mājās nenāc,|dabūsi pērienu",
+    "Un kāpēc tik|stulbai mātei ir|tik gudri bērni?",
+    "Tūlīt dabūsi",
+    "Ar tevi|tagad nerunā",
+    "Citiem bērniem|nav ko ēst,|a tu te zobus|rādi",
+    "Mammai vienmēr|ir taisnība",
+    "Mana māja -|mani noteikumi.|Ja nepatīk, tad|dzīvo citur",
+    "Pati nezini|ko gribi -|dirst vai|baltmaizi ēst",
+    "Ātrāk,|mēs kavējam!",
+    "Ēst nav dirst,|var pagaidīt",
+    "A kurš zinās?|Puškins?"
+   ]
+  },
+  {
+   "n": 3,
+   "t": [
+    "Izaudz man|līdz pupiem,|tad mēs parunāsim",
+    "Maisies te|kā peļu sūds|pa putraimiem",
+    "Nopirkšu tev|dibenā pūšamo pīlīti /|dibenā spraužamo|stabulīti /|pa pakaļu pūšamo sunīti",
+    "Izlaidies kā|sūds uz šķipeles",
+    "Iesi ārā -|iznes miskasti",
+    "Saldais būs|tikai pēc ēšanas",
+    "Uz čakeni|taisies?",
+    "Nu, pagaidi!|Tikai paprasi|tu man kaut ko",
+    "Raudi skaļāk,|otrā Rīgas galā|vēl nedzird",
+    "Skaitu līdz trīs",
+    "Tu no mēness|esi nokritusi?",
+    "Manas acis|tādu bērnu|nav skatījušas",
+    "Vazājas kā|ciema slota",
+    "Kamēr slims,|mazgāties|nedrīkst",
+    "Nu tad|visu vasaru|mājās sēdēsi"
+   ]
+  },
+  {
+   "n": 4,
+   "t": [
+    "Nu, kā vienmēr",
+    "Nu, slima|kaķīša murgi",
+    "Ja neēdīsi putru,|pupi neaugs",
+    "Lūpu atpakaļ|saritini",
+    "Vai tev atkal|prāts pakaļā|ieslīdējis?",
+    "Un ko tad tu|darīsi, kad manis|vairs nebūs?",
+    "Man tev|ielūgums jāsūta?",
+    "Es tevi|dzemdēju,|es tevi nositīšu",
+    "Kā es varu zināt,|kur atrodas|tavs krekls,|kurš to nēsā,|tu vai es?",
+    "Tavs ir tikai|tas kas tev|biksēs karājas",
+    "Tāpēc, ka|perpendikuls",
+    "Apēd visu zupu,|lai zaķītis|nenoslīkst",
+    "Uz kurieni|jābrauc?|Uz Vitempisku|pēc sivēnsēklām",
+    "Pārdod bikses,|nopērc sulaini",
+    "Ko, ko?|Rīt kurlos šaus"
+   ]
+  },
+  {
+   "n": 5,
+   "t": [
+    "Un pa lūpām?",
+    "Būtu man|tavas problēmas",
+    "Ko rausties kā|puņķis uz drāts",
+    "Kā nekas|nav uzdots?",
+    "Apvainojies?|Knāb sūdā",
+    "Ja saslimsi,|es tev|zāles nepirkšu",
+    "Izteikta|tēva meita",
+    "Tūlīt nebūs|ne pašam,|ne Sašam",
+    "Roka sāp?|A mati tev nesāp?",
+    "Vai tu tiešām|tā domā vai|vienkārši atkārto|pēc savas māsas?",
+    "Vieglāk jaunu|uztaisīt, nekā|tevi nomazgāt",
+    "Es Tev pateicu,|vairāk|es neatkārtošu",
+    "Nemāki? Paskaties|mākošam pakaļā",
+    "Nerunājiet ar|pilnu muti",
+    "Kas tu par|meiteni ka biksēs|vien staigā?"
+   ]
+  },
+  {
+   "n": 6,
+   "t": [
+    "Vajag dalīties",
+    "Izaudz līdz|manam vecumam|un tad runā",
+    "Ja tev kaut kas|nepatīk, šaujies|uz visām četrām|debespusēm",
+    "Beidz lūret|caur pieri",
+    "Vai jūs|pielietosiet to,|ko es teicu,|vai mēs nekur|nebrauksim",
+    "Es arī|daudz ko gribu",
+    "Vēders sāp?|A pakaļa nesāp?",
+    "Kas tev|darīt nav ko?",
+    "Aizej|paprasi tētim",
+    "Ko sēdi kā|lielmāte svētkos?",
+    "Vispirms|parādi liecību|un tad runāsim",
+    "Ja kaut kas|nepatīk, sit|dirsiņu gar|zēveles virsiņu",
+    "Jā, neviens|jau nepalīdz,|viss pašai jādara",
+    "Tūlīt iesi muti|ar ziepēm mazgāt",
+    "Ar tādu|attieksmi|vīru nedabūsi"
+   ]
+  },
+  {
+   "n": 7,
+   "t": [
+    "A ko darīt?|Grūta bērnība,|koka rotaļlietas",
+    "Ja atkal|saplēsīsi bikses,|jaunas tev|nepirkšu",
+    "Es uz darbu eju,|lai Tev visādus|štruntus pirktu?",
+    "Tu latviski|saproti vai|nesaproti?",
+    "Visi bērni kā|bērni, bet tu...",
+    "Kuru vārdu|nesaprati?",
+    "Es Tev tā|iegribēšu,|ka nezināsi,|cik veca esi",
+    "Pārvelc|skolas drēbes",
+    "Tītars uz|sūda čupas|arī domāja",
+    "Neēdiet stāvus",
+    "Ja neēdīsi,|pa dirsu|iestums iekšā",
+    "Mani mazbērni|mani atriebs",
+    "Bļauj skaļāk,|lai kaimiņi|arī dzird",
+    "Grūti ir tikai|bikses pāri|galvai pārvilkt",
+    "Negribat|mācīties - nevajag.|Kādam ir arī|jāmazgā tualetes"
+   ]
+  },
+  {
+   "n": 8,
+   "t": [
+    "Kāpēc tev|matemātikā četri?",
+    "Ņe umņičaj",
+    "Man vienalga,|kurš sāka",
+    "Tāpēc, ka|beidzas ar \"C\"",
+    "Ja tu izkritīsi|pa logu,|ar mani nebrauksi",
+    "Runā, runā,|mana dirsa|klausās",
+    "Kamēr nebūs|tukšs šķīvis,|no galda|nost neiesi",
+    "A dirsa nesalips?",
+    "Kas tu vilcienā|esi dzimusi?",
+    "Ja neklausīsi,|dakteris bērziņš|palīdzēs",
+    "Pajautājiet|mammai",
+    "Kad izaugsi,|paldies teiksi",
+    "Nevis nē,|bet jā",
+    "Meitenes|tā nedara",
+    "Gribi būt|garāks -|kakā zābakos"
+   ]
+  },
+  {
+   "n": 9,
+   "t": [
+    "Jūsu rotaļlietas|- jūs arī viņas|savāciet",
+    "Še nauda,|bet netērē",
+    "Kad pašai|būs bērni|sapratīsi",
+    "Nu, kā vienmēr",
+    "Ja nesavāksi|mantas, es|izmetīšu visas|miskastē",
+    "Smejies, smejies,|vakarā raudāsi",
+    "Tevi tik|pēc nāves sūtīt",
+    "Man drēbēs|gadiem iet",
+    "Nenorij košļeni -|tārpi vēderā būs",
+    "Uzmēri šito,|tev patiks",
+    "Kamēr visu|neapēdīsi,|ārā netiksi",
+    "Tāpēc ka|es tā teicu",
+    "Nu, nositiet|viens otru,|nositiet",
+    "Šeit nav|nekas kas ir|tavējais",
+    "Man citi bērni|neinteresē,|es par tevi|runāju"
+   ]
+  },
+  {
+   "n": 10,
+   "t": [
+    "Visi tik|gudri,|ka nav ko|dirst pasūtīt",
+    "Marš mājās!",
+    "Paraudi,|mazāk čurāsi",
+    "Es tev|vienu vārdu -|un tu man desmit",
+    "Kur ir siksna?",
+    "Piedzemdēsi,|tad gudri runāsi",
+    "Paskaties,|kā Ieva to dara",
+    "Dabūsi ar kausu|pa pieri",
+    "Negrābsties,|kā mironis|gar svecēm",
+    "Tu esi vecāks",
+    "Citiem|bērniem vispār|nav ko ēst",
+    "Ja es atnākšu|un atradīšu,|es nezinu, ko es|ar tevi izdarīšu",
+    "Ko cilvēki|padomās?",
+    "Mājās parunāsim",
+    "Skaistums|prasa upurus"
+   ]
+  }
+ ]
+}
