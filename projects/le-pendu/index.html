@@ -58,20 +58,16 @@ footer{margin-top:.7em}figcaption{padding-top:7px}
 .mouth{grid-template-columns:minmax(0,1fr) min(549px,50vh,46vw);align-items:stretch}
 .mouth .talk{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .lips{position:relative;--y:56.4%;--h:8.6%;--mt:52.083%;--mh:9.583%;overflow:hidden}
-.lips button{position:absolute;left:56.6%;top:calc(var(--y) - var(--h));width:36%;height:calc(var(--h)*2);border:0;border-radius:50%;background:none;cursor:pointer;padding:0;font:500 18px/1 Onest,Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
-.lips span{position:absolute;left:62%;top:calc(100% + 14px);transform:translateX(-50%);transition:opacity .4s}.lips.on span{opacity:0}
-/* живой рот: линии маркера сняты с этой же фотографии. rot-kozha закрывает неподвижный рисунок, rot-guby это заливка, rot-linii шесть раз те же линии с дрожью руки */
+.lips button{position:absolute;left:56.6%;top:calc(var(--y) - var(--h));width:36%;height:calc(var(--h)*2);border:0;border-radius:50%;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+/* живой рот: линии маркера сняты с этой же фотографии. rot-kozha закрывает неподвижный рисунок, rot-linii шесть раз те же линии с дрожью руки. Цвет не меняется, подписи нет (решение Дениса, 31.12.2026) */
 .live{position:absolute;left:61.931%;top:var(--mt);width:26.23%;height:var(--mh);pointer-events:none;display:none}
 @supports(mask-size:1px) or (-webkit-mask-size:1px){.live{display:block}}
-.live::before,.live i,.live b,.live b::before,.live b::after{content:"";position:absolute;inset:0}
+.live::before,.live i,.live b,.live b::after{content:"";position:absolute;inset:0}
 .live::before{background:url({{here}}photos/rot-kozha.webp) 0/100% 100%}
 .live i,.live b{transform-origin:49% 47%}.live b{animation:breath 5s ease-in-out infinite}
-.live b::before{background:#c41a2c;opacity:0;-webkit-mask:url({{here}}photos/rot-guby.webp) 0 0/100% 100%;mask:url({{here}}photos/rot-guby.webp) 0 0/100% 100%;animation:fill 5s ease-in-out infinite}
-.live b::after{background:#34262a;-webkit-mask:url({{here}}photos/rot-linii.webp) 0 0/100% 600%;mask:url({{here}}photos/rot-linii.webp) 0 0/100% 600%;animation:blood 5s ease-in-out infinite,shake .9s steps(6) infinite}
+.live b::after{background:#34262a;-webkit-mask:url({{here}}photos/rot-linii.webp) 0 0/100% 600%;mask:url({{here}}photos/rot-linii.webp) 0 0/100% 600%;animation:shake .9s steps(6) infinite}
 .say .live i{animation:say .7s ease-in-out}
 @keyframes breath{0%,12%,100%{transform:none}55%{transform:scale(1.09,1.24)}}
-@keyframes fill{0%,12%,100%{opacity:0}50%,62%{opacity:.72}}
-@keyframes blood{0%,12%,100%{background-color:#34262a}50%,62%{background-color:#b2121f}}
 @keyframes shake{to{-webkit-mask-position:0 120%;mask-position:0 120%}}
 @keyframes say{0%,100%{transform:none}18%{transform:scale(1.05,.5)}40%{transform:scale(.96,1.5)}60%{transform:scale(1.04,.62)}80%{transform:scale(.98,1.25)}}
 .said{display:grid}.said>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}.said>.on{visibility:visible;opacity:1}
@@ -90,7 +86,7 @@ body{font-size:17px}
 .hall img{height:62vh;object-fit:cover;object-position:62% 50%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(prefers-reduced-motion:reduce){.live b::before{opacity:.72}.live b::after{background:#b2121f}}
+
 </style>
 </head>
 <body>
@@ -156,7 +152,7 @@ body{font-size:17px}
 <blockquote class="poem"><p class="verse">{{say:who}}</p><footer>29.04.2015, <a href="{{root}}blog/2015-04-29-le-pendu-stihotvorenie/">{{say:poem}}</a></footer></blockquote>
 <div class="ans"><p class="when">06/05/2015 Wed 16:00 <span class="n">1 / 10</span></p><div class="said" aria-live="polite"><div class=on><p lang="lv">Skumjas par to, kā cilvēki ziedo sevi, savu dzīvi nesaprotamu mērķu vārdā. Cilvēks ir gatavs just sāpes un ziedoties citiem, pat nezinot, cik ļoti un vai vispār citiem tas ir vajadzīgs un vai to novērtē</p><p class="tr">{{say:m1}}</p></div><div><p lang="lv">Es redzu tavu brīvību un es domāju cik cilvēks īstenībā ir PLAŠS. Ja neizdomā robežas.</p><p class="tr">{{say:m2}}</p></div><div><p lang="ru">Я был мужчинкой и во мне<br>Земля томилась на струне<br>Но время сложно поймать за стрелку</p><p class="tr">{{say:m3}}</p></div><div><p lang="ru">Парадокс, но я вижу добро, радость, умиротворение, а всё потому, что кто-то повесился.</p><p class="tr">{{say:m4}}</p></div><div><p lang="lv">Tu esi tas cilvēks, kurš ir drosmīgs, kurš pārvar savas bailes par spīti visiem, kurš meklē un izzin sevi, kurš grib būt saprasts un citiem likt domāt. Un skatoties, es nodomāju, es jūtu dīvainu prieku</p><p class="tr">{{say:m5}}</p></div><div><p lang="lv">Tu esi foršs inoplaņiķaņins!</p><p class="tr">{{say:m6}}</p></div><div><p lang="ru">Кто-то не дружит с головой. Где грань?!</p><p class="tr">{{say:m7}}</p></div><div><p lang="ru">Средневековье какое-то.</p><p class="tr">{{say:m8}}</p></div><div><p lang="lv">Labi, ka pasaulē ir cilvēki ar savu īpašu domāšanu un idejām, ar radošu brīvību.</p><p class="tr">{{say:m9}}</p></div><div><p lang="ru">Остановите землю, я сойду.</p><p class="tr">{{say:m10}}</p></div></div></div>
 </div>
-<div class="lips"><img src="{{here}}photos/rot.webp" width="549" height="960" alt="{{say:a-rot}}" loading="lazy" decoding="async"><div class="live" aria-hidden="true"><i><b></b></i></div><button type="button" aria-label="{{say:next}}"><span>{{say:press}}</span></button></div>
+<div class="lips"><img src="{{here}}photos/rot.webp" width="549" height="960" alt="{{say:a-rot}}" loading="lazy" decoding="async"><div class="live" aria-hidden="true"><i><b></b></i></div><button type="button" aria-label="{{say:next}}"></button></div>
 </section>
 
 <section class="sec"><blockquote><p class="big">{{say:g4}}</p><footer>14.05.2015, <a href="{{root}}blog/2015-05-14-igra/">{{say:igra}}</a></footer></blockquote></section>
@@ -186,7 +182,7 @@ body{font-size:17px}
 <script>
 // Рот на лбу дышит и наливается цветом. Каждое касание, и рот говорит: это следующий отзыв зрителя, все десять написаны 6 мая 2015
 (()=>{const b=document.getElementById('mouth'),s=[...b.querySelectorAll('.said>div')],n=b.querySelector('.n'),l=b.querySelector('.lips');let i=-1;
-b.querySelector('button').addEventListener('click',()=>{l.classList.add('on');l.classList.remove('say');void l.offsetWidth;l.classList.add('say');if(i<0)i=0;s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');n.textContent=i+1+' / '+s.length})})();
+b.querySelector('button').addEventListener('click',()=>{l.classList.remove('say');void l.offsetWidth;l.classList.add('say');if(i<0)i=0;s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');n.textContent=i+1+' / '+s.length})})();
 </script>
 </body>
 </html>
