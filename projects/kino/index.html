@@ -45,6 +45,21 @@ dt{color:var(--dim)}
 /* его слова между рассказом и титрами */
 .cuts{margin-top:var(--air)}
 .cuts h2{font-weight:500;font-size:clamp(34px,5.4vw,88px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+/* птица или зверь: в клипе это одно и то же стекло, 1:57–2:00. Вокруг стекла кадр неподвижен, меняется только круг */
+.who2{margin-top:var(--air);text-align:center}
+/* вопрос и время ответа. Шрифт только здесь: Jost, тонкий, буква «о» круглая, как само стекло. Цвет взят со светлого стекла в кадре (Денис, 31.12.2026) */
+@font-face{font-family:Jost;font-weight:200;font-display:swap;src:url({{here}}fonts/jost-cyrillic-200-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Jost;font-weight:200;font-display:swap;src:url({{here}}fonts/jost-latin-200-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url({{here}}fonts/jost-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url({{here}}fonts/jost-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+.ask2,.sec{font-family:Jost,sans-serif;color:#b6bdb2}
+.ask2{font-weight:200;font-size:clamp(38px,4vw,62px);line-height:1.15;letter-spacing:.01em}
+.sec{display:block;width:max-content;margin:0 auto;padding:.3em .6em;font-weight:300;font-size:clamp(20px,1.7vw,26px);line-height:1.2;letter-spacing:.04em;text-decoration:none}
+.sec:hover{text-decoration:underline;text-underline-offset:.25em}
+.glass{position:relative;width:min(100%,1080px,max(420px,calc((100svh - 220px)*4/3)));margin:clamp(6px,1vw,16px) auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.glass img{width:100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);mask-composite:intersect}
+.glass canvas{position:absolute;left:20.833%;top:9.028%;width:55.625%;height:78.333%;pointer-events:none}
+.glass:focus{outline:0}.glass:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* в зале включают свет */
 .light{color-scheme:light;--ink:#17131f;--dim:#686274;margin-top:var(--air);background:#ece9f0;color:var(--ink)}
 .end{padding-top:clamp(72px,9vw,150px)}
@@ -83,6 +98,12 @@ body{font-size:17px}
 <section class="cuts">
 <h2>{{say:g}}</h2><span class="src">01.12.2018, {{say:chat}}</span>
 </section>
+
+<section class="who2">
+<h2 class="ask2">{{say:who}}</h2>
+<figure class="glass" id="glass" tabindex="0" role="img" aria-label="{{say:a-glass}}"><img src="{{here}}photos/steklo.webp" width="960" height="720" alt="" draggable="false"><canvas width="428" height="452" aria-hidden="true"></canvas></figure>
+<a class="sec" href="https://www.youtube.com/watch?v=fdAfXg4CniI&amp;t=117s">1:57</a>
+</section>
 </div>
 
 <div class="light">
@@ -98,5 +119,33 @@ body{font-size:17px}
 </div>
 </main>
 <script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>
+// Птица или зверь. Пока не трогаешь, летит птица, и чем ближе рука, тем она дальше. Тронул стекло, оно гаснет, и там зверь. Держишь, он остаётся. Отпустил, снова птица.
+// Все кадры настоящие, из клипа: в листе первый тёмный, потом 26 с птицей и 20 с кошкой
+{
+const box=document.getElementById('glass'),cv=box.querySelector('canvas'),x=cv.getContext('2d'),W=428,H=452,COLS=8,BIRD=1,CAT=27;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let mouse=false,finger=false,key=false,near=0,beast=false,light=1,rest=0,p=5,q=0,since=0,last=0,run=false;
+const sheet=new Image();sheet.src='{{here}}photos/steklo-kadry.webp';
+const tile=(n,a)=>{x.globalAlpha=a;x.drawImage(sheet,n%COLS*W,Math.floor(n/COLS)*H,W,H,0,0,W,H)};
+// 1 это край стекла, меньше внутри, больше снаружи
+const reach=(e)=>{const b=box.getBoundingClientRect();return Math.hypot(((e.clientX-b.left)/b.width-467/960)/(228/960),((e.clientY-b.top)/b.height-347/720)/(241/720))};
+const frame=(now)=>{if(!run)return;requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;const held=mouse||finger||key;
+  if(beast!==held&&rest<=0){light-=dt/.17;if(light<=0){light=0;beast=held;rest=.09;since=now}}else if(rest>0)rest-=dt;else light=Math.min(1,light+dt/.34);
+  const s=now/1000,idle=calm?5:6+5*Math.sin(s*.85),to=calm?5:idle+(25-idle)*near*near*(3-2*near);p+=(to-p)*(1-Math.exp(-dt*5));
+  q=calm?9:9.5-9.5*Math.cos((now-since)/1000*.7);
+  const at=beast?q:clamp(p,0,25),n=Math.floor(at),f=at-n,first=beast?CAT:BIRD;
+  x.clearRect(0,0,W,H);tile(0,1);if(light>0){tile(first+n,light);if(f>.01)tile(first+n+1,light*f)}x.globalAlpha=1};
+const mark=()=>{box.style.cursor=mouse?'grabbing':''};
+addEventListener('pointermove',(e)=>{if(e.pointerType!=='mouse')return;const d=reach(e);near=clamp((2.7-d)/1.7,0,1);mouse=d<=1;mark()},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{near=0;mouse=false;mark()});
+box.addEventListener('pointerdown',(e)=>{if(e.pointerType!=='mouse'&&reach(e)<=1.05)finger=true});
+for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{finger=false});
+box.addEventListener('contextmenu',(e)=>{if(finger)e.preventDefault()});box.addEventListener('dragstart',(e)=>e.preventDefault());
+box.addEventListener('keydown',(e)=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();key=true}});
+for(const t of ['keyup','blur'])box.addEventListener(t,()=>{key=false});
+sheet.decode().then(()=>new IntersectionObserver(([e])=>{if(e.isIntersecting===run)return;run=e.isIntersecting;if(run){last=performance.now();requestAnimationFrame(frame)}}).observe(box)).catch(()=>{});
+}
+</script>
 </body>
 </html>
