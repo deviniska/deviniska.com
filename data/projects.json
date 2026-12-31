@@ -586,5 +586,33 @@
    "lv/lisztomania-riga",
    "lisztomania-riga"
   ]
+ },
+ {
+  "n": 22,
+  "slug": "karums",
+  "show": true,
+  "name": [
+   "Kārums",
+   "Kārums",
+   "Kārums"
+  ],
+  "genre": [
+   "Видео, тексты",
+   "Video, teksti",
+   "Video, texts"
+  ],
+  "start": "2012-12",
+  "end": "2025-12",
+  "mine": null,
+  "about": [
+   "Написал Рижскому Молочнику, чтобы пустили посмотреть, как делают сырки.",
+   "Uzrakstīju Rīgas Piensaimniekam, lai ielaiž paskatīties, kā taisa sieriņus.",
+   "Wrote to the Riga dairy asking them to let me in and see how curd bars are made."
+  ],
+  "path": [
+   "ru/karums",
+   "lv/karums",
+   "karums"
+  ]
  }
 ]

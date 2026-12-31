@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{me}}</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/karums/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
+<style>
+/* Белый: эмаль холодильника. Красный: обёртка ванильного сырка с тех же снимков */
+:root{color-scheme:light;--enamel:#eef0ed;--ink:#17130f;--dim:#5f625c;--wrap:#c8361a;--x:clamp(16px,4vw,56px);--air:clamp(84px,10vw,168px)}
+*{box-sizing:border-box}
+html{background:var(--enamel)}
+body{margin:0;background:var(--enamel);color:var(--ink);font:18px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul,figure,blockquote{margin:0;padding:0;font-weight:400}p{text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid var(--wrap);outline-offset:3px}
+/* Первый и последний экран. Снимки сведены заранее: глаза в одной точке, размер лица один.
+   Правила у них общие, поэтому лицо стоит на одном и том же месте в любом окне. Менять только оба сразу */
+.face{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#2a2622;color:#fff}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:41% 48%}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,#0000 130px),linear-gradient(0deg,#000c,#0008 16%,#0000 42%)}
+.face .in{position:absolute;z-index:1;left:var(--x);right:var(--x);bottom:calc(var(--an-y) + 52px)}
+.face .d{color:#fff}
+.anchor{position:absolute;z-index:2;left:0;right:0;color:#fff}
+.anchor:not(.low){top:0}
+.end .anchor.low{bottom:0;padding-top:0}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+h1{font-weight:500;font-size:clamp(70px,min(9vw,15svh),168px);line-height:.8;letter-spacing:-.055em;margin-left:-.05em}
+.first .d{margin-top:1.6em}
+.end p{font-weight:500;font-size:clamp(22px,min(2.4vw,4svh),40px);line-height:1.2;letter-spacing:-.02em;max-width:25em;text-wrap:balance}
+.end .d{margin-top:1em}
+.wrap{max-width:1500px;margin:0 auto;padding:0 var(--x)}
+.d{display:block;font-size:15px;line-height:1.45;font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
+.word{padding-top:var(--air);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.word dfn{font-style:normal;color:var(--wrap)}
+.word .big p+p{margin-top:0}
+.big{font-weight:500;font-size:clamp(31px,4.1vw,66px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}.big p{text-wrap:balance}
+.big+.d,.mid+.d,.text+.d{margin-top:1.1em}
+.mid{font-size:clamp(23px,2.1vw,33px);line-height:1.28;letter-spacing:-.018em}
+.mid p+p{margin-top:.6em}
+.text{font-size:clamp(18px,1.35vw,21px);line-height:1.52;max-width:36em}
+.text p+p{margin-top:.95em}
+.y{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,3vw,48px);margin-top:var(--air);align-items:start}
+.y>h2{position:sticky;top:clamp(16px,2vw,32px);font-weight:500;font-size:clamp(46px,6.6vw,108px);line-height:.86;letter-spacing:-.055em;color:var(--wrap);font-variant-numeric:tabular-nums;margin-left:-.04em}
+.y>div>*+*{margin-top:clamp(36px,4vw,64px)}
+.film{position:relative;display:block;overflow:hidden;background:#000}
+.film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
+.t{position:absolute;left:clamp(12px,1.4vw,22px);bottom:clamp(12px,1.4vw,22px);display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--enamel);color:#000;font-weight:500;font-size:clamp(16px,1.3vw,20px);line-height:1;font-variant-numeric:tabular-nums}
+.t::before{content:"";width:.9em;height:1.05em;background:var(--wrap);clip-path:polygon(0 0,100% 50%,0 100%)}
+.name{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1em 1.4em;padding-top:12px;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.015em}
+.name .d{font-weight:400;letter-spacing:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.two.a{grid-template-columns:minmax(0,var(--l)) minmax(0,1fr);gap:clamp(12px,1.4vw,22px)}
+.count{list-style:none;font-size:clamp(20px,1.8vw,28px);line-height:1.34;letter-spacing:-.015em}
+.count li+li{margin-top:.42em}
+.zoya{margin-top:var(--air);padding:clamp(56px,7vw,116px) 0;background:var(--wrap);color:#fff}
+.zoya .d{color:#fff}
+.zoya .big{max-width:20em}
+.last{padding-bottom:var(--air)}
+.last figure p{margin-top:.8em}
+@media(max-width:820px){
+body{font-size:17px}
+.word,.y,.two:not(.a){grid-template-columns:minmax(0,1fr)}
+.y>h2{position:static}
+.film,.wide{margin-inline:calc(-1*var(--x))}
+.two:not(.a){gap:52px}
+}
+</style>
+</head>
+<body>
+{{anchor}}
+<main>
+<header class="face first"><img src="{{here}}photos/mika.webp" width="2400" height="2771" fetchpriority="high" alt="{{say:a0}}"><div class="in"><h1>{{title}}</h1><span class="d">10.02.2018</span></div></header>
+
+<div class="wrap">
+<section class="word">
+<div><div class="big"><p><dfn lang="lv">Kārums</dfn>:</p><p>1. {{say:w1}}</p><p>2. {{say:w2}}</p></div><span class="d"><a href="https://tezaurs.lv/k%C4%81rums">tezaurs.lv</a></span></div>
+<blockquote><p class="mid" lang="en">everything is kārums if you are brave enough</p><cite class="d">02.08.2025, Facebook</cite></blockquote>
+</section>
+
+<section class="y"><h2>2012</h2><div>
+<blockquote><div class="mid"><p>{{say:q1}}</p></div><cite class="d">06.12.2012, Facebook</cite></blockquote>
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/XwQGVR6uuAY?autoplay=1" href="https://www.youtube.com/watch?v=XwQGVR6uuAY" aria-label="{{say:p1}}"><img src="{{here}}photos/test.webp" width="1280" height="720" loading="lazy" alt="{{say:a1}}"><span class="t">0:55</span></a>
+<p class="name">Karums Test Drive<span class="d">10.12.2012</span></p></div>
+<blockquote><div class="text"><p>{{say:q2}}</p></div><cite class="d">11.12.2012, <a href="{{root}}shokoladnyy-syrki-mify-skandaly-rassledovaniya/">{{say:blog}}</a></cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2013</h2><div>
+<blockquote><div class="big"><p>{{say:q3}}</p></div><cite class="d">08.11.2013, Facebook</cite></blockquote>
+<div class="two">
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/2r8q9XalXd8?autoplay=1" href="https://www.youtube.com/watch?v=2r8q9XalXd8" aria-label="{{say:p2}}"><img src="{{here}}photos/karstums.webp" width="1280" height="720" loading="lazy" alt="{{say:a2}}"><span class="t">0:31</span></a>
+<p class="name">Karstums</p></div>
+<blockquote><div class="mid"><p>{{say:q4}}</p></div><cite class="d">17.12.2013, <a href="{{root}}blog/2013-12-17-karstums/">{{say:blog}}</a></cite></blockquote>
+</div>
+</div></section>
+
+<section class="y"><h2>2014</h2><div>
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/MakR8GvKUvw?autoplay=1" href="https://www.youtube.com/watch?v=MakR8GvKUvw" aria-label="{{say:p3}}"><img src="{{here}}photos/vedro.webp" width="1120" height="630" loading="lazy" alt="{{say:a3}}"><span class="t">1:22</span></a>
+<p class="name">Kārums Bucket Challenge</p></div>
+<blockquote><div class="mid"><p>{{say:q5}}</p><p>{{say:q5b}}</p></div><cite class="d">30.08.2014, Facebook</cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2015</h2><div>
+<blockquote><div class="big"><p>{{say:c0}}</p></div>
+<ul class="count" style="margin-top:1.1em"><li>{{say:c1}}</li><li>{{say:c2}}</li><li>{{say:c3}}</li><li>{{say:c4}}</li><li>{{say:c5}}</li><li>{{say:c6}}</li><li>{{say:c7}}</li><li>{{say:c8}}</li></ul>
+<cite class="d" style="margin-top:1.4em">20.11.2015, <a href="{{root}}blog/2015-11-20-dvadcat-syrochkov/">{{say:blog}}</a></cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2016</h2><div>
+<div class="two a" style="--l:2.18fr"><figure><img src="{{here}}photos/klatch-otkryt.webp" width="1500" height="950" loading="lazy" alt="{{say:a4}}"></figure>
+<figure><img src="{{here}}photos/klatch.webp" width="579" height="800" loading="lazy" alt="{{say:a5}}"></figure></div>
+<blockquote><div class="mid"><p>{{say:q6}}</p><p>{{say:q6b}}</p></div><cite class="d">19.12.2016, Facebook</cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2017</h2><div>
+<blockquote><div class="big"><p>{{say:q7}}</p></div>
+<div class="text" style="margin-top:clamp(28px,3vw,44px)"><p>{{say:q7a}}</p><p>{{say:q7b}}</p><p>{{say:q7c}}</p></div><cite class="d">19.12.2017, Facebook</cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2018</h2><div>
+<blockquote><div class="mid"><p>{{say:q8}}</p></div><cite class="d">22.01.2018, Facebook</cite></blockquote>
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/6v6_kUFDy50?autoplay=1" href="https://www.youtube.com/watch?v=6v6_kUFDy50" aria-label="{{say:p4}}"><img src="{{here}}photos/beauty.webp" width="1600" height="900" loading="lazy" alt="{{say:a6}}"><span class="t">0:44</span></a>
+<p class="name">Latviešu skaistums / Latvian beauty<span class="d">{{say:cast}}, 11.02.2018</span></p></div>
+<div class="two a" style="--l:1.777fr"><figure><img src="{{here}}photos/mika-syrki.webp" width="1600" height="1200" loading="lazy" alt="{{say:a7}}"></figure>
+<figure><img src="{{here}}photos/szadi.webp" width="1300" height="1733" loading="lazy" alt="{{say:a8}}"></figure></div>
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/nc4ic65QYi0?autoplay=1" href="https://www.youtube.com/watch?v=nc4ic65QYi0" aria-label="{{say:p5}}"><img src="{{here}}photos/love.webp" width="1600" height="900" loading="lazy" alt="{{say:a12}}"><span class="t">0:56</span></a>
+<p class="name">It must be love<span class="d">22.02.2018</span></p></div>
+<blockquote><div class="mid"><p>{{say:q9a}} <s>{{say:q9s}}</s> {{say:q9b}}</p></div><cite class="d">22.02.2018, Facebook</cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2019</h2><div>
+<blockquote><div class="mid"><p>{{say:q10}}</p></div><cite class="d">14.11.2019, Facebook</cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2023</h2><div>
+<blockquote><div class="mid"><p>{{say:q11a}}</p><p>{{say:q11b}}</p><p>{{say:q11c}}</p><p>{{say:q11d}}</p><p>{{say:q11e}}<br>{{say:q11f}}</p></div><cite class="d">09.06.2023, <a href="{{root}}who-am-i/">{{say:blog}}</a></cite></blockquote>
+</div></section>
+
+<section class="y"><h2>2024</h2><div>
+<blockquote><div class="mid"><p>{{say:q12}}</p></div><cite class="d">28.02.2024, Facebook, {{say:o12}}</cite></blockquote>
+</div></section>
+</div>
+
+<section class="zoya"><div class="wrap"><blockquote><div class="big"><p>{{say:z1}}</p></div><cite class="d">31.12.2026</cite></blockquote></div></section>
+
+<div class="wrap">
+<section class="y last"><h2>2025</h2><div>
+<div class="two"><figure><img src="{{here}}photos/zavod.webp" width="1400" height="1867" loading="lazy" alt="{{say:a9}}"><p class="mid">{{say:q13}}</p></figure>
+<figure><img src="{{here}}photos/stena.webp" width="1400" height="1867" loading="lazy" alt="{{say:a10}}"><p class="mid">{{say:q14}}</p></figure></div>
+</div></section>
+</div>
+
+<section class="face end"><img src="{{here}}photos/denis.webp" width="2400" height="2771" loading="lazy" alt="{{say:a11}}"><blockquote class="in"><p>{{say:q15}}</p><cite class="d">29.12.2025, Facebook</cite></blockquote>
+{{anchor:low}}</section>
+</main>
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+</body>
+</html>
