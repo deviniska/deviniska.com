@@ -29,6 +29,8 @@ h2{font-size:clamp(26px,2.5vw,36px);line-height:1.15;letter-spacing:-.02em;font-
 .film,.tz{position:relative;display:block;color:#fff;background:#0b0b0c}
 .film span,.tz span{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(10px,1.6vw,22px);display:flex;align-items:center;gap:.6em;font-size:clamp(17px,1.7vw,24px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .film span::before,.tz span::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+/* фильм до нажатия ниже, чтобы название и описание были на первом экране */
+@media(min-width:821px){.film img{height:max(360px,calc(100svh - 392px));object-fit:cover;object-position:50% 42%}}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,84px)}
 .head{padding:26px 0 0}
 h1{font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em;font-weight:500}
@@ -55,6 +57,7 @@ footer{margin-top:.6em}figcaption{padding-top:6px}
 .strip i{position:absolute;top:-6px;bottom:-5px;left:0;width:3px;margin-left:-1.5px;background:var(--ink)}
 .hint{display:none;font-size:14px;color:var(--dim);padding-top:7px}
 @media(hover:none){.hint{display:block}}
+.big p+p{margin-top:.6em}
 .big blockquote:nth-child(2) p:first-child{font-size:clamp(21px,1.9vw,27px);line-height:1.32;letter-spacing:-.01em}
 .list{margin-top:clamp(70px,8vw,120px);padding:22px 0 40px;border-top:1px solid var(--ink)}
 .list h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:.6em}
@@ -72,8 +75,9 @@ body{font-size:17px}
 <main>
 <a class="film yt" data-src="https://www.youtube-nocookie.com/embed/JXGSvCo-HAU?autoplay=1" href="https://www.youtube.com/watch?v=JXGSvCo-HAU" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="1800" height="943" alt="{{say:a-film}}" fetchpriority="high"><span>7:17</span></a>
 <header class="head two">
-<div><h1 lang="lv">{{title}}</h1><blockquote><p class="lead">{{say:lead}}</p><footer>04.01.2015, <a href="{{root}}aizsargkrems-posleslovie/">Aizsargkrēms ({{say:after}})</a></footer></blockquote></div>
+<div><h1 lang="lv">{{title}}</h1><p class="lead">{{say:what}}</p></div>
 <dl>
+<div><dt>{{say:c7}}</dt><dd>{{say:v7}}</dd></div>
 <div><dt>{{say:c1}}</dt><dd>2014</dd></div>
 <div><dt>{{say:c2}}</dt><dd>Denis Evin</dd></div>
 <div><dt>{{say:c3}}</dt><dd>Vadik Squarez, Dynamic Records</dd></div>
@@ -122,7 +126,7 @@ body{font-size:17px}
 </div>
 <div class="big">
 <blockquote><p>{{say:q5}}</p><footer>27.12.2014, <a href="{{root}}100-denis/">100% Денис</a></footer></blockquote>
-<blockquote><p>{{say:q6}}</p><footer>04.01.2015, <a href="{{root}}aizsargkrems-posleslovie/">Aizsargkrēms ({{say:after}})</a></footer></blockquote>
+<blockquote><p>{{say:q6}}</p><p>{{say:lead}}</p><footer>04.01.2015, <a href="{{root}}aizsargkrems-posleslovie/">Aizsargkrēms ({{say:after}})</a></footer></blockquote>
 <blockquote><p lang="lv">Es nodzīvoju pusgadu ar tiem cilvēkiem, un īstenībā viņi sataisīja mani tajā laikā.</p><p class="tr">{{say:r5}}</p><footer><a href="https://www.mixcloud.com/radionaba/nez%C4%81le-01032015/" target="_blank" rel="noopener" data-t="2237" title="{{say:listen}}">Radio NABA, 01.03.2015, 37:19</a></footer></blockquote>
 </div>
 </section>
