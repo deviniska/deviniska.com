@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{me}}</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/memory-crater/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
+<script>document.documentElement.className='js'</script>
+<style>
+/* До двери день, белая бумага и синяя ручка, которой нарисована инструкция. За дверью темно и горит лампа над зеркалом.
+   Даты стоят восемью цифрами подряд, как код от двери */
+:root{--ink:#16171a;--dim:#666a70;--key:#2650b0;--line:#c9ccd0;--ask-bg:#16171a;--ask-ink:#fff;--x:clamp(16px,3.6vw,56px);--air:clamp(88px,11vw,190px)}
+*{box-sizing:border-box}
+html{background:#0c0908}
+body{margin:0;background:#eceded;color:var(--ink);font:18px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.wrap{max-width:1500px;margin:0 auto;padding:0 var(--x)}
+.in{--ink:#f0e6da;--dim:#a3968a;--key:#ff9b38;--line:#3a2f28;background:#0c0908;color:var(--ink)}
+.sec{padding-top:var(--air)}
+.q{font-size:clamp(20px,1.65vw,25px);line-height:1.45;letter-spacing:-.008em}
+.q p+p{margin-top:.8em}
+.s{display:block;margin-top:1em;font-size:15px;line-height:1.45;letter-spacing:0;color:var(--dim)}
+.code{display:flex;color:var(--key);font-weight:500;font-size:clamp(32px,3.7vw,60px);line-height:1;letter-spacing:.04em;margin-bottom:.62em}
+.code b{font-weight:inherit}
+.js .code{letter-spacing:0;margin-left:-.05em}.js .code i{font-style:normal;opacity:.2;display:inline-block;width:.67em;text-align:center}.js .code.lit i{opacity:1;transition:opacity .09s calc(var(--n)*110ms)}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4.6vw,84px);align-items:end;padding-top:clamp(14px,1.6vw,26px)}
+.top figure img{width:100%;aspect-ratio:1067/1500;object-fit:cover;object-position:50% 70%}
+h1{font-weight:500;font-size:clamp(48px,8vw,136px);line-height:.92;letter-spacing:-.05em;margin-bottom:auto}
+.head{display:flex;flex-direction:column;height:100%}
+.phrase{font-size:clamp(24px,2.35vw,38px);line-height:1.28;letter-spacing:-.02em;margin:clamp(40px,6vw,110px) 0 clamp(28px,3vw,48px)}
+.what{max-width:33em}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px 28px;margin-top:clamp(28px,3vw,48px);font-size:16px;line-height:1.4}
+dt{color:var(--dim)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4.6vw,84px);align-items:center}
+
+.two{align-items:start}
+.hron{list-style:none;margin-top:.5em;counter-reset:h}.hron li{counter-increment:h;display:grid;grid-template-columns:1.9em minmax(0,1fr);padding:.12em 0}.hron li::before{content:counter(h) ")";color:var(--key)}
+
+/* Галерея подготовки. Листает и раскрывает на весь экран общий shared/strip.js */
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.gal{position:relative;margin-top:clamp(48px,5.4vw,90px);--dark:#0c0908}
+.strip{--off:max(var(--x),(100% - 1500px)/2 + var(--x));--h:min(62svh,640px,64vw);display:flex;gap:10px;align-items:center;padding:0 var(--off);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:var(--off);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:calc(var(--h)*var(--k));scroll-snap-align:start}
+.zo{display:block;width:100%;cursor:zoom-in}.zo img{width:100%}
+.ar{position:absolute;z-index:1;top:var(--ay,45%);display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#0c0908d0;color:#fff}
+.ar[hidden]{display:none}.ar:hover{background:#0c0908}.pv{left:14px}.nx{right:14px}
+.cnt{padding:10px max(var(--x),(100% - 1500px)/2 + var(--x)) 0;font-size:16px;color:var(--dim)}.cnt b{font-weight:400}
+@media(hover:none){.ar{display:none}}
+.big{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c0908;color:#f0e6da;overflow:hidden}
+.big .strip{height:100%;gap:0;padding:0;scroll-snap-type:x mandatory;scroll-padding:0}
+.big figure{display:flex;flex-direction:column;align-items:safe center;justify-content:safe center;width:100%;height:100%;padding:56px 0;overflow:auto}
+.big .zo{flex:none;width:min(100%,var(--w)*1.6px,(100svh - 112px)*var(--k));cursor:zoom-out}
+.big .more{cursor:zoom-in}.big .full .zo{width:var(--full)}
+.big .ar{top:calc(50% - 26px);background:#0c090899}
+.big .cnt{position:absolute;left:0;right:0;bottom:16px;padding:0;text-align:center;color:#a3968a}
+.big .cl{position:absolute;z-index:1;right:10px;top:4px;min-width:48px;min-height:48px;padding:0 10px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+.tease{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,84px) clamp(24px,2.6vw,48px)}
+.tease .code{margin-top:clamp(22px,2vw,34px)}.tease p{max-width:31em}
+.tease .t{background:#fff;font-size:17px}
+
+.form{display:flex;flex-wrap:wrap;align-items:baseline;gap:18px clamp(28px,5vw,90px);margin-bottom:clamp(32px,3.6vw,60px);font-size:clamp(20px,1.9vw,30px)}
+.form>div{display:flex;align-items:baseline;gap:.6em}
+.form .code{margin:0}
+.form u{display:block;width:clamp(150px,24vw,380px);border-bottom:1px solid var(--ink);text-decoration:none}
+.intro{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4.6vw,84px)}
+.intro>p:first-child{font-size:clamp(24px,2.35vw,38px);line-height:1.28;letter-spacing:-.02em}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,4.4vw,72px) clamp(22px,3vw,52px);margin-top:clamp(48px,6vw,100px);font-size:17px;line-height:1.45}
+.steps li{display:flex;flex-direction:column}
+.steps li>b{display:block;font-weight:500;font-size:clamp(44px,4.6vw,76px);line-height:1;letter-spacing:-.03em;color:var(--key);margin-bottom:14px}
+.steps .d{display:flex;align-items:center;height:172px;margin-bottom:18px}
+.steps .d img{max-height:100%;width:auto;mix-blend-mode:multiply}
+
+/* Дверь. Точка дырки на снимке 55,38% и 39,18%, центр просвета в ролике 33,6% и 37,5%: оба кадра держатся за одну точку экрана */
+@property --r{syntax:'<percentage>';inherits:false;initial-value:15.5%}
+.near{max-width:30em;padding-bottom:clamp(36px,4.4vw,72px)}
+.door{--tx:.42;--ty:.43;--W:max(131cqw,146cqh);--V:max(142cqw,226cqh);--s:.079;position:relative;height:min(100svh,64vw);overflow:hidden;background:#0c0908;container-type:size;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.door.on{cursor:zoom-out}
+.door>img,.door>video{position:absolute;max-width:none;height:auto}
+.wood{width:var(--W);left:calc(var(--tx)*100cqw - .5538*var(--W));top:calc(var(--ty)*100cqh - .3918*.75*var(--W));transform-origin:55.38% 39.18%;transition:transform 1.7s cubic-bezier(.55,0,.2,1),filter 1.7s cubic-bezier(.55,0,.2,1)}
+.peep{width:var(--V);aspect-ratio:16/9;left:calc(var(--tx)*100cqw - .336*var(--V));top:calc(var(--ty)*100cqh - .375*.5625*var(--V));transform-origin:33.6% 37.5%;transform:scale(var(--s));transition:transform 1.7s cubic-bezier(.55,0,.2,1),--r .8s ease-in;
+-webkit-mask-image:radial-gradient(ellipse 100% 177.8% at 33.6% 37.5%,#000 calc(var(--r)*.86),transparent var(--r));mask-image:radial-gradient(ellipse 100% 177.8% at 33.6% 37.5%,#000 calc(var(--r)*.86),transparent var(--r))}
+.on .wood{transform:scale(calc(1/var(--s)));filter:blur(1.4px)}
+.on .peep{transform:none;--r:150%;transition:transform 1.7s cubic-bezier(.55,0,.2,1),--r .8s ease-in-out 1.15s}
+.door button{position:absolute;left:calc(var(--tx)*100%);top:calc(var(--ty)*100%);width:clamp(72px,9vw,130px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:none;color:#fff;cursor:inherit;-webkit-tap-highlight-color:transparent}
+
+.after{padding-top:clamp(44px,5vw,84px)}
+.after .q{max-width:34em}
+.film{position:relative;display:block;background:#000}
+.film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
+.t{position:absolute;right:clamp(12px,1.6vw,26px);bottom:clamp(12px,1.6vw,26px);display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ink);color:#000;font-weight:500;font-size:clamp(17px,1.5vw,24px);line-height:1;font-variant-numeric:tabular-nums}
+.t::before{content:"";width:.9em;height:1.05em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,2.4vw,40px);line-height:1.5}
+.cast>div{padding-right:clamp(18px,2.6vw,48px)}
+.cast .code{font-size:clamp(25px,2.4vw,38px)}
+.cast h3{font-weight:500;font-size:clamp(20px,1.65vw,25px);margin-bottom:.4em}
+.eye{position:relative;margin-top:var(--air)}
+.eye img{width:100%;aspect-ratio:1600/900;object-fit:cover;object-position:30% 35%}
+.eye p{font-size:clamp(30px,5vw,88px);line-height:1.02;letter-spacing:-.04em;font-weight:500;padding:clamp(24px,3vw,48px) var(--x) 0}
+.eye .s{padding:0 var(--x)}
+
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5vw,70px) clamp(24px,3.4vw,60px);padding-bottom:var(--air)}
+.wall .q{font-size:clamp(18px,1.4vw,21px)}.wall .code{font-size:clamp(28px,2.7vw,44px)}
+.end{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(56px,7vw,120px) clamp(28px,4.6vw,84px);align-items:center}
+.end figure img{width:100%}
+.end .sum{font-size:clamp(24px,2.35vw,38px);line-height:1.28;letter-spacing:-.02em}
+.turn{padding-top:var(--air);max-width:44em}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);font-size:16px;line-height:1.45}
+.posts{list-style:none;columns:2;column-gap:clamp(20px,3vw,48px)}
+.posts li{display:flex;gap:1em;padding:7px 0;break-inside:avoid}
+.posts span{color:var(--key);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.foot dl{display:grid;gap:14px;align-content:start}
+@media(max-width:899px){
+body{font-size:17px}
+.top,.two,.tease,.intro,.wall,.end,.foot{grid-template-columns:minmax(0,1fr)}
+h1{font-size:min(17vw,120px);margin:0}.head{display:contents}.head h1{order:-2}.top figure{order:-1;margin-inline:calc(-1*var(--x))}
+.top{gap:0}.phrase{margin:28px 0 20px}
+.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps .d{height:120px}.steps .d.no{display:none}
+.door{--tx:.5;--ty:.45;--W:max(114cqw,155cqh);--V:max(168cqw,240cqh);--s:.058;height:min(84svh,128vw)}
+.film{margin-inline:calc(-1*var(--x))}
+.cast{grid-template-columns:minmax(0,1fr);gap:44px}.cast>div{padding:0}.cast .code{font-size:32px}
+.eye img{aspect-ratio:1;object-position:27% 35%}
+.end figure{order:0}
+}
+@media(max-width:599px){.posts{columns:1}.form u{width:min(46vw,200px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .code i{opacity:1}}
+</style>
+</head>
+<body>
+{{anchor}}
+<main>
+<div class="wrap">
+<div class="top">
+<figure><img src="{{here}}photos/stul.webp" width="1067" height="1600" alt="{{say:a-stul}}" fetchpriority="high"></figure>
+<div class="head">
+<h1>{{title}}</h1>
+<p class="phrase">{{say:phrase}}</p>
+<p class="what">{{say:what}}</p>
+<dl class="facts">
+<div><dt>{{say:c-where}}</dt><dd>{{say:where}}</dd></div>
+<div><dt>{{say:c-when}}</dt><dd>{{say:when}}</dd></div>
+<div><dt>{{say:c-photo}}</dt><dd>{{say:photo}}</dd></div>
+</dl>
+</div>
+</div>
+
+<section class="sec">
+<div class="two">
+<blockquote class="q"><h2 class="code" aria-label="{{say:d1}}" title="{{say:d1}}"><b>14</b><b>09</b><b>2022</b></h2><p>{{say:o1}}</p><p>{{say:o2}}</p><cite class="s" style="font-style:normal">{{say:fb}}</cite></blockquote>
+<blockquote class="q"><h2 class="code" aria-label="{{say:d17}}" title="{{say:d17}}"><b>31</b><b>07</b><b>2022</b></h2><p>{{say:x0}}</p><ol class="hron"><li>{{say:x1}}</li><li>{{say:x2}}</li><li>{{say:x3}}</li><li>{{say:x4}}</li><li>{{say:x5}}</li><li>{{say:x6}}</li><li>{{say:x7}}</li><li>{{say:x8}}</li><li>{{say:x9}}</li><li>{{say:x10}}</li></ol><cite class="s" style="font-style:normal">{{say:fb}}</cite></blockquote>
+</div>
+</section>
+</div>
+
+<div class="gal"><div class="strip" tabindex="0" role="group" aria-label="{{say:gal}}">
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-01.webp" width="1600" height="1200" loading="lazy" alt="{{say:g1}}"></button></figure>
+<figure style="--k:0.7500;--w:720"><button type="button" class="zo"><img src="{{here}}photos/pod-02.webp" width="720" height="960" loading="lazy" alt="{{say:g2}}"></button></figure>
+<figure style="--k:0.7500;--w:720"><button type="button" class="zo"><img src="{{here}}photos/pod-03.webp" width="720" height="960" loading="lazy" alt="{{say:g3}}"></button></figure>
+<figure style="--k:0.7500;--w:720"><button type="button" class="zo"><img src="{{here}}photos/pod-04.webp" width="720" height="960" loading="lazy" alt="{{say:g4}}"></button></figure>
+<figure style="--k:0.7500;--w:900"><button type="button" class="zo"><img src="{{here}}photos/pod-05.webp" width="900" height="1200" loading="lazy" alt="{{say:g5}}"></button></figure>
+<figure style="--k:0.7500;--w:900"><button type="button" class="zo"><img src="{{here}}photos/pod-06.webp" width="900" height="1200" loading="lazy" alt="{{say:g6}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-07.webp" width="1600" height="1200" loading="lazy" alt="{{say:g7}}"></button></figure>
+<figure style="--k:0.7500;--w:900"><button type="button" class="zo"><img src="{{here}}photos/pod-08.webp" width="900" height="1200" loading="lazy" alt="{{say:g8}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-09.webp" width="1600" height="1200" loading="lazy" alt="{{say:g9}}"></button></figure>
+<figure style="--k:0.7500;--w:900"><button type="button" class="zo"><img src="{{here}}photos/pod-10.webp" width="900" height="1200" loading="lazy" alt="{{say:g10}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-11.webp" width="1600" height="1200" loading="lazy" alt="{{say:g11}}"></button></figure>
+<figure style="--k:0.7500;--w:900"><button type="button" class="zo"><img src="{{here}}photos/pod-12.webp" width="900" height="1200" loading="lazy" alt="{{say:g12}}"></button></figure>
+<figure style="--k:1.1367;--w:1364"><button type="button" class="zo"><img src="{{here}}photos/pod-13.webp" width="1364" height="1200" loading="lazy" alt="{{say:g13}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-14.webp" width="1600" height="1200" loading="lazy" alt="{{say:g14}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-15.webp" width="1600" height="1200" loading="lazy" alt="{{say:g15}}"></button></figure>
+<figure style="--k:1.3333;--w:1600"><button type="button" class="zo"><img src="{{here}}photos/pod-16.webp" width="1600" height="1200" loading="lazy" alt="{{say:g16}}"></button></figure>
+</div><button type="button" class="ar pv" hidden aria-label="{{say:prev}}"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="ar nx" hidden aria-label="{{say:next}}"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><p class="cnt" hidden><b>1</b> {{say:of}} 16</p></div>
+
+<div class="wrap">
+
+<section class="sec tease">
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/L7Um3scRrmc?autoplay=1" href="https://www.youtube.com/watch?v=L7Um3scRrmc" aria-label="{{say:play}}"><img src="{{here}}photos/tizer-1.webp" width="1280" height="720" loading="lazy" alt="{{say:a-t1}}"><span class="t">0:25</span></a><h2 class="code" aria-label="{{say:d15}}" title="{{say:d15}}"><b>18</b><b>05</b><b>2022</b></h2><p>{{say:z1}}</p></div>
+<div><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/wO6M2MhQUns?autoplay=1" href="https://www.youtube.com/watch?v=wO6M2MhQUns" aria-label="{{say:play}}"><img src="{{here}}photos/tizer-2.webp" width="1280" height="720" loading="lazy" alt="{{say:a-t2}}"><span class="t">0:26</span></a><h2 class="code" aria-label="{{say:d16}}" title="{{say:d16}}"><b>17</b><b>07</b><b>2022</b></h2><p>{{say:z2}}</p></div>
+</section>
+
+<section class="sec">
+<div class="form"><div>{{say:name}} <u></u></div><div>{{say:code}} <h2 class="code" aria-label="{{say:d2}}" title="{{say:d2}}"><b>29</b><b>07</b><b>2022</b></h2></div></div>
+<div class="intro">
+<p>{{say:i0}}</p>
+<p class="p">{{say:i2}}</p>
+</div>
+<ol class="steps">
+<li><b aria-hidden="true">1</b><span class="d"><img src="{{here}}photos/shag-1.webp" width="342" height="366" loading="lazy" alt=""></span>{{say:s1}}</li>
+<li><b aria-hidden="true">2</b><span class="d"><img src="{{here}}photos/shag-2.webp" width="351" height="361" loading="lazy" alt=""></span>{{say:s2}}</li>
+<li><b aria-hidden="true">3</b><span class="d"><img src="{{here}}photos/shag-4.webp" width="262" height="226" loading="lazy" alt="" style="max-height:80%"></span>{{say:s4}}</li>
+<li><b aria-hidden="true">4</b>{{say:s5}}</li>
+</ol>
+</section>
+
+<section class="sec"><p class="q near">{{say:k1}}</p></section>
+</div>
+
+<div class="door">
+<img class="wood" src="{{here}}photos/dver.webp" width="2600" height="1950" loading="lazy" alt="{{say:a-dver}}">
+<video class="peep" poster="{{here}}photos/vnutri.webp" data-src="{{here}}photos/vnutri.mp4" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+<button type="button" aria-label="{{say:look}}" aria-pressed="false"></button>
+</div>
+
+<div class="in">
+<div class="wrap">
+<section class="after">
+<blockquote class="q"><h2 class="code" aria-label="{{say:d3}}" title="{{say:d3}}"><b>07</b><b>06</b><b>2023</b></h2><p>{{say:k2}}</p></blockquote>
+</section>
+
+<section class="sec">
+<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/5hyUX3T8Jmg?autoplay=1" href="https://www.youtube.com/watch?v=5hyUX3T8Jmg" aria-label="{{say:play}}"><img src="{{here}}photos/troe.webp" width="1920" height="1080" loading="lazy" alt="{{say:a-troe}}"><span class="t">7:54</span></a>
+<div class="cast">
+<div><h2 class="code" aria-label="{{say:d4}}" title="{{say:d4}}"><b>13</b><b>07</b><b>2022</b></h2><h3>{{say:n4}}</h3><p>{{say:t4}}</p></div>
+<div><h2 class="code" aria-label="{{say:d5}}" title="{{say:d5}}"><b>14</b><b>07</b><b>2022</b></h2><h3>{{say:n5}}</h3><p>{{say:t5}}</p></div>
+<div><h2 class="code" aria-label="{{say:d6}}" title="{{say:d6}}"><b>15</b><b>07</b><b>2022</b></h2><h3>{{say:n6}}</h3><p>{{say:t6}}</p><p class="s">{{say:t6n}}</p></div>
+</div>
+</section>
+
+</div>
+
+<figure class="eye"><img src="{{here}}photos/glaz.webp" width="1600" height="1067" loading="lazy" alt="{{say:a-glaz}}"><p>{{say:see}}</p></figure>
+
+<div class="wrap">
+<section class="sec wall">
+<blockquote class="q"><h2 class="code" aria-label="{{say:d7}}" title="{{say:d7}}"><b>06</b><b>03</b><b>2023</b></h2><p>{{say:h1}}</p></blockquote>
+<blockquote class="q"><h2 class="code" aria-label="{{say:d8}}" title="{{say:d8}}"><b>19</b><b>07</b><b>2023</b></h2><p>{{say:h2}}</p></blockquote>
+<blockquote class="q"><h2 class="code" aria-label="{{say:d11}}" title="{{say:d11}}"><b>11</b><b>10</b><b>2023</b></h2><p>{{say:h5}}</p></blockquote>
+</section>
+
+<section class="end">
+<blockquote class="q"><h2 class="code" aria-label="{{say:d12}}" title="{{say:d12}}"><b>01</b><b>12</b><b>2023</b></h2><p>{{say:e1}}</p></blockquote>
+<figure><img src="{{here}}photos/dekabr.webp" width="512" height="640" loading="lazy" alt="{{say:a-dekabr}}"></figure>
+<blockquote class="q"><h2 class="code" aria-label="{{say:d13}}" title="{{say:d13}}"><b>21</b><b>02</b><b>2024</b></h2><p>{{say:e2}}</p><p>{{say:e3}}</p><p class="sum" style="margin-top:1.2em">{{say:e4}}</p></blockquote>
+<figure><img src="{{here}}photos/oskolki.webp" width="880" height="880" loading="lazy" alt="{{say:a-oskolki}}"></figure>
+</section>
+
+<section class="turn">
+<blockquote class="q"><h2 class="code" aria-label="{{say:d14}}" title="{{say:d14}}"><b>11</b><b>01</b><b>2026</b></h2><p>{{say:e5}}</p><p><a href="{{to:withheld}}">{{say:wh}}</a></p></blockquote>
+</section>
+
+<section class="sec foot">
+<ul class="posts">
+<li><span>01082020</span><a href="{{root}}blog/2020-08-01-tochka-evina/">{{say:b1}}</a></li>
+<li><span>11072022</span><a href="{{root}}starost/">{{say:b2}}</a></li>
+<li><span>13072022</span><a href="{{root}}daniela-krater-pamyati/">{{say:b3}}</a></li>
+<li><span>14072022</span><a href="{{root}}gregori-krater-pamyati/">{{say:b4}}</a></li>
+<li><span>15072022</span><a href="{{root}}denis-krater-pamyati/">{{say:b5}}</a></li>
+<li><span>15082022</span><a href="{{root}}tablichka/">{{say:b6}}</a></li>
+<li><span>17082022</span><a href="{{root}}dom-v-kotorom/">{{say:b7}}</a></li>
+<li><span>24102022</span><a href="{{root}}shershomen/">{{say:b8}}</a></li>
+<li><span>29122022</span><a href="{{root}}vosmiznachnyy-kod/">{{say:b9}}</a></li>
+<li><span>06032023</span><a href="{{root}}krater-pamyati-6-12/">{{say:b10}}</a></li>
+<li><span>07062023</span><a href="{{root}}krater-pamyati-9-12/">{{say:b11}}</a></li>
+<li><span>19072023</span><a href="{{root}}pro-muzhchin/">{{say:b12}}</a></li>
+<li><span>28082023</span><a href="{{root}}opyty/">{{say:b13}}</a></li>
+<li><span>13092023</span><a href="{{root}}nu-myau/">{{say:b14}}</a></li>
+<li><span>11102023</span><a href="{{root}}postoronnim-v/">{{say:b15}}</a></li>
+<li><span>01122023</span><a href="{{root}}magicheskiy-realizm/">{{say:b16}}</a></li>
+<li><span>21022024</span><a href="{{root}}krater-pamyati-dekompressiya/">{{say:b17}}</a></li>
+<li><span>11012026</span><a href="{{root}}sevis-del/">{{say:b18}}</a></li>
+</ul>
+<dl>
+<div><dt>{{say:c-photo}}</dt><dd>{{say:photo}}</dd></div>
+<div><dt>{{say:c-grim}}</dt><dd>Jelena Pidjasa</dd></div>
+<div><dt>{{say:c-viz}}</dt><dd>Valeria Duma</dd></div>
+<div><dt>{{say:c-mus}}</dt><dd><a href="{{to:mox}}">{{say:mus}}</a></dd></div>
+</dl>
+</section>
+</div>
+{{anchor:low}}
+</div>
+</main>
+<script>window.BLOG_WORDS={closePic:['Закрыть','Aizvērt','Close']}</script>
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+<script src="{{root}}shared/strip.js{{v}}" defer></script>
+<script>
+(()=>{
+// Код набирают по цифре. Без скрипта цифры просто стоят
+const codes=document.querySelectorAll('.code');
+codes.forEach(c=>{let n=0;c.querySelectorAll('b').forEach(b=>{b.innerHTML=[...b.textContent].map(x=>`<i style="--n:${n++}">${x}</i>`).join('')})});
+const lit=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lit');lit.unobserve(x.target)}}),{rootMargin:'0px 0px -18% 0px'});
+codes.forEach(c=>lit.observe(c));
+
+// Дверь: мышь у дырки или касание подводят глаз к ней, мышь за дверью или второе касание отводят
+const door=document.querySelector('.door'),v=door.querySelector('video'),b=door.querySelector('button'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let since=0;
+const look=on=>{if(on===door.classList.contains('on'))return;door.classList.toggle('on',on);b.setAttribute('aria-pressed',on);since=performance.now()};
+door.addEventListener('pointermove',e=>{
+if(e.pointerType!=='mouse'||door.classList.contains('on')||performance.now()-since<900)return;
+const h=b.getBoundingClientRect();
+if(Math.hypot(e.clientX-h.x-h.width/2,e.clientY-h.y-h.height/2)<h.width/2)look(true);
+});
+door.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')look(false)});
+door.addEventListener('click',()=>{if(performance.now()-since>700)look(!door.classList.contains('on'))});
+new IntersectionObserver(([x])=>{
+if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm)v.play().catch(()=>{})}
+else{v.pause();look(false)}
+},{rootMargin:'30% 0px'}).observe(door);
+})();
+</script>
+</body>
+</html>
