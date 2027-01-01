@@ -50,6 +50,8 @@ footer{margin-top:.7em}figcaption{padding-top:7px}
 .roll{--H:clamp(300px,59svh,760px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad)}.roll::-webkit-scrollbar{display:none}
 .roll figure{flex:none;scroll-snap-align:start}.roll button{display:block;border:0;padding:0;margin:0;background:#0b0b0b;cursor:zoom-in}.roll img{height:var(--H);width:auto}
 .roll:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.roll button:focus-visible{outline-offset:-3px}
+/* на компьютере лента вместе с часами помещается в первый экран */
+@media(min-width:900px){.roll{--H:clamp(300px,min(59svh,100svh - var(--e,0px) - clamp(325px,25.5vw,372px)),760px)}:lang(en) .roll{--e:30px}}
 .roll figcaption{height:var(--c);line-height:var(--c);padding:0}
 /* часы: стоят на месте, снимки едут над ними. Пока листаешь, минуты бегут от снимка к снимку; остановился, и мигает двоеточие, раз в секунду */
 .clk{font-size:clamp(30px,2.9vw,44px);font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.clk b{font-weight:inherit}.clk i{font-style:normal;display:inline-block;width:.36em;text-align:center;transform:translateY(-.06em);animation:tick 1s steps(1) infinite}.clk.run i{animation:none}@keyframes tick{50%{opacity:0}}
