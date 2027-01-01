@@ -157,9 +157,9 @@
   "end": "2024-01",
   "mine": null,
   "about": [
-   "Всё дело в том, что я вижу. Замечаю. Запоминаю. И даже если не вижу, то додумываю, придумываю, помню. Например, о тебе.",
-   "Lieta tāda, ka es redzu. Pamanu. Iegaumēju. Un pat ja neredzu, tad izdomāju, piedomāju, atceros. Piemēram, par tevi.",
-   "The thing is that I see things. And people. And remember them. And even if I don’t know them, I think things. About you, for example."
+   "Интерактивная инсталляция. Посетитель вводил уникальный код и попадал в цифровые архивы, где его видят со стороны трое исследователей.",
+   "Interaktīva instalācija. Apmeklētājs ievadīja unikālu kodu un nokļuva digitālajos arhīvos, kur viņu no malas redz trīs pētnieki.",
+   "An interactive installation. A visitor entered a unique code and got into digital archives where three researchers see them from the outside."
   ],
   "path": [
    "ru/krater-pamyati",
@@ -185,9 +185,9 @@
   "end": "",
   "mine": null,
   "about": [
-   "Художник висит, зрители говорят. Последняя страница твоя.",
-   "Mākslinieks karājas, skatītāji runā. Pēdējā lapa ir tava.",
-   "The artist hangs, the viewers talk. The last page is yours."
+   "Вторая часть трилогии Le Pendu. Исследование отношений художника и зрителя.",
+   "Triloģijas Le Pendu otrā daļa. Mākslinieka un skatītāja attiecību pētījums.",
+   "The second part of the Le Pendu trilogy. A study of the relationship between the artist and the viewer."
   ],
   "path": [
    "ru/le-pendu-kniga",
@@ -297,9 +297,9 @@
   "end": "2014-12",
   "mine": null,
   "about": [
-   "Режиссура, съёмка, монтаж: Денис Эвин. Музыка: Vadik Squarez, голоса: Edgars Gramsts, Justīne Šteina.",
-   "Režija, kamera, montāža: Deniss Evins. Mūzika: Vadik Squarez, balsis: Edgars Gramsts, Justīne Šteina.",
-   "Directing, camera, editing: Denis Evin. Music by Vadik Squarez, voice by Edgars Gramsts, Justīne Šteina."
+   "Латышская версия песни Sunscreen и клип к ней. Люди в кадре сами выбирали строчку, которая была для них важна.",
+   "Dziesmas Sunscreen latviešu versija un tās klips. Cilvēki kadrā paši izvēlējās rindu, kas viņiem bija svarīga.",
+   "The Latvian version of the song Sunscreen and its music video. The people on screen chose the line that mattered to them."
   ],
   "path": [
    "ru/aizsargkrems",
@@ -353,9 +353,9 @@
   "end": "",
   "mine": null,
   "about": [
-   "Театральная постановка, получившая неожиданное продолжение на экране в ответ на ограничения пандемии. Через полтора года вышла и на сцену. Я играю Его.",
-   "Teātra iestudējums, kas, reaģējot uz pandēmijas ierobežojumiem, guva negaidītu turpinājumu ekrānā. Pēc pusotra gada nonāca arī uz skatuves. Es spēlēju Viņu.",
-   "A theatre production that found an unexpected continuation on screen in response to pandemic restrictions. A year and a half later it reached the stage too. I play Him."
+   "Театральная постановка, получившая неожиданное продолжение на экране и в Зуме в ответ на ограничения пандемии ковида-19. Через полтора года вышла и на сцену.",
+   "Teātra iestudējums, kas, reaģējot uz Covid-19 pandēmijas ierobežojumiem, guva negaidītu turpinājumu ekrānā un Zoom. Pēc pusotra gada nonāca arī uz skatuves.",
+   "A theatre production that found an unexpected continuation on screen and on Zoom in response to the restrictions of the COVID-19 pandemic. A year and a half later it reached the stage too."
   ],
   "path": [
    "ru/27",
@@ -409,9 +409,9 @@
   "end": "",
   "mine": null,
   "about": [
-   "Режиссура, съёмка, монтаж: Денис Эвин. Голос за кадром: Julia Ruiz, музыка: Angelo Badalamenti.",
-   "Režija, kamera, montāža: Deniss Evins. Aizkadra balss: Julia Ruiz, mūzika: Angelo Badalamenti.",
-   "Directing, camera, editing: Denis Evin. Voiceover by Julia Ruiz, music by Angelo Badalamenti."
+   "Короткометражка, снятая в Ирландии по мотивам истории, которую героиня рассказала в Риге: про отношения и кашу с бананами.",
+   "Īsfilma, uzņemta Īrijā pēc stāsta motīviem, ko varone izstāstīja Rīgā: par attiecībām un putru ar banāniem.",
+   "A short film shot in Ireland, based on a story its heroine told in Riga about relationships and porridge with bananas."
   ],
   "path": [
    "ru/the-banana-theory",
@@ -605,9 +605,9 @@
   "end": "",
   "mine": null,
   "about": [
-   "Написал Рижскому Молочнику, чтобы пустили посмотреть, как делают сырки.",
-   "Uzrakstīju Rīgas Piensaimniekam, lai ielaiž paskatīties, kā taisa sieriņus.",
-   "Wrote to the Riga dairy asking them to let me in and see how curd bars are made."
+   "История моих отношений с, вероятно, самым важным символом кулинарной Латвии.",
+   "Stāsts par manām attiecībām ar, iespējams, svarīgāko kulinārās Latvijas simbolu.",
+   "The story of my relationship with what is probably the most important symbol of culinary Latvia."
   ],
   "path": [
    "ru/karums",
@@ -633,9 +633,9 @@
   "end": "",
   "mine": null,
   "about": [
-   "Я выбрал любого рода световые дефекты, light glitch. С тех пор мир стал играть со мной в интересную игру.",
-   "Es izvēlējos visa veida gaismas defektus, light glitch. Kopš tā laika pasaule spēlē ar mani interesantu spēli.",
-   "I chose light defects of every kind, the light glitch. Since then the world has been playing an interesting game with me."
+   "Коллекция моргающего света со всего мира, открытая для всех. В ночи кто-то на другом конце света думает о тебе.",
+   "Mirgojošas gaismas kolekcija no visas pasaules, atvērta visiem. Naktī kāds otrā pasaules malā domā par tevi.",
+   "A collection of flickering light from all over the world, open to everyone. In the night, someone on the other side of the world is thinking of you."
   ],
   "path": [
    "ru/elektrosula",
