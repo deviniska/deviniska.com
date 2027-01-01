@@ -38,7 +38,7 @@ footer{margin-top:.7em}figcaption{padding-top:7px}
 .list{margin-top:clamp(84px,9.5vw,150px);padding:22px 0 40px;border-top:1px solid #4a4945}
 .list h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:.6em}
 .list ul{list-style:none}.list li{display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding:.28em 0;font-variant-numeric:tabular-nums}.list li>:first-child{color:var(--dim)}
-.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;padding-top:12px}.top img{max-width:520px}.top .big{margin-top:.9em;max-width:25em}.top dl{margin-top:34px;max-width:38em}
+.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;padding-top:12px}.top img{max-width:520px}.top .big{margin-top:.9em;max-width:25em}.top .in{margin-top:.9em;max-width:34em}.top dl{margin-top:34px;max-width:38em}
 .words{align-items:start}
 /* каталог: полоса страниц, на широком экране по две, на телефоне по одной. Все страницы одного роста, его задаёт самый длинный текст */
 .book{margin-top:clamp(84px,9.5vw,150px);max-width:max(1040px,calc((100svh - 170px)*1.69));scroll-margin-top:20px}
@@ -81,7 +81,7 @@ body{font-size:17px}
 <main>
 <header class="two top">
 <img src="{{here}}photos/oblozhka.webp" width="1100" height="1342" alt="{{say:a-cover}}" fetchpriority="high">
-<div><h1>{{title}}</h1><p class="big">{{say:lead}} <a href="#card">{{say:lead2}}</a></p>
+<div><h1>{{title}}</h1><p class="big">{{say:what}}</p><p class="in">{{say:lead}} <a href="#card">{{say:lead2}}</a></p>
 <dl>
 <div><dt>{{say:c1}}</dt><dd>{{say:v1}}</dd></div>
 <div><dt>{{say:c2}}</dt><dd>{{say:v2}}</dd></div>
@@ -90,11 +90,6 @@ body{font-size:17px}
 <div><dt>{{say:c5}}</dt><dd><a href="{{to:le-pendu}}">{{say:v5}}</a></dd></div>
 </dl></div>
 </header>
-
-<section class="sec two words">
-<blockquote><p class="big">{{say:q1}}</p><footer>30.05.2017, <a href="{{root}}tsikl/">{{say:tsikl}}</a></footer></blockquote>
-<blockquote><p>{{say:q2}}</p><footer>{{say:q2f}}</footer></blockquote>
-</section>
 
 <section class="book" id="book" aria-label="{{say:book}}">
 <div class="leaf" tabindex="0">
@@ -129,6 +124,11 @@ body{font-size:17px}
 <blockquote><p class="big">{{say:f1}}</p><footer>19.05.2017, Facebook</footer></blockquote>
 </section>
 <div class="row" style="margin-top:clamp(18px,2.2vw,32px)"><figure style="--r:1.4995"><img src="{{here}}photos/prishchepki.webp" width="1366" height="911" alt="{{say:a-prish}}" loading="lazy" decoding="async"><figcaption>20.05.2017. {{say:ph}}</figcaption></figure><figure style="--r:1.5000"><img src="{{here}}photos/petlya.webp" width="1347" height="898" alt="{{say:a-petlya}}" loading="lazy" decoding="async"><figcaption>20.05.2017. {{say:ph}}</figcaption></figure></div>
+<section class="sec two words">
+<blockquote><p class="big">{{say:q1}}</p><footer>30.05.2017, <a href="{{root}}tsikl/">{{say:tsikl}}</a></footer></blockquote>
+<blockquote><p>{{say:q2}}</p><footer>{{say:q2f}}</footer></blockquote>
+</section>
+
 <div class="list two">
 <div><h2>{{say:l1}}</h2><ul>
 <li><span>11.05.2017</span><a href="{{root}}syncronized-parallel-randomness/" lang="en">Syncronized Parallel Randomness</a></li>
