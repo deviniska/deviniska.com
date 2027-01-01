@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
 <link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
 <style>
-/* Архив перформанса. Живая деталь одна: рот, который зритель нарисовал на лбу. Он дышит, а под касанием говорит словами зрителей */
+/* Архив перформанса: сначала снимки и что это было, потом концепция, остальное ниже (Денис, 01.01.2027). Живая деталь одна: рот, который зритель нарисовал на лбу. Он дышит, а под касанием говорит словами зрителей */
 :root{color-scheme:dark;--bg:#060606;--ink:#f3f2ef;--dim:#a19f99;--x:clamp(16px,3.6vw,56px)}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -42,8 +42,23 @@ footer{margin-top:.7em}figcaption{padding-top:7px}
 .film span{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(10px,1.6vw,22px);display:flex;align-items:center;gap:.6em;font-size:clamp(17px,1.7vw,24px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .film span::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .film iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.head{padding-top:26px}.head .big{margin-top:.8em;max-width:31em}.head dl{padding-top:12px}
+.head{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding-top:14px}.head h1{margin:-.06em 0 0 -.05em}.what{font-size:clamp(17px,1.42vw,21px);line-height:1.45;max-width:40em}
 .bill{align-items:start}
+/* архив: все 42 снимка Дмитрия Булкина в порядке съёмки, целиком, без обрезки */
+.arc{margin-top:clamp(22px,2.6vw,38px);container-type:inline-size}
+.reel{--pad:calc((100vw - 100cqi)/2);--c:clamp(50px,4.4vw,64px);position:relative;margin:0 calc(50% - 50vw)}
+.roll{--H:clamp(300px,59svh,760px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad)}.roll::-webkit-scrollbar{display:none}
+.roll figure{flex:none;scroll-snap-align:start}.roll button{display:block;border:0;padding:0;margin:0;background:#0b0b0b;cursor:zoom-in}.roll img{height:var(--H);width:auto}
+.roll:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.roll button:focus-visible{outline-offset:-3px}
+.roll figcaption{height:var(--c);line-height:var(--c);padding:0}
+/* часы: стоят на месте, снимки едут над ними. Пока листаешь, минуты бегут от снимка к снимку; остановился, и мигает двоеточие, раз в секунду */
+.clk{font-size:clamp(30px,2.9vw,44px);font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.clk b{font-weight:inherit}.clk i{font-style:normal;display:inline-block;width:.36em;text-align:center;transform:translateY(-.06em);animation:tick 1s steps(1) infinite}.clk.run i{animation:none}@keyframes tick{50%{opacity:0}}
+.reel .clk{position:absolute;left:0;bottom:0;height:var(--c);line-height:var(--c);padding:0 20px 0 var(--pad);background:var(--bg)}
+.turn{position:absolute;right:0;bottom:0;height:var(--c);display:flex;align-items:center;padding:0 var(--pad) 0 14px;background:var(--bg)}.by{font-size:16px;margin-top:6px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#050505;color:var(--ink);overflow:hidden}dialog::backdrop{background:#050505}
+dialog{align-content:center}dialog img{width:100%;height:calc(100dvh - 56px);max-height:1080px;margin-bottom:56px;object-fit:contain;cursor:zoom-out}dialog .clk{position:absolute;left:var(--x);bottom:0;line-height:56px;font-size:30px}
+dialog .ar{position:absolute;bottom:6px}dialog .pv{right:calc(var(--x) + 88px)}dialog .nx{right:calc(var(--x) + 44px)}dialog .x{right:var(--x)}.ar:disabled{color:#5a5853;background:none;cursor:default}
+.idea h2{margin-bottom:.9em}
 .row{display:flex;gap:clamp(6px,.9vw,14px);margin-top:clamp(18px,2.2vw,32px)}.row figure{flex:var(--r) 1 0;min-width:0}
 .prep .two{margin-top:26px}.prep .two+.row{margin-top:clamp(28px,3.4vw,52px)}
 .word{margin-top:clamp(36px,4.4vw,68px)}
@@ -78,7 +93,7 @@ footer{margin-top:.7em}figcaption{padding-top:7px}
 .third{min-height:92vh;display:flex;flex-direction:column;justify-content:center;margin-top:clamp(60px,7vw,110px)}
 @media(max-width:820px){
 body{font-size:17px}
-.two{grid-template-columns:minmax(0,1fr);gap:28px}
+.two,.head{grid-template-columns:minmax(0,1fr);gap:28px}.head{gap:14px;padding-top:8px}
 .row.wide{flex-direction:column}.row.wide figure{flex:none}.essay{columns:1}
 .act{display:grid;grid-template-columns:1fr 1.1fr;align-items:end}.act p{grid-column:1/-1;padding:16px 0 44px}.tri{grid-template-columns:minmax(0,1fr)}
 .game .flip{grid-template-columns:minmax(0,1fr)}.game .flip>figure{order:0}
@@ -94,9 +109,65 @@ body{font-size:17px}
 {{anchor}}
 <div class="wrap">
 <main>
-<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/kzYllBdSwBg?autoplay=1" href="https://www.youtube.com/watch?v=kzYllBdSwBg" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="2000" height="1125" alt="{{say:a-film}}" fetchpriority="high"><span>1:05</span></a>
 <header class="head two">
-<div><h1 lang="fr">{{title}}</h1><blockquote><p class="big">{{say:lead}}</p><footer>{{say:leadf}}</footer></blockquote></div>
+<h1 lang="fr">{{title}}</h1>
+<p class="what">{{say:o1}}</p>
+</header>
+
+<section class="arc" id="arc" aria-label="{{say:c3}}">
+<div class="reel"><div class="roll" tabindex="0">
+<figure id="k1"><button type="button"><img src="{{here}}photos/bulkin/01.webp" width="533" height="800" alt="{{say:b1}}" loading="lazy" decoding="async"></button><figcaption>13:57</figcaption></figure>
+<figure id="k2"><button type="button"><img src="{{here}}photos/bulkin/02.webp" width="533" height="800" alt="{{say:b2}}" loading="lazy" decoding="async"></button><figcaption>14:04</figcaption></figure>
+<figure id="k3"><button type="button"><img src="{{here}}photos/bulkin/03.webp" width="523" height="800" alt="{{say:b3}}" loading="lazy" decoding="async"></button><figcaption>14:04</figcaption></figure>
+<figure id="k4"><button type="button"><img src="{{here}}photos/bulkin/04.webp" width="533" height="800" alt="{{say:b4}}" loading="lazy" decoding="async"></button><figcaption>14:12</figcaption></figure>
+<figure id="k5"><button type="button"><img src="{{here}}photos/bulkin/05.webp" width="800" height="533" alt="{{say:b5}}" loading="lazy" decoding="async"></button><figcaption>14:20</figcaption></figure>
+<figure id="k6"><button type="button"><img src="{{here}}photos/bulkin/06.webp" width="800" height="533" alt="{{say:b6}}" loading="lazy" decoding="async"></button><figcaption>14:23</figcaption></figure>
+<figure id="k7"><button type="button"><img src="{{here}}photos/bulkin/07.webp" width="533" height="800" alt="{{say:b7}}" loading="lazy" decoding="async"></button><figcaption>14:29</figcaption></figure>
+<figure id="k8"><button type="button"><img src="{{here}}photos/bulkin/08.webp" width="510" height="800" alt="{{say:b8}}" loading="lazy" decoding="async"></button><figcaption>14:35</figcaption></figure>
+<figure id="k9"><button type="button"><img src="{{here}}photos/bulkin/09.webp" width="532" height="800" alt="{{say:b9}}" loading="lazy" decoding="async"></button><figcaption>14:35</figcaption></figure>
+<figure id="k10"><button type="button"><img src="{{here}}photos/bulkin/10.webp" width="533" height="800" alt="{{say:b10}}" loading="lazy" decoding="async"></button><figcaption>14:36</figcaption></figure>
+<figure id="k11"><button type="button"><img src="{{here}}photos/bulkin/11.webp" width="509" height="800" alt="{{say:b10}}" loading="lazy" decoding="async"></button><figcaption>14:36</figcaption></figure>
+<figure id="k12"><button type="button"><img src="{{here}}photos/bulkin/12.webp" width="560" height="800" alt="{{say:b10}}" loading="lazy" decoding="async"></button><figcaption>14:36</figcaption></figure>
+<figure id="k13"><button type="button"><img src="{{here}}photos/bulkin/13.webp" width="370" height="800" alt="{{say:b13}}" loading="lazy" decoding="async"></button><figcaption>14:36</figcaption></figure>
+<figure id="k14"><button type="button"><img src="{{here}}photos/bulkin/14.webp" width="533" height="800" alt="{{say:b14}}" loading="lazy" decoding="async"></button><figcaption>15:04</figcaption></figure>
+<figure id="k15"><button type="button"><img src="{{here}}photos/bulkin/15.webp" width="800" height="533" alt="{{say:b15}}" loading="lazy" decoding="async"></button><figcaption>15:10</figcaption></figure>
+<figure id="k16"><button type="button"><img src="{{here}}photos/bulkin/16.webp" width="533" height="800" alt="{{say:b16}}" loading="lazy" decoding="async"></button><figcaption>15:10</figcaption></figure>
+<figure id="k17"><button type="button"><img src="{{here}}photos/bulkin/17.webp" width="800" height="533" alt="{{say:b17}}" loading="lazy" decoding="async"></button><figcaption>15:12</figcaption></figure>
+<figure id="k19"><button type="button"><img src="{{here}}photos/bulkin/19.webp" width="800" height="715" alt="{{say:b19}}" loading="lazy" decoding="async"></button><figcaption>15:18</figcaption></figure>
+<figure id="k20"><button type="button"><img src="{{here}}photos/bulkin/20.webp" width="800" height="533" alt="{{say:b20}}" loading="lazy" decoding="async"></button><figcaption>15:18</figcaption></figure>
+<figure id="k21"><button type="button"><img src="{{here}}photos/bulkin/21.webp" width="785" height="800" alt="{{say:b21}}" loading="lazy" decoding="async"></button><figcaption>15:27</figcaption></figure>
+<figure id="k22"><button type="button"><img src="{{here}}photos/bulkin/22.webp" width="800" height="731" alt="{{say:b21}}" loading="lazy" decoding="async"></button><figcaption>15:27</figcaption></figure>
+<figure id="k23"><button type="button"><img src="{{here}}photos/bulkin/23.webp" width="451" height="800" alt="{{say:b23}}" loading="lazy" decoding="async"></button><figcaption>15:27</figcaption></figure>
+<figure id="k24"><button type="button"><img src="{{here}}photos/bulkin/24.webp" width="657" height="800" alt="{{say:b24}}" loading="lazy" decoding="async"></button><figcaption>15:31</figcaption></figure>
+<figure id="k25"><button type="button"><img src="{{here}}photos/bulkin/25.webp" width="697" height="800" alt="{{say:b25}}" loading="lazy" decoding="async"></button><figcaption>15:41</figcaption></figure>
+<figure id="k26"><button type="button"><img src="{{here}}photos/bulkin/26.webp" width="800" height="533" alt="{{say:b26}}" loading="lazy" decoding="async"></button><figcaption>15:46</figcaption></figure>
+<figure id="k27"><button type="button"><img src="{{here}}photos/bulkin/27.webp" width="800" height="571" alt="{{say:b26}}" loading="lazy" decoding="async"></button><figcaption>15:47</figcaption></figure>
+<figure id="k28"><button type="button"><img src="{{here}}photos/bulkin/28.webp" width="800" height="517" alt="{{say:b28}}" loading="lazy" decoding="async"></button><figcaption>15:48</figcaption></figure>
+<figure id="k29"><button type="button"><img src="{{here}}photos/bulkin/29.webp" width="533" height="800" alt="{{say:b29}}" loading="lazy" decoding="async"></button><figcaption>15:57</figcaption></figure>
+<figure id="k32"><button type="button"><img src="{{here}}photos/bulkin/32.webp" width="800" height="708" alt="{{say:b32}}" loading="lazy" decoding="async"></button><figcaption>15:59</figcaption></figure>
+<figure id="k34"><button type="button"><img src="{{here}}photos/bulkin/34.webp" width="800" height="658" alt="{{say:b34}}" loading="lazy" decoding="async"></button><figcaption>15:59</figcaption></figure>
+<figure id="k35"><button type="button"><img src="{{here}}photos/bulkin/35.webp" width="533" height="800" alt="{{say:b35}}" loading="lazy" decoding="async"></button><figcaption>16:01</figcaption></figure>
+<figure id="k30"><button type="button"><img src="{{here}}photos/bulkin/30.webp" width="544" height="800" alt="{{say:b30}}" loading="lazy" decoding="async"></button><figcaption>16:03</figcaption></figure>
+<figure id="k31"><button type="button"><img src="{{here}}photos/bulkin/31.webp" width="592" height="800" alt="{{say:b30}}" loading="lazy" decoding="async"></button><figcaption>16:04</figcaption></figure>
+<figure id="k33"><button type="button"><img src="{{here}}photos/bulkin/33.webp" width="680" height="800" alt="{{say:b33}}" loading="lazy" decoding="async"></button><figcaption>16:05</figcaption></figure>
+<figure id="k36"><button type="button"><img src="{{here}}photos/bulkin/36.webp" width="533" height="800" alt="{{say:b36}}" loading="lazy" decoding="async"></button><figcaption>16:11</figcaption></figure>
+<figure id="k37"><button type="button"><img src="{{here}}photos/bulkin/37.webp" width="533" height="800" alt="{{say:b37}}" loading="lazy" decoding="async"></button><figcaption>16:11</figcaption></figure>
+<figure id="k38"><button type="button"><img src="{{here}}photos/bulkin/38.webp" width="546" height="800" alt="{{say:b38}}" loading="lazy" decoding="async"></button><figcaption>16:14</figcaption></figure>
+<figure id="k39"><button type="button"><img src="{{here}}photos/bulkin/39.webp" width="569" height="800" alt="{{say:b39}}" loading="lazy" decoding="async"></button><figcaption>16:30</figcaption></figure>
+<figure id="k40"><button type="button"><img src="{{here}}photos/bulkin/40.webp" width="578" height="800" alt="{{say:b40}}" loading="lazy" decoding="async"></button><figcaption>16:39</figcaption></figure>
+<figure id="k41"><button type="button"><img src="{{here}}photos/bulkin/41.webp" width="800" height="510" alt="{{say:b41}}" loading="lazy" decoding="async"></button><figcaption>16:40</figcaption></figure>
+<figure id="k42"><button type="button"><img src="{{here}}photos/bulkin/42.webp" width="800" height="533" alt="{{say:b42}}" loading="lazy" decoding="async"></button><figcaption>16:45</figcaption></figure>
+<figure id="k43"><button type="button"><img src="{{here}}photos/bulkin/43.webp" width="580" height="800" alt="{{say:b43}}" loading="lazy" decoding="async"></button><figcaption>16:45</figcaption></figure>
+</div>
+<p class="clk" aria-hidden="true" hidden><b>15</b><i>:</i><b>04</b></p>
+<div class="turn"><button type="button" class="ar pv" aria-label="{{say:aprev}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="ar nx" aria-label="{{say:anext}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+<p class="by">{{say:ph}}</p>
+<dialog aria-label="{{say:c3}}"><img alt=""><p class="clk"><b></b><i>:</i><b></b></p><button type="button" class="ar pv" aria-label="{{say:aprev}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="ar nx" aria-label="{{say:anext}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button><button type="button" class="ar x" aria-label="{{say:close}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></dialog>
+</section>
+
+<section class="sec two">
+<div><blockquote><p class="big">{{say:g0}}</p><footer>14.05.2015, <a href="{{root}}blog/2015-05-14-igra/">{{say:igra}}</a></footer></blockquote>
+<blockquote class="euro"><p>{{say:lead}}</p><footer>{{say:leadf}}</footer></blockquote></div>
 <dl>
 <div><dt>{{say:c1}}</dt><dd>{{say:v1}}</dd></div>
 <div><dt>{{say:c2}}</dt><dd>{{say:v2}}</dd></div>
@@ -105,7 +176,16 @@ body{font-size:17px}
 <div><dt>{{say:c4}}</dt><dd>Norma Tanega, You’re Dead</dd></div>
 <div><dt>{{say:c5}}</dt><dd><a href="{{to:le-pendu-book}}">{{say:v5}}</a></dd></div>
 </dl>
-</header>
+</section>
+
+<section class="sec idea"><h2>{{say:h-idea}}</h2><blockquote class="essay"><p>{{say:e1}}</p><p>{{say:e2}}</p><p>{{say:e3}}</p><p>{{say:e4}}</p></blockquote><footer>{{say:ef}}</footer></section>
+
+<section class="sec">
+<div class="tri"><div class="act"><img src="{{here}}photos/r-viselnik.webp" width="552" height="1040" alt="{{say:r1}}" loading="lazy" decoding="async"><img src="{{here}}photos/viselnik.webp" width="1000" height="1709" alt="{{say:a-viselnik}}" loading="lazy" decoding="async"><p class="verse">{{say:s1}}</p></div><div class="act"><img src="{{here}}photos/r-vampir.webp" width="552" height="1040" alt="{{say:r2}}" loading="lazy" decoding="async"><img src="{{here}}photos/vampir.webp" width="1000" height="1709" alt="{{say:a-vampir}}" loading="lazy" decoding="async"><p class="verse">{{say:s2}}</p></div><div class="act"><img src="{{here}}photos/r-pendu.webp" width="552" height="1040" alt="{{say:r3}}" loading="lazy" decoding="async"><img src="{{here}}photos/pendu.webp" width="1000" height="1709" alt="{{say:a-pendu}}" loading="lazy" decoding="async"><p class="verse">{{say:s3}}</p></div></div>
+<footer class="from">29.04.2015, <a href="{{root}}blog/2015-04-29-le-pendu-stihotvorenie/">{{say:poem}}</a></footer>
+</section>
+
+<section class="sec"><a class="film yt" data-src="https://www.youtube-nocookie.com/embed/kzYllBdSwBg?autoplay=1" href="https://www.youtube.com/watch?v=kzYllBdSwBg" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="2000" height="1125" alt="{{say:a-film}}" loading="lazy" decoding="async"><span>1:05</span></a></section>
 
 <section class="sec two bill">
 <div><blockquote><p class="big">{{say:bill1}}</p><p class="big">{{say:bill2}}</p><footer>{{say:billf}}</footer></blockquote>
@@ -125,13 +205,6 @@ body{font-size:17px}
 <blockquote><p>{{say:p3}}</p><footer>06.05.2015, Facebook</footer></blockquote>
 </div>
 <div class="row wide"><figure style="--r:1.7766"><img src="{{here}}photos/mashina.webp" width="1400" height="788" alt="{{say:a-mashina}}" loading="lazy" decoding="async"><figcaption>05.05.2015, 20:56</figcaption></figure><figure style="--r:0.6494"><img src="{{here}}photos/utro.webp" width="900" height="1386" alt="{{say:a-utro}}" loading="lazy" decoding="async"><figcaption>06.05.2015, 11:44</figcaption></figure></div>
-</section>
-
-<section class="sec"><blockquote class="essay"><p>{{say:e1}}</p><p>{{say:e2}}</p><p>{{say:e3}}</p><p>{{say:e4}}</p></blockquote><footer>{{say:ef}}</footer></section>
-
-<section class="sec">
-<div class="tri"><div class="act"><img src="{{here}}photos/r-viselnik.webp" width="552" height="1040" alt="{{say:r1}}" loading="lazy" decoding="async"><img src="{{here}}photos/viselnik.webp" width="1000" height="1709" alt="{{say:a-viselnik}}" loading="lazy" decoding="async"><p class="verse">{{say:s1}}</p></div><div class="act"><img src="{{here}}photos/r-vampir.webp" width="552" height="1040" alt="{{say:r2}}" loading="lazy" decoding="async"><img src="{{here}}photos/vampir.webp" width="1000" height="1709" alt="{{say:a-vampir}}" loading="lazy" decoding="async"><p class="verse">{{say:s2}}</p></div><div class="act"><img src="{{here}}photos/r-pendu.webp" width="552" height="1040" alt="{{say:r3}}" loading="lazy" decoding="async"><img src="{{here}}photos/pendu.webp" width="1000" height="1709" alt="{{say:a-pendu}}" loading="lazy" decoding="async"><p class="verse">{{say:s3}}</p></div></div>
-<footer class="from">29.04.2015, <a href="{{root}}blog/2015-04-29-le-pendu-stihotvorenie/">{{say:poem}}</a></footer>
 </section>
 
 <figure class="hall"><img src="{{here}}photos/zal.webp" width="2400" height="1350" alt="{{say:a-zal}}" loading="lazy" decoding="async"></figure>
@@ -181,6 +254,28 @@ body{font-size:17px}
 {{anchor:low}}
 <script src="{{root}}shared/video.js{{v}}" defer></script>
 <script>
+// Архив: лента снимков по порядку, часы и просмотр во весь экран. Лента открывается на начале перформанса, подготовка левее
+(()=>{const a=document.getElementById('arc'),r=a.querySelector('.roll'),F=[...r.children],d=a.querySelector('dialog'),B=a.querySelector('.turn'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const I=F.map(f=>f.querySelector('img')),pad=()=>parseFloat(getComputedStyle(r).paddingLeft),at=k=>F[k].offsetLeft-F[0].offsetLeft;
+// часы: M это минуты каждого снимка. set ставит время, run догоняет его за ms
+const M=F.map(f=>{const[h,m]=f.querySelector('figcaption').textContent.split(':');return h*60+ +m}),C=a.querySelector('.reel .clk'),two=n=>String(n).padStart(2,'0');
+const set=(c,m)=>{c.m=m;const q=Math.floor(m+.02),b=c.querySelectorAll('b');b[0].textContent=two(Math.floor(q/60));b[1].textContent=two(q%60)};
+const run=(c,to,ms)=>{cancelAnimationFrame(c.q);const from=c.m??to;if(calm.matches||from===to){set(c,to);c.classList.remove('run');return}c.classList.add('run');const t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/ms);set(c,p<1?from+(to-from)*(1-(1-p)**3):to);if(p<1)c.q=requestAnimationFrame(f);else c.classList.remove('run')};c.q=requestAnimationFrame(f)};
+let rest=0;const clock=()=>{if(calm.matches)return run(C,M[first()],0);const x=r.scrollLeft;let k=0;while(k<F.length-1&&at(k+1)<=x+1)k++;const g=k<F.length-1?Math.max(0,Math.min(1,(x-at(k))/(at(k+1)-at(k)))):0;cancelAnimationFrame(C.q);set(C,M[k]+((M[k+1]??M[k])-M[k])*(g<.01?0:g));C.classList.add('run');clearTimeout(rest);rest=setTimeout(()=>run(C,M[first()],260),150)};
+const near=k=>{for(let j=Math.max(0,k-3);j<k+8&&j<I.length;j++)I[j].loading='eager'};
+const go=(k,now)=>{near(k);r.scrollTo({left:at(k),behavior:now||calm.matches?'instant':'smooth'})};
+const first=()=>F.findIndex((f,k)=>at(k)+f.offsetWidth/2>r.scrollLeft);
+const fit=()=>{const w=r.clientWidth;near(first());B.querySelector('.pv').disabled=r.scrollLeft<4;B.querySelector('.nx').disabled=r.scrollLeft>Math.min(at(F.length-1),r.scrollWidth-w)-4};
+// стрелка листает на столько снимков, сколько их видно целиком
+const turn=s=>{const k=first(),w=r.clientWidth-pad();let j=k;if(s>0){while(j<F.length-1&&at(j+1)+F[j+1].offsetWidth-r.scrollLeft<=w)j++;j=Math.min(F.length-1,Math.max(j+1,k+1))}else{while(j>0&&at(k)-at(j-1)<=w)j--;if(j===k)j=Math.max(0,k-1)}go(j)};
+B.querySelector('.pv').onclick=()=>turn(-1);B.querySelector('.nx').onclick=()=>turn(1);
+let w=0;r.addEventListener('scroll',()=>{w||(w=requestAnimationFrame(()=>{w=0;fit();clock()}))},{passive:true});addEventListener('resize',fit);
+let z=0;const big=d.querySelector('img'),cap=d.querySelector('.clk'),show=k=>{z=(k+F.length)%F.length;big.src=I[z].src;big.alt=I[z].alt;run(cap,M[z],d.open?600:0)};
+F.forEach((f,k)=>f.querySelector('button').onclick=()=>{cap.m=M[k];show(k);d.showModal();document.documentElement.style.overflow='hidden'});
+d.querySelector('.pv').onclick=()=>show(z-1);d.querySelector('.nx').onclick=()=>show(z+1);big.onclick=d.querySelector('.x').onclick=()=>d.close();d.onclose=()=>{document.documentElement.style.overflow='';go(z,1)};
+d.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();show(z+s)}};let tx;d.ontouchstart=e=>tx=e.touches[0].clientX;d.ontouchend=e=>{const q=e.changedTouches[0].clientX-tx;if(Math.abs(q)>45)show(z+(q<0?1:-1))};
+r.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();turn(s)}};
+go(F.findIndex(f=>f.id==='k14'),1);fit();run(C,M[first()],0);C.hidden=false})();
 // Рот на лбу дрожит. Касание рта или стрелки у счёта, и рот говорит: это отзыв зрителя, все десять написаны 6 мая 2015
 (()=>{const b=document.getElementById('mouth'),s=[...b.querySelectorAll('.said>div')],n=b.querySelector('.n'),l=b.querySelector('.lips');let i=0;
 const go=d=>{l.classList.remove('say');void l.offsetWidth;l.classList.add('say');s[i].classList.remove('on');i=(i+d+s.length)%s.length;s[i].classList.add('on');n.textContent=i+1+' / '+s.length};
