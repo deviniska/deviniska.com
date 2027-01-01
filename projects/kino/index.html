@@ -26,8 +26,9 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .wrap{max-width:1560px;margin:0 auto;padding:0 var(--x)}
 .src{display:block;margin-top:.8em;font-size:15px;line-height:1.45;font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
-h1{padding:clamp(24px,2.7vw,42px) 0 clamp(20px,2vw,32px);font-weight:500;font-size:min(17vw,150px);line-height:.95;letter-spacing:-.045em}
-.film{position:relative;display:block;width:min(100%,max(640px,calc((100svh - 270px)*16/9)));margin:0 auto;background:#000}
+.lead{max-width:46em;padding-bottom:clamp(16px,1.7vw,26px);font-size:clamp(19px,1.6vw,24px);line-height:1.38;letter-spacing:-.01em}
+h1{padding:clamp(18px,1.8vw,28px) 0 clamp(12px,1.1vw,18px);font-weight:500;font-size:min(17vw,128px);line-height:.95;letter-spacing:-.045em}
+.film{position:relative;display:block;width:min(100%,max(640px,calc((100svh - 300px)*16/9)));margin:0 auto;background:#000}
 .film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
 .t{position:absolute;display:flex;align-items:center;gap:.55em;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:#000;background:var(--ink);border-radius:2em}
 .t::before{content:"";width:.9em;height:1.05em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -83,6 +84,7 @@ body{font-size:17px}
 <main>
 <div class="wrap">
 <h1>{{title}}</h1>
+<p class="lead">{{say:lead}}</p>
 <a class="film yt" data-src="https://www.youtube-nocookie.com/embed/fdAfXg4CniI?autoplay=1" href="https://www.youtube.com/watch?v=fdAfXg4CniI" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="1280" height="720" alt="{{say:a-film}}" fetchpriority="high"><span class="t">4:00</span></a>
 <dl class="facts">
 <div><dt>{{say:c1}}</dt><dd>Denis Evin</dd></div>
