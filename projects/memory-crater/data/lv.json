@@ -1,7 +1,7 @@
 {
  "pages": {
   "phrase": "Lieta tāda, ka es redzu. Pamanu. Iegaumēju. Un pat ja neredzu, tad izdomāju, piedomāju, atceros. Piemēram, par tevi.",
-  "what": "Cilvēks pieteicās, saņēma astoņu ciparu kodu un nāca viens. Iekšā stāvēja spogulis no simt atvērtiem cietajiem diskiem. Kods ieslēdza video, kas ierakstīts tikai viņam.",
+  "what": "Interaktīva instalācija. Katrs apmeklētājs ievadīja unikālu kodu un ieguva piekļuvi digitālajiem arhīviem, kuros viņu no malas redz visi trīs pētnieki. Auksts fotogrāfiju arhīvs no sociālajiem tīkliem (cold backup) pēkšņi atdzīvojās instalācijas autora balsī, kurš uz to visu skatās. Digitālais pārvērtās siltā analogajā. Emocijā. Satikšanās mirklī.",
   "c-where": "Kur",
   "where": "Garāža VEF kvartālā, Rīgā",
   "c-when": "Kad",
@@ -117,6 +117,8 @@
   "g13": "Plēvē ietīts spogulis stāv ārā pie mājas sienas",
   "g14": "Plēvē ietīts spogulis jau garāžā, uz galda pie tālākās sienas",
   "g15": "Trīs Montēņa “Eseju” sējumi pretī disku spogulim",
-  "g16": "Garāža pirms filmēšanas: spogulis rāmī, gaismas uz statīviem, paklājs"
+  "g16": "Garāža pirms filmēšanas: spogulis rāmī, gaismas uz statīviem, paklājs",
+  "c-in": "Iekšā",
+  "in": "Spogulis no simt atvērtiem cietajiem diskiem"
  }
 }
