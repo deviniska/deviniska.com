@@ -29,22 +29,24 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1560px;margin:0 auto;padding:0 var(--x)}
 /* банан в строке: вчетверо шире высоты заглавной буквы, как в заставке */
 h1 img,.tale img{display:inline-block;width:2.75em;max-width:none;margin:-.5em .08em;vertical-align:.17em}
-h1{padding:clamp(24px,2.7vw,42px) 0 clamp(32px,3.6vw,56px);font-weight:500;font-size:min(9.1vw,148px);line-height:1;letter-spacing:-.025em;white-space:nowrap}
+/* сначала фильм и о чём он, потом рассказ целиком, ниже откуда он взялся (Денис, 01.01.2027) */
+.lead{max-width:46em;padding-bottom:clamp(16px,1.7vw,26px);font-size:clamp(19px,1.6vw,24px);line-height:1.38;letter-spacing:-.01em}
+h1{padding:clamp(20px,2.2vw,34px) 0 clamp(20px,2.2vw,34px);font-weight:500;font-size:min(9.1vw,126px);line-height:1;letter-spacing:-.025em;white-space:nowrap}
 /* до нажатия кадр ниже, чтобы кнопка была видна на первом экране, ролик потом встаёт в свои 16:9 */
 .film{position:relative;display:block;color:#111;background:#c9a868}
 .film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
 .film span{position:absolute;left:clamp(14px,2vw,30px);bottom:clamp(14px,2vw,30px);display:flex;align-items:center;gap:.6em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ink);font-size:clamp(17px,1.9vw,28px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .film span::before,.au::before{content:"";width:.95em;height:1.15em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-@media(min-width:821px){.film img{aspect-ratio:2.35;max-height:max(300px,calc(100svh - min(20vw,306px) - 40px))}}
+@media(min-width:821px){.film img{aspect-ratio:2.35;max-height:max(300px,calc(100svh - min(21vw,310px) - 60px))}}
 .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 28px;padding-top:18px;font-size:16px;line-height:1.45}
 dt,figcaption,footer{color:var(--dim)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
-.from{margin-top:clamp(84px,10vw,168px)}
+.from{margin-top:clamp(120px,15vw,250px)}
 .from blockquote{max-width:33em}.from blockquote+blockquote{margin-top:1.6em}
 .from blockquote:first-child p{font-size:clamp(20px,1.7vw,26px);line-height:1.4;letter-spacing:-.01em}
 footer,figcaption{margin-top:.7em;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
 figcaption b{display:block;color:var(--ink);font-weight:400;font-size:18px}
-.tale{margin-top:clamp(120px,15vw,250px);font-size:clamp(22px,2.4vw,42px);line-height:1.6;letter-spacing:-.012em}
+.tale{margin-top:clamp(84px,10vw,168px);font-size:clamp(22px,2.4vw,42px);line-height:1.6;letter-spacing:-.012em}
 .tale p{max-width:27em}.tale p+p{margin-top:.85em}.nb{white-space:nowrap}
 .tale p:last-child{margin-top:1.9em;max-width:15em;font-size:1.9em;line-height:1.36;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
 .rec{margin-top:clamp(120px,15vw,250px)}
@@ -75,13 +77,18 @@ body{font-size:17px}.two{grid-template-columns:minmax(0,1fr);gap:44px}
 {{anchor}}
 <main class="wrap">
 <h1 lang="en">THE <img src="{{here}}photos/banan-zastavka.webp" width="920" height="451" alt="BANANA"> THEORY</h1>
-<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/10ywubYvWBc?autoplay=1" href="https://www.youtube.com/watch?v=10ywubYvWBc" aria-label="{{say:play}}"><img src="{{here}}photos/film.webp" width="1800" height="1012" alt="{{say:a-film}}" fetchpriority="high"><span>3:27</span></a>
+<p class="lead">{{say:lead}}</p>
+<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/10ywubYvWBc?autoplay=1" href="https://www.youtube.com/watch?v=10ywubYvWBc" aria-label="{{say:play}}"><img src="{{here}}cover.jpg" width="1200" height="675" alt="{{say:a-film}}" fetchpriority="high"><span>3:27</span></a>
 <dl class="facts">
 <div><dt>{{say:c1}}</dt><dd>2016</dd></div>
 <div><dt>{{say:c2}}</dt><dd>Denis Evin</dd></div>
 <div><dt>{{say:c3}}</dt><dd>Julia Ruiz</dd></div>
 <div><dt>{{say:c4}}</dt><dd>Angelo Badalamenti, “Bathing Blossom”</dd></div>
 </dl>
+
+<section class="tale">
+{{tale:story}}
+</section>
 
 <section class="from two">
 <div>
@@ -90,10 +97,6 @@ body{font-size:17px}.two{grid-template-columns:minmax(0,1fr);gap:44px}
 <blockquote><p>{{say:q3}}</p><footer>03.07.2016, <a href="{{root}}behind-the-banana/">Behind the banana</a></footer></blockquote>
 </div>
 <figure><img src="{{here}}photos/ukazatel.webp" width="1600" height="900" alt="{{say:a-sign}}" loading="lazy"><figcaption><b lang="en">Don’t take the wrong path</b>14.05.2016, Facebook</figcaption></figure>
-</section>
-
-<section class="tale">
-{{tale:story}}
 </section>
 
 <section class="rec">
