@@ -24,9 +24,13 @@ main{position:relative;--l:1}
 background:linear-gradient(90deg,transparent,rgba(238,194,92,.07) 8%,rgba(238,194,92,.26) 20%,rgba(240,200,104,.42) 34%,rgba(240,200,104,.42) 66%,rgba(238,194,92,.26) 80%,rgba(238,194,92,.07) 92%,transparent)}
 header,section{position:relative;max-width:1060px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:calc(50% - 250px - 92px) minmax(0,33rem);column-gap:184px}
 @media(min-width:1060px){header,section{padding:0;grid-template-columns:188px minmax(0,33rem)}}
-header{padding-top:21vh}header>*{grid-column:2}
+header{padding-top:max(92px,11vh)}header>*{grid-column:2}
+/* сверху три фонаря крупно и что это, хроника ниже (Денис, 01.01.2027). Снимки стоят справа от луча */
+header .what{color:var(--ink);font-size:clamp(19px,1.5vw,23px);line-height:1.45;letter-spacing:-.005em;width:min(42rem,calc(50vw + 100px))}
+.best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;width:min(calc(50vw + 130px),980px);margin-top:26px}.best figure{width:auto;margin:0}.best figure:first-child{grid-column:1/-1}.best figcaption time{display:inline;font-size:14px;text-align:left}
+header .sub{margin-top:26px}
 h1{font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.01em;margin:0 0 10px}
-header>div{grid-column:2}header p{margin:0;color:var(--soft)}
+header p{margin:0;color:var(--soft)}
 section{margin-top:17vh}
 time{color:var(--soft);font-size:15px;line-height:1.8;text-align:right}
 p{margin:0 0 .8em}p:last-child{margin-bottom:0}
@@ -51,7 +55,7 @@ button{font:inherit;color:inherit;background:none;border:0;min-height:44px;paddi
 :focus-visible{outline:1px solid #d9c48f;outline-offset:4px}
 @media(max-width:820px){
 :root{--beam:72px;--at:46px}#beam{-webkit-mask:linear-gradient(transparent 44px,#000 110px);mask:linear-gradient(transparent 44px,#000 110px)}
-header,section,header>*{display:block}header,section{padding-left:98px;padding-right:20px}header{padding-top:19vh}
+header,section,header>*{display:block}header,section{padding-left:98px;padding-right:20px}header{padding-top:92px}header .what,.best{width:auto}
 time{display:block;text-align:left;margin-bottom:4px}h1{font-size:36px}body{font-size:16px}
 section{margin-top:13vh}.foot .back{color:#f1e9d8}#stop{right:20px}}
 [data-n=riga] img{transition:opacity 1.8s linear}
@@ -61,10 +65,12 @@ section{margin-top:13vh}.foot .back{color:#f1e9d8}#stop{right:20px}}
 {{anchor}}
 <main id="m">
 <div id="beam"></div>
-<header><h1>{{title}}</h1><p>{{say:sub}}</p><figure class="wide" data-n="elektroselfie"><a href="https://www.instagram.com/p/BAplnFdSyUg/" style="aspect-ratio:640/354"><img src="{{here}}photos/elektroselfie-0.jpg" width="640" height="354" alt=""><img src="{{here}}photos/elektroselfie-1.jpg" width="640" height="354" alt="{{say:a_elektroselfie}}"></a><figcaption>#elektroselfie</figcaption></figure></header>
+<header><h1>{{title}}</h1><p class="what">{{say:what}}</p>
+<div class="best"><figure class="wide" data-n="ulica"><a href="https://www.instagram.com/p/BrKR133hmbn/" style="aspect-ratio:640/360"><img src="{{here}}photos/ulica-0.jpg" width="640" height="360" alt=""><img src="{{here}}photos/ulica-1.jpg" width="640" height="360" alt="{{say:a_ulica}}"></a><figcaption><time>{{say:d5}}</time> #fatheroftheyear #creepyshit</figcaption></figure><figure class="tall" data-n="znak"><a href="https://www.instagram.com/p/CO3usupJ1BB/" style="aspect-ratio:720/900"><img src="{{here}}photos/znak-0.jpg" width="720" height="900" alt="" loading="lazy"><img src="{{here}}photos/znak-1.jpg" width="720" height="900" alt="{{say:a_znak}}" loading="lazy"></a><figcaption><time>{{say:d10}}</time> #321 #всебудетхорошо</figcaption></figure><figure class="tall" data-n="chasy"><a href="https://www.instagram.com/p/BurNicRBQ-R/" style="aspect-ratio:640/800"><img src="{{here}}photos/chasy-0.jpg" width="640" height="800" alt="" loading="lazy"><img src="{{here}}photos/chasy-1.jpg" width="640" height="800" alt="{{say:a_chasy}}" loading="lazy"></a><figcaption><time>{{say:d6}}</time> #time</figcaption></figure></div><p class="sub">{{say:sub}}</p></header>
 <section><time datetime="2015-05-20"><a href="{{root}}glitched/">{{say:d1}}</a></time><div>
 <p>{{say:t1}}</p>
 <p class="tr">{{say:t1t}}</p></div></section>
+<section class="only"><time datetime="2016-01-17">{{say:d0}}</time><figure class="wide" data-n="elektroselfie"><a href="https://www.instagram.com/p/BAplnFdSyUg/" style="aspect-ratio:640/354"><img src="{{here}}photos/elektroselfie-0.jpg" width="640" height="354" alt="" loading="lazy"><img src="{{here}}photos/elektroselfie-1.jpg" width="640" height="354" alt="{{say:a_elektroselfie}}" loading="lazy"></a><figcaption>#elektroselfie</figcaption></figure></section>
 <section><time datetime="2017-03-14">{{say:d2}}</time><div>
 <p>{{say:t2}}</p>
 <p>{{say:t3}}</p>
@@ -76,8 +82,6 @@ section{margin-top:13vh}.foot .back{color:#f1e9d8}#stop{right:20px}}
 <p>{{say:t5}}</p>
 <figure class="wide" data-n="galerija"><a href="https://www.instagram.com/p/BdBk7wUl3Eb/" style="aspect-ratio:640/354"><img src="{{here}}photos/galerija-0.jpg" width="640" height="354" alt="" loading="lazy"><img src="{{here}}photos/galerija-1.jpg" width="640" height="354" alt="{{say:a_galerija}}" loading="lazy"></a><figcaption>#неснимай</figcaption></figure></div></section>
 <section class="only"><time datetime="2018-08-02">{{say:d4}}</time><figure class="wide" data-n="pasportrets"><a href="https://www.instagram.com/p/Bl_V-QWAbbP/" style="aspect-ratio:640/360"><img src="{{here}}photos/pasportrets-0.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-1.jpg" width="640" height="360" alt="{{say:a_pasportrets}}" loading="lazy"><img src="{{here}}photos/pasportrets-2.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-3.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-4.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-5.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-6.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-7.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/pasportrets-8.jpg" width="640" height="360" alt="" loading="lazy"></a><figcaption>#pašportrets #whoami</figcaption></figure></section>
-<section class="only"><time datetime="2018-12-09">{{say:d5}}</time><figure class="wide" data-n="ulica"><a href="https://www.instagram.com/p/BrKR133hmbn/" style="aspect-ratio:640/360"><img src="{{here}}photos/ulica-0.jpg" width="640" height="360" alt="" loading="lazy"><img src="{{here}}photos/ulica-1.jpg" width="640" height="360" alt="{{say:a_ulica}}" loading="lazy"></a><figcaption>#fatheroftheyear #creepyshit</figcaption></figure></section>
-<section class="only"><time datetime="2019-03-06">{{say:d6}}</time><figure class="tall" data-n="chasy"><a href="https://www.instagram.com/p/BurNicRBQ-R/" style="aspect-ratio:640/800"><img src="{{here}}photos/chasy-0.jpg" width="640" height="800" alt="" loading="lazy"><img src="{{here}}photos/chasy-1.jpg" width="640" height="800" alt="{{say:a_chasy}}" loading="lazy"></a><figcaption>#time</figcaption></figure></section>
 <section><time datetime="2019-06-07"><a href="{{root}}blog/2019-06-07-usugublyat/">{{say:d7}}</a></time><div>
 <p>{{say:t6}}</p>
 <p class="br">{{say:t7}}</p>
@@ -89,7 +93,6 @@ section{margin-top:13vh}.foot .back{color:#f1e9d8}#stop{right:20px}}
 <p class="tr">{{say:t9t}}</p>
 <p>{{say:t10}}</p>
 </div></section>
-<section class="only"><time datetime="2021-05-15">{{say:d10}}</time><figure class="tall" data-n="znak"><a href="https://www.instagram.com/p/CO3usupJ1BB/" style="aspect-ratio:720/900"><img src="{{here}}photos/znak-0.jpg" width="720" height="900" alt="" loading="lazy"><img src="{{here}}photos/znak-1.jpg" width="720" height="900" alt="{{say:a_znak}}" loading="lazy"></a><figcaption>#321 #всебудетхорошо</figcaption></figure></section>
 <section><time datetime="2021-09-10">{{say:d11}}</time><div>
 <p>{{say:t11}}</p>
 </div></section>
@@ -112,18 +115,20 @@ const idle=async()=>{const my=++turn;
   let i=2*Math.floor(rnd(0,own.length/2)), n=Math.round(rnd(2,5));
   while(n--&&my===turn){beam(.3);await wait(Math.min(own[i]*3000,1900));if(my!==turn)return;beam(1);await wait(Math.max(own[i+1]*3000,280));i=(i+2)%own.length}}};
 const show=(f,v,g=1)=>[...f.querySelectorAll('img')].forEach((e,i)=>{if(i)e.style.opacity=i===g?v:0});
-const rest=()=>{const f=now;now=null;if(f)show(f,1,f.g||1);beam(1)};
-const play=async f=>{const my=++turn, d=L[f.dataset.n];now=f;f.g=f.g||1;
+const rest=()=>{const l=now||[];now=null;for(const f of l)show(f,1,f.g||1);beam(1)};
+// пара в одном ряду моргает вместе, у каждого свой ритм; луч идёт за первым
+const play=l=>{const my=++turn;now=l;l.forEach((f,i)=>blink(f,my,!i))};
+const blink=async(f,my,lead)=>{const d=L[f.dataset.n];f.g=f.g||1;
  while(my===turn){
   for(let i=0;i<d.q.length&&my===turn;i++){const v=d.q[i]/9;
    if(d.w){const g=+d.w[i]||1;if(v<.4||d.s)f.g=g}
-   show(f,v,f.g);beam(.42+.58*v);await wait(50*d.k)}
+   show(f,v,f.g);if(lead)beam(.42+.58*v);await wait(50*d.k)}
   if(my!==turn)return;
-  show(f,1,f.g);beam(1);await wait(rnd(3500,6000))}};
-// моргает только тот, что ближе всех к середине экрана
-const pick=()=>{if(!going)return;const c=innerHeight/2;let b=null,bd=innerHeight*.34;
+  show(f,1,f.g);if(lead)beam(1);await wait(rnd(3500,6000))}};
+// моргает тот, что ближе всех к середине экрана, и его сосед по ряду
+const pick=()=>{if(!going)return;const c=innerHeight/2;let b=null,bd=innerHeight*.34;const at=f=>f.firstChild.getBoundingClientRect().top;
  for(const f of figs){const r=f.firstChild.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-c);if(d<bd){bd=d;b=f}}
- if(b!==now){turn++;rest();b?play(b):idle()}};
+ if(b!==(now&&now[0])){turn++;rest();b?play([b,...figs.filter(f=>f!==b&&Math.abs(at(f)-at(b))<4)]):idle()}};
 let t=0;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(pick,140)},{passive:true});addEventListener('resize',pick);
 const set=()=>{stop.textContent=going?stop.dataset.off:stop.dataset.on;if(going){idle();pick()}else{turn++;rest()}};
 stop.onclick=()=>{going=!going;set()};
