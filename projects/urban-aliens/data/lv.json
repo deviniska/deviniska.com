@@ -1,7 +1,7 @@
 {
  "pages": {
   "sub": "Urban greenery laboratory",
-  "ours": "Zojas Golubevas un Denisa Evina kopdarbs",
+  "ours": "Instalācija, 2025. Zojas Golubevas un Denisa Evina kopdarbs",
   "a-zal": "Tumša zāle. Uz grīdas spīd pieci stikla kupoli ar augiem un radiolampas starp tiem, aizmugurē stāv tumši cilvēku silueti, viens rāda ar roku uz augšu",
   "phrase": "Mēs ar Zoju nopirkām kanalizācijas lūku.",
   "a-lyuk": "Visa melnā, rievotā lūka. No pieciem caurumiem paceļas stikla kupoli ar augiem, vidū zied Ziemassvētku kaktuss, apkārt spīd radiolampas",
@@ -51,6 +51,9 @@
   "t-p5": "Mēs neesam nožēlojami kukainīši",
   "t-p6": "Super nindzjas bruņurupuči",
   "t-p7": "Gandrīz savienojāmies",
-  "t-p8": ""
+  "t-p8": "",
+  "a-sboku": "Lūka no sāna siltā gaismā, pieci kupoli, aiz tiem balta siena un sarkanas durvis",
+  "a-odin": "Viens kupols tuvplānā: zem stikla zied Ziemassvētku kaktuss, no apakšas gaisma",
+  "a-troe": "Trīs spīdoši kupoli cieši blakus, aiz tiem skatītāja siluets"
  }
 }

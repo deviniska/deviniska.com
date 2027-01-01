@@ -1,7 +1,7 @@
 {
  "pages": {
   "sub": "Urban greenery laboratory",
-  "ours": "A joint work by Zoya Golubeva and Denis Evin",
+  "ours": "Installation, 2025. A joint work by Zoya Golubeva and Denis Evin",
   "a-zal": "A dark room. On the floor, five glass domes with plants glow, with thermionic tubes between them; behind them stand dark figures of people, one pointing upwards",
   "phrase": "Zoya and I bought a manhole cover.",
   "a-lyuk": "The whole black ribbed manhole cover. Glass domes with plants rise from five holes, a Christmas cactus blooms in the middle, thermionic tubes glow around it",
@@ -51,6 +51,9 @@
   "t-p5": "We are no pitiful bugs",
   "t-p6": "Super ninja turtles",
   "t-p7": "Nearly docked",
-  "t-p8": ""
+  "t-p8": "",
+  "a-sboku": "The manhole cover from the side in warm light, five glass domes, a white wall and a red door behind",
+  "a-odin": "One dome close up: a Christmas cactus in bloom under the glass, lit from below",
+  "a-troe": "Three glowing domes close together, the silhouette of a viewer behind"
  }
 }
