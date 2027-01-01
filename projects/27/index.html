@@ -26,10 +26,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .wrap{max-width:1560px;margin:0 auto;padding:0 var(--x)}
 .d{display:block;font-size:15px;line-height:1.45;font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums}
-h1{padding:clamp(20px,2.2vw,36px) 0 clamp(20px,2vw,32px);font-weight:500;font-size:clamp(38px,6.5vw,112px);line-height:.98;letter-spacing:-.05em}
+h1{padding:clamp(16px,1.6vw,26px) 0 clamp(12px,1.1vw,18px);font-weight:500;font-size:clamp(38px,6.5vw,112px);line-height:.98;letter-spacing:-.05em}
 h2{font-weight:500;font-size:clamp(30px,3.6vw,60px);line-height:1.02;letter-spacing:-.04em}
 h2 .d{display:inline;margin-left:.9em;letter-spacing:0;font-weight:400;white-space:nowrap}
-.top{display:grid;grid-template-columns:min(100% - 250px,max(640px,calc((100svh - 230px)*16/9))) minmax(0,1fr);gap:0 clamp(20px,2.4vw,40px);align-items:end}
+.top{display:grid;grid-template-columns:min(100% - 250px,max(640px,calc((100svh - 290px)*16/9))) minmax(0,1fr);gap:0 clamp(20px,2.4vw,40px);align-items:end}
 .film{position:relative;display:block;background:#000;outline:1px solid #232326}
 .film img,.film iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
 .t{position:absolute;left:clamp(12px,1.6vw,26px);bottom:clamp(12px,1.6vw,26px);display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:var(--ink);color:#000;font-weight:500;font-size:clamp(17px,1.5vw,24px);line-height:1;font-variant-numeric:tabular-nums}
@@ -42,7 +42,11 @@ dt{color:var(--dim)}
 .sec>h2{margin-bottom:clamp(28px,3.4vw,56px)}
 .home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4.4vw,80px);align-items:center}
 .chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);margin-top:clamp(48px,6vw,100px)}
-.meet{max-width:30em;margin-top:clamp(48px,6vw,100px)}
+.meet{max-width:30em}
+/* снимки спектакля сразу под видео (Денис, 01.01.2027) */
+.lead{max-width:52em;padding-bottom:clamp(16px,1.6vw,26px);font-size:clamp(18px,1.45vw,22px);line-height:1.4;letter-spacing:-.005em}
+.show{display:grid;grid-template-columns:minmax(0,1.318fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(6px,.7vw,12px);margin-top:clamp(36px,4vw,68px)}
+.show figure{min-width:0;overflow:hidden}.show img{width:100%;height:100%;object-fit:cover}.show figure:first-child{grid-row:1/3}.show figure:nth-child(2) img{object-position:60% 30%}
 
 /* Пустые комнаты. Полоса кадров фильма, --n сколько их, --k номер кадра; без скрипта сразу последний */
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4vw}
@@ -50,10 +54,7 @@ dt{color:var(--dim)}
 .room span{position:absolute;inset:-1px}
 .room img{position:absolute;left:0;top:0;width:100%;height:calc(var(--n,10)*100%);max-width:none;transform:translateY(calc(var(--k,var(--n,10) - 1)*-100%/var(--n,10)))}
 .room[data-w=zhena2]{--n:16}
-.stage img{width:100%}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4.4vw,80px);align-items:end;margin-top:clamp(40px,5vw,90px)}
-.pair.flip{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
-.pair blockquote+blockquote{margin-top:clamp(32px,3.4vw,56px)}
+.stage img{width:100%}.stage figure{margin:clamp(28px,3vw,48px) 0 clamp(56px,6vw,100px)}.stage .chat{margin-top:clamp(28px,3.4vw,56px)}.chat>div>blockquote+blockquote{margin-top:clamp(32px,3.4vw,56px)}
 .ta{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4.4vw,80px);align-items:end}
 .ta .film{outline:0}
 .end{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(48px,6vw,110px);font-size:16px;line-height:1.45}
@@ -65,10 +66,10 @@ thead th,tbody th{color:var(--dim)}
 @media(max-width:899px){
 body{font-size:17px}
 h1{font-size:min(11vw,84px)}h2 .d{display:block;margin:.5em 0 0}
-.top,.home,.chat,.pair,.pair.flip,.ta,.end{grid-template-columns:minmax(0,1fr)}
+.top,.home,.chat,.show,.ta,.end{grid-template-columns:minmax(0,1fr)}
 .film,.wide{margin-inline:calc(-1*var(--x))}.film{outline:0}.top .t{bottom:4px}
 .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:22px}
-.pair.flip>figure{order:-1}
+.show figure:first-child{grid-row:auto}
 }
 @media(max-width:599px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.room[data-w=ona]{order:1}.room[data-w=zhena]{order:2}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -79,6 +80,7 @@ h1{font-size:min(11vw,84px)}h2 .d{display:block;margin:.5em 0 0}
 <main>
 <div class="wrap">
 <h1>{{title}}</h1>
+<p class="lead">{{about}}</p>
 <div class="top">
 <a class="film yt" data-src="https://www.youtube-nocookie.com/embed/7vaZBdR8qt4?autoplay=1" href="https://www.youtube.com/watch?v=7vaZBdR8qt4" aria-label="{{say:play}}"><img src="{{here}}photos/zastavka.webp" width="2000" height="1125" alt="{{say:a-film}}" fetchpriority="high"><span class="t">1:00</span></a>
 <dl class="facts">
@@ -88,6 +90,12 @@ h1{font-size:min(11vw,84px)}h2 .d{display:block;margin:.5em 0 0}
 <div><dt>{{say:screen}}</dt><dd>08.05.2021</dd></div>
 <div><dt>{{say:stage}}</dt><dd>29.10.2022 – 2025</dd></div>
 </dl>
+</div>
+
+<div class="show wide">
+<figure><img src="{{here}}photos/divan.webp" width="1024" height="502" loading="lazy" alt="{{say:a-divan}}"></figure>
+<figure><img src="{{here}}photos/scena-3.webp" width="1000" height="665" loading="lazy" alt="{{say:a-s3}}"></figure>
+<figure><img src="{{here}}photos/scena-1.webp" width="1080" height="545" loading="lazy" alt="{{say:a-s1}}"></figure>
 </div>
 
 <section class="sec">
@@ -114,18 +122,14 @@ h1{font-size:min(11vw,84px)}h2 .d{display:block;margin:.5em 0 0}
 </section>
 
 <section class="sec stage">
-<blockquote class="q meet" style="margin:0 0 var(--air)"><p>{{say:q4}}</p><cite class="d">03.06.2021</cite></blockquote>
+<blockquote class="q meet"><p>{{say:q4}}</p><cite class="d">03.06.2021</cite></blockquote>
+<figure class="wide"><img src="{{here}}photos/truppa.webp" width="1100" height="635" loading="lazy" alt="{{say:a-truppa}}"></figure>
 <h2>{{say:stage}} <span class="d">29.10.2022</span></h2>
-<figure class="wide"><img src="{{here}}photos/scena-3.webp" width="1000" height="665" loading="lazy" alt="{{say:a-s3}}"></figure>
-<div class="pair">
+<div class="chat">
 <div>
 <blockquote class="q"><p>{{say:q5}}</p><cite class="d">{{say:q5s}}</cite></blockquote>
 <blockquote class="q"><p>{{say:q6}}</p><cite class="d">29.10.2022, {{say:prem}}, <a href="{{root}}mama-ludomana/">{{say:b3}}</a></cite></blockquote>
 </div>
-<figure class="wide"><img src="{{here}}photos/scena-1.webp" width="1080" height="545" loading="lazy" alt="{{say:a-s1}}"></figure>
-</div>
-<div class="pair flip">
-<figure class="wide"><img src="{{here}}photos/divan.webp" width="1024" height="502" loading="lazy" alt="{{say:a-divan}}"></figure>
 <blockquote class="q"><p>{{say:q7}}</p><cite class="d">31.10.2022, <a href="{{root}}pesa-o27/">{{say:b1}}</a></cite></blockquote>
 </div>
 </section>
