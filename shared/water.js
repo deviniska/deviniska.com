@@ -38,6 +38,9 @@ void main(){
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const seed = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
+  // то же искажение, что bend в шейдере. Рябь сдвигает всю воду на несколько точек, до пяти, поэтому середину волны ставим с поправкой: она остаётся точно там, где упала капля
+  const bend = (x, y, t) => [Math.sin(y / 61 + 1.3 * Math.sin(x / 97) + t * .21) + .6 * Math.sin(x / 43 - y / 71 + 2 + t * .17), Math.sin(x / 67 + 1.1 * Math.sin(y / 83 + 1) - t * .19) + .6 * Math.sin(y / 39 + x / 88 + 4 - t * .15)];
+
   // o: calm() → [верх, низ, яркость наверху, яркость внизу]. Вернёт null, если WebGL нет: тогда остаётся рисунок линиями
   window.Water = function (panel, o = {}) {
     const cv = document.createElement('canvas'), g = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!g) return null;
@@ -56,9 +59,9 @@ void main(){
       if (o.place) o.place(); stir(.1);
     }
     function draw() {
-      if (!W || dead) return; const A = [], B = [];
-      for (const q of live) { A.push(q.x, q.y, q.s, q.a * q.fade); B.push(q.T, q.p); }
-      for (const q of rest) { A.push(q.x, q.y, q.s, q.a * q.up); B.push(q.T, q.p); }
+      if (!W || dead) return; const A = [], B = [], put = (q, a) => { const b = bend(q.x, q.y, time); A.push(q.x + b[0] * 2.2, q.y + b[1] * 2.2, q.s, a); };
+      for (const q of live) { put(q, q.a * q.fade); B.push(q.T, q.p); }
+      for (const q of rest) { put(q, q.a * q.up); B.push(q.T, q.p); }
       const n = Math.min(MAX, A.length / 4), c = o.calm ? o.calm() : [0, 1e5, 1, 1];
       while (A.length < MAX * 4) A.push(0); while (B.length < MAX * 2) B.push(0);
       g.uniform2f(u.uS, W, H); g.uniform1f(u.uD, D); g.uniform1f(u.uT, time); g.uniform4f(u.uCalm, ...c); g.uniform1i(u.uN, n); g.uniform4f(u.uR, ...(part ? part.box : [0, 0, 0, 0])); if (part) g.uniform3f(u.uK, 0, 7, .62); else g.uniform3f(u.uK, pic, dark, dim); g.uniform4fv(u.uA, A.slice(0, MAX * 4)); g.uniform2fv(u.uB, B.slice(0, MAX * 2)); g.drawArrays(g.TRIANGLES, 0, 3);
@@ -74,8 +77,9 @@ void main(){
     }
     function stir(sec) { if (still.matches) { rest.forEach((q) => { q.T = q.end; q.up = q.on ? 1.7 : 1; }); live = []; dark = goal; draw(); return; } wake = Math.max(wake, sec); if (!raf && seen && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
 
+    // свет идёт сбоку, поэтому гребень виден слева вверху, а впадина справа внизу. Фаза p ставит самый высокий гребень посередине волны: свет с двух сторон уравновешен, и круг не кажется сдвинутым
     // постоянные круги: x, y, r радиус в пикселях, n сколько волн, a сила, on выбран
-    T.set = (L) => { rest = L.map((q, i) => { const old = rest[i], end = q.n * 8.7; return { x: q.x, y: q.y, s: q.r / (.9 * end), a: q.a, on: !!q.on, end, T: old ? Math.min(old.T, end) : 0, up: old ? old.up : 1, p: seed(i + 1) * 6.28, wait: old ? old.wait : q.wait || 0 }; }); if (!born) { born = true; stir(Math.max(0, ...rest.map((q) => q.wait)) + 7); } else stir(1.6); };
+    T.set = (L) => { rest = L.map((q, i) => { const old = rest[i], end = q.n * 8.7; return { x: q.x, y: q.y, s: q.r / (.9 * end), a: q.a, on: !!q.on, end, T: old ? Math.min(old.T, end) : 0, up: old ? old.up : 1, p: Math.PI * (.5 + Math.round(seed(i + 1))) - end / 2, wait: old ? old.wait : q.wait || 0 }; }); if (!born) { born = true; stir(Math.max(0, ...rest.map((q) => q.wait)) + 7); } else stir(1.6); };
     // капля: падает, расходится и исчезает
     T.drop = (x, y, a = .9, r = 150, life = 1.3) => { if (still.matches) return; if (live.length >= LIVE) live.shift(); live.push({ x, y, a, s: r / 60, rate: 26, t: 0, T: 0, life, p: Math.random() * 6.28, fade: 0 }); stir(life * 4 + 1); };
     T.size = size;

@@ -48,7 +48,7 @@
       now.setAttribute('d', show && !(wet && look !== 'blog') ? ring(g.c[cur][0], g.c[cur][1], g.c[cur][2] + (o.look === 'blog' ? 1 : 0)) : '');
       hov.setAttribute('d', o.look === 'blog' && over >= 0 ? ring(g.c[over][0], g.c[over][1], g.c[over][2] + 1) : '');
       waves.textContent = '';
-      if (wet && look !== 'blog') g.c.forEach(([x, y, r], i) => el(waves, 'circle', { cx: x, cy: y, r: (i === cur ? 3.2 : 1.9) + r * .04, fill: i === cur ? '#fff' : '#a9c7c5', stroke: 'none' }));
+      if (wet && look !== 'blog') g.c.forEach(([x, y, r], i) => el(waves, 'circle', { cx: x, cy: y, r: (i === cur ? 2.6 : 1.8) + r * .04, fill: i === cur ? '#d5dedc' : '#8fa3a2', 'fill-opacity': i === cur ? .8 : .5, stroke: 'none' }));
       if (show && !wet) { const [x, y, r] = g.c[cur], n = items[cur].waves ?? 2, L = o.look === 'blog' ? [[r + 10, .42], [r + 21, .2]] : Array.from({ length: n }, (_, k) => [r + g.u * .2 * (k + 1), Math.max(.12, .5 - .055 * k)]); L.forEach(([q, a]) => el(waves, 'circle', { class: 'rp', cx: x, cy: y, r: q.toFixed(1), 'stroke-opacity': a })); }
       years.forEach((b, k) => { if (o.year) b.setAttribute('aria-pressed', o.to - k === year); });
       label();
