@@ -11,7 +11,7 @@ import { about } from './about/about.mjs';
 import { post, words, tidy } from './blog/page.mjs';
 import { SMALL, size, img } from './shared/pictures.mjs';
 
-const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), pages = new Map();
+const OUT = 'dist', json = (f) => JSON.parse(read(f, 'utf8')), site = json('data/settings.json'), NAMES = json('data/names.json'), pages = new Map();
 const put = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
 const add = (path, html) => { if (pages.has(path)) throw new Error(`Два раза один адрес: /${path}/ (${pages.get(path)})`); pages.set(path, html.length); put(join(path, 'index.html'), html); };
 const mark = createHash('sha256'), stamp = (d) => { for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isDirectory()) stamp(p); else if (/\.(m?js|css|json)$/.test(f)) mark.update(read(p)); } };
@@ -46,12 +46,13 @@ for (const L of [0, 1, 2]) {
   P.forEach((p, i) => add(p.path[L], p.own ? own(p, i, L) : project(p, i, P, L, site, now)));
   P.forEach((p, i) => { for (const [k, a] of Object.entries(p.sub)) if (a[L]) add(a[L], own(p, i, L, k, a)); });
 }
+// имена людей на трёх языках, по порядку ru, lv, en. Написания проверил Денис, источник: лист «Имена» в таблице задач
 // своя страница проекта: любой html, что можно в нём писать, перечислено в README
 function own(p, i, L, file = 'index', at = p.path) {
   const l = LANGS[L], f = `projects/${p.slug}/${file}.html`, root = rootOf(at[L]), words = `projects/${p.slug}/data/${l}.json`, D = existsSync(words) ? json(words) : null;
   const V = { lang: l, root, v: version.q, here: `${root}projects/${p.slug}/`, home: go(root, HOME[L]), site: site.url, me: esc(W.me[L]), title: esc(p.name[L]), about: esc(p.about[L]), years: p.years[L], genre: esc(p.genre[L]), post: esc(site.counter || ''), header: header({ L, root, cur: 'projects' }), anchor: anchor({ L, root, paths: at, up: file !== 'index' && at.every(Boolean) && { path: p.path[L], name: p.name[L] } }), text: text(p.text?.[l]?.text || ''), robots: site.noindex ? '<meta name="robots" content="noindex">' : '', json: JSON.stringify(D).replace(/</g, '\\u003c'),
     alternate: links(site, at[L], at.filter(Boolean).length > 1 ? at : []), data: JSON.stringify({ slug: p.slug, lang: l, name: p.name[L], media: p.media, prev: P[i - 1] && go(root, P[i - 1].path[L]), next: P[i + 1] && go(root, P[i + 1].path[L]), paths: at.map((x) => x && go(root, x)) }).replace(/</g, '\\u003c') };
-  const F = { anchor: (k) => k === 'low' ? low({ L, root }) : undefined, to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, here: (x) => x === l ? ' aria-current="page"' : '',
+  const F = { anchor: (k) => k === 'low' ? low({ L, root }) : undefined, to: (k, x = l) => { const a = k === 'index' ? p.path : p.sub[k] || P.find((q) => q.slug === k)?.path, u = a?.[LANGS.indexOf(x)]; return u && go(root, u); }, say: (k) => D ? esc(D.pages?.[k] || '') : undefined, name: (k) => NAMES[k] && esc(NAMES[k][L]), here: (x) => x === l ? ' aria-current="page"' : '',
     // {{par:0}} абзацы текста из таблицы, какие вместе, записано в data/<язык>.json, поле pars. {{pic:имя}} фотография из photos/, подпись из поля photos. {{pic:имя:now}} грузится сразу, для первого экрана
     par: (k) => paragraphs((D?.pars?.[k] || [k]).map((n) => (p.text?.[l]?.text || '').split(/\n\s*\n/)[n] || '').join('\n\n')),
     // {{cult:0}} наклейка и история из data/<язык>.json, поле cultures
