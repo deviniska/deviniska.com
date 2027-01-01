@@ -35,7 +35,8 @@ a:focus-visible{outline:3px solid var(--wrap);outline-offset:3px}
 .end .anchor.low{bottom:0;padding-top:0}
 .lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 h1{font-weight:500;font-size:clamp(70px,min(9vw,15svh),168px);line-height:.8;letter-spacing:-.055em;margin-left:-.05em}
-.first .d{margin-top:1.6em}
+.first p{margin-top:.75em;font-weight:500;font-size:clamp(22px,min(2.4vw,4svh),40px);line-height:1.2;letter-spacing:-.02em;max-width:22em;text-wrap:balance}
+.first .d{margin-top:1em}
 .end p{font-weight:500;font-size:clamp(22px,min(2.4vw,4svh),40px);line-height:1.2;letter-spacing:-.02em;max-width:25em;text-wrap:balance}
 .end .d{margin-top:1em}
 .wrap{max-width:1500px;margin:0 auto;padding:0 var(--x)}
@@ -79,7 +80,7 @@ body{font-size:17px}
 <body>
 {{anchor}}
 <main>
-<header class="face first"><img src="{{here}}photos/mika.webp" width="2400" height="2771" fetchpriority="high" alt="{{say:a0}}"><div class="in"><h1>{{title}}</h1><span class="d">10.02.2018</span></div></header>
+<header class="face first"><img src="{{here}}photos/mika.webp" width="2400" height="2771" fetchpriority="high" alt="{{say:a0}}"><div class="in"><h1>{{title}}</h1><p>{{about}}</p><span class="d">{{say:shot}}, 10.02.2018</span></div></header>
 
 <div class="wrap">
 <section class="word">
