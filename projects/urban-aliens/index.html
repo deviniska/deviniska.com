@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{me}}</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/urban-aliens/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='js'</script>
+<style>
+/* Сначала темно и светятся только колпаки. Потом свет включили: цвет страницы снят со стены зала, у которой стоит люк */
+:root{--night:#0d0907;--glow:#f4e3bf;--wall:#b1a399;--paper:#ddd6d0;--ink:#17120f;--dim:#5d534c;--iron:#1b1a19;--x:clamp(16px,4vw,64px);--air:clamp(80px,10vw,170px);--ask-bg:#17120f;--ask-ink:#fff}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;position:relative;background:var(--paper);color:var(--ink);font:18px/1.55 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0;padding:0;font-weight:400}p{text-wrap:pretty}
+img,video,canvas{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.anchor:not(.low){position:absolute;z-index:2;top:0;left:0;right:0;color:var(--glow)}
+.wrap{max-width:1500px;margin:0 auto;padding:0 var(--x)}
+time{display:block;font-size:16px;line-height:1.45;color:var(--dim)}
+
+/* Отъезд. Вся сцена нарисована на холсте двумя слоями одного снимка: зал целиком и колпаки крупно */
+.zoom{background:var(--night);color:var(--glow)}
+.js .zoom{height:250vh;height:250lvh}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:420px;overflow:hidden}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.js .stage>img{opacity:0}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#0d0907d9,#0d090700)}
+.stage div{position:absolute;z-index:1;left:var(--x);top:clamp(84px,11vh,120px)}
+h1{font-weight:500;font-size:clamp(56px,7.6vw,138px);line-height:.9;letter-spacing:-.05em;margin-left:-.05em}
+h1 span{display:block}
+.stage p{text-shadow:0 0 6px #0d0907,0 0 14px #0d0907,0 0 26px #0d0907;margin-top:clamp(14px,1.5vw,24px);font-size:clamp(17px,1.35vw,23px);line-height:1.3}
+.stage p+p{margin-top:.3em;max-width:16em;text-wrap:balance}
+
+/* Люк целиком: фраза стоит на стене зала, снимок продолжает ту же стену */
+.lid{background:var(--wall);overflow:hidden}
+.lid h2{position:relative;z-index:1;font-weight:500;font-size:clamp(38px,5.9vw,124px);line-height:1;letter-spacing:-.045em;max-width:11.5em;padding-top:clamp(40px,4vw,84px);text-wrap:balance}
+.lid img{width:100%;margin-top:-14.4vw;-webkit-mask-image:linear-gradient(#0000,#000 16%);mask-image:linear-gradient(#0000,#000 16%)}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);padding-top:var(--air);align-items:start}
+.story .tx{font-size:clamp(18px,1.42vw,22px);max-width:34em}
+.story .tx p+p{margin-top:.85em}
+.story time{margin-bottom:1.1em}
+.story time a{color:inherit}
+.story figure{position:sticky;top:clamp(24px,8vh,90px);margin-left:calc(-1*max(var(--x),(100vw - 1500px)/2 + var(--x)))}
+.story figure img{width:100%}
+
+.dream{padding-top:var(--air);padding-bottom:var(--air)}
+.dream .big{font-size:clamp(28px,3.9vw,68px);line-height:1.08;letter-spacing:-.035em;font-weight:500;max-width:17em;text-wrap:balance}
+.dream .big+time{margin-top:1em}
+
+/* Путь люка: сториз как были, с его подписями */
+.way{background:var(--iron);padding:var(--x) 0}
+.way ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px) clamp(10px,1.1vw,18px);max-width:1628px;margin:0 auto;padding:0 var(--x)}
+.way img,.way video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0d0907}
+.way time{margin-top:10px;color:#aaa39c}
+.way p{font-size:16px;line-height:1.4;color:#e3dcd4;margin-top:2px}.way p:empty{display:none}
+
+.expo{padding-top:var(--air)}
+.expo .big{font-size:clamp(26px,3vw,52px);line-height:1.12;letter-spacing:-.03em;font-weight:500;max-width:17em;text-wrap:balance}
+.expo .big+time{margin-top:1em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.1vw,18px);margin-top:clamp(40px,4.6vw,80px)}
+.pair img{width:100%}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,110px);padding-top:clamp(56px,6vw,100px);font-size:17px;line-height:1.5}
+dt{color:var(--dim);font-size:16px}
+dd+dd{margin-top:.3em}
+@media(max-width:899px){
+body{font-size:17px}
+.stage div{top:76px}h1{font-size:min(20vw,150px)}
+.story,.pair,.end{grid-template-columns:minmax(0,1fr)}
+.lid h2{padding-top:60px;font-size:min(10.9vw,84px)}
+.lid img{width:150%;max-width:none;margin:-15vw 0 0 -22%}
+.story{gap:36px}.story figure{position:static;order:-1;margin:0 calc(-1*var(--x))}
+.way ul{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--x);scrollbar-width:none;overscroll-behavior-x:contain}
+.way ul::-webkit-scrollbar{display:none}
+.way li{flex:none;width:min(72vw,300px);scroll-snap-align:start}
+.pair{margin-left:calc(-1*var(--x));margin-right:calc(-1*var(--x))}
+}
+@media(orientation:portrait) and (max-width:899px){.stage>img{top:auto;height:72%;object-position:46% 100%;-webkit-mask-image:linear-gradient(#0000,#000 22%);mask-image:linear-gradient(#0000,#000 22%)}}
+</style>
+</head>
+<body>
+{{anchor}}
+<main>
+<section class="zoom">
+<div class="stage">
+<img src="{{here}}photos/zal.webp" width="2600" height="1734" alt="{{say:a-zal}}">
+<canvas aria-hidden="true" data-far="{{here}}photos/zal.webp" data-near="{{here}}photos/blizko.webp" data-tall="{{here}}photos/blizko-tel.webp"></canvas>
+<div><h1><span>Urban</span> <span>Aliens</span></h1><p lang="en">{{say:sub}}</p><p>{{say:ours}}</p></div>
+</div>
+</section>
+
+<section class="lid">
+<div class="wrap"><h2>{{say:phrase}}</h2></div>
+<img src="{{here}}photos/lyuk-vystavka.webp" width="2600" height="1734" alt="{{say:a-lyuk}}">
+</section>
+
+<div class="wrap">
+<section class="story">
+<figure><img src="{{here}}photos/zvezdochki.webp" width="1280" height="960" loading="lazy" alt="{{say:a-zvezd}}"></figure>
+<div class="tx">
+<time datetime="2024-10-20"><a href="{{root}}lyuk/">{{say:d-lyuk}}</a></time>
+<p>{{say:l1}}</p><p>{{say:l2}}</p><p>{{say:l3}}</p><p>{{say:l4}}</p><p>{{say:l5}}</p><p>{{say:l6}}</p><p>{{say:l7}}</p><p>{{say:l8}}</p>
+</div>
+</section>
+
+<section class="dream">
+<blockquote><p class="big">{{say:m0}}</p><time datetime="2024-10-20">{{say:m0d}}</time></blockquote>
+</section>
+</div>
+
+<section class="way"><ul>
+<li><img src="{{here}}photos/put-1.webp" width="900" height="1600" loading="lazy" alt="{{say:a-p1}}"><time datetime="2024-12-22">{{say:p-d1}}</time><p>{{say:t-p1}}</p></li>
+<li><img src="{{here}}photos/put-2.webp" width="900" height="1600" loading="lazy" alt="{{say:a-p2}}"><time datetime="2024-12-22">{{say:p-d1}}</time><p>{{say:t-p2}}</p></li>
+<li><img src="{{here}}photos/put-3.webp" width="900" height="1600" loading="lazy" alt="{{say:a-p3}}"><time datetime="2024-12-22">{{say:p-d1}}</time><p>{{say:t-p3}}</p></li>
+<li><img src="{{here}}photos/put-4.webp" width="900" height="1600" loading="lazy" alt="{{say:a-p4}}"><time datetime="2025-04-19">{{say:p-d4}}</time><p>{{say:t-p4}}</p></li>
+<li><img src="{{here}}photos/put-5.webp" width="900" height="1600" loading="lazy" alt="{{say:a-p5}}"><time datetime="2025-04-28">{{say:p-d5}}</time><p>{{say:t-p5}}</p></li>
+<li><video data-src="{{here}}photos/put-6.mp4" poster="{{here}}photos/put-6.webp" width="360" height="640" muted loop playsinline preload="none" role="img" aria-label="{{say:a-p6}}"></video><time datetime="2025-04-29">{{say:p-d6}}</time><p>{{say:t-p6}}</p></li>
+<li><video data-src="{{here}}photos/put-7.mp4" poster="{{here}}photos/put-7.webp" width="360" height="640" muted loop playsinline preload="none" role="img" aria-label="{{say:a-p7}}"></video><time datetime="2025-05-01">{{say:p-d7}}</time><p>{{say:t-p7}}</p></li>
+<li><video data-src="{{here}}photos/put-8.mp4" poster="{{here}}photos/put-8.webp" width="360" height="640" muted loop playsinline preload="none" role="img" aria-label="{{say:a-p8}}"></video><time datetime="2025-05-25">{{say:p-d8}}</time><p>{{say:t-p8}}</p></li>
+</ul></section>
+
+<div class="wrap">
+<section class="expo">
+<blockquote><p class="big">{{say:v0}}</p><time datetime="2024-10-20">{{say:v0d}}</time></blockquote>
+<div class="pair">
+<img src="{{here}}photos/lyudi.webp" width="2000" height="1334" loading="lazy" alt="{{say:a-lyudi}}">
+<img src="{{here}}photos/sverhu.webp" width="2000" height="1334" loading="lazy" alt="{{say:a-sverhu}}">
+</div>
+<dl class="end">
+<div><dt>{{say:c-who}}</dt><dd>{{say:who}}</dd></div>
+<div><dt>{{say:c-what}}</dt><dd>{{say:what}}</dd></div>
+<div><dt>{{say:c-where}}</dt><dd>{{say:where1}}</dd><dd>{{say:where2}} <a href="{{to:nothing-to-be-afraid-of}}">{{say:expo}}</a></dd></div>
+<div><dt>{{say:c-photo}}</dt><dd lang="lv">Didzis Grodzs</dd></div>
+</dl>
+</section>
+</div>
+{{anchor:low}}
+</main>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Немые ролики идут, только пока их видно
+const see=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(on&&!calm){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'15% 0px'});
+document.querySelectorAll('.way video').forEach(v=>see.observe(v));
+if(calm)return;
+
+// Отъезд. R это куда смотрит камера: центр и размер куска снимка, в долях его ширины и высоты
+const out=document.querySelector('.zoom'),stage=document.querySelector('.stage'),c=stage.querySelector('canvas'),text=stage.querySelector('div'),line=document.createRange(),g=c.getContext('2d'),K=8192/5464;
+const WIDE={box:[.24,.54,.42,.41]},TALL={box:[.302,.46,.244,.48]};
+const far=new Image(),near={};let vw,vh,tall,from,to,t=-1;
+const pic=(i,src)=>{i.onload=()=>{t=-1;ask()};i.src=src;return i};
+// прямоугольник всего снимка на экране: x, y, ширина
+function size(){
+const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);vw=r.width;vh=r.height;c.width=Math.round(vw*d);c.height=Math.round(vh*d);g.setTransform(d,0,0,d,0,0);
+tall=vw/vh<.9;
+const view=(cx,cy,w)=>[vw/2-cx*w,vh/2-cy*w/K,w];
+// колпак не заходит на подпись, какой бы длинной она ни была: на узком экране он стоит под ней, на широком справа. .62, .886 и .372 это его верх, низ и левый край на снимке
+const b=text.offsetTop+text.offsetHeight+12,H=Math.max(vh/.62,Math.min(vh/.42,(vh-b-8)/.266));
+from=tall?view(.4235,.62+(vh/2-b)/H,H*K):view(Math.min(.452,.372+(vw/2-line.getBoundingClientRect().right-14)*.34/vw),.738,vw/.34);
+if(tall){const w=vh*.72*K;to=[-Math.min(.262,1-vw/w)*w,vh-w/K,w]}
+else{const w=Math.max(vw,vh*K);to=[(vw-w)*.42,vh-w/K,w]}
+const k=tall?'t':'w';near[k]||=pic(new Image(),tall?c.dataset.tall:c.dataset.near);
+t=-1;ask()}
+function draw(p){
+// приближение меняется ровно, в одно и то же число раз, вокруг точки, которая стоит на месте
+const w=from[2]*Math.pow(to[2]/from[2],p),u=(to[0]-from[0])/(from[2]-to[2]),v=(to[1]-from[1])/((from[2]-to[2])/K),x=from[0]+u*from[2]-u*w,y=from[1]+v*from[2]/K-v*w/K,h=w/K;
+g.fillStyle='#0d0907';g.fillRect(0,0,vw,vh);g.imageSmoothingQuality='high';
+if(far.naturalWidth)g.drawImage(far,x,y,w,h);
+const n=near[tall?'t':'w'],b=(tall?TALL:WIDE).box;
+if(n.naturalWidth)g.drawImage(n,x+b[0]*w,y+b[1]*h,b[2]*w,b[3]*h);
+// верхний край снимка уходит в темноту
+if(y>-h*.2){const s=g.createLinearGradient(0,y,0,y+h*.24);s.addColorStop(0,'#0d0907');s.addColorStop(1,'#0d090700');g.fillStyle=s;g.fillRect(0,Math.max(0,y-1),vw,h*.24+1)}
+}
+let on=false;
+function goal(){const r=out.getBoundingClientRect(),way=(r.height-vh)*.86;return Math.min(1,Math.max(0,-r.top/way))}
+function step(){const z=goal();t=t<0?z:Math.abs(z-t)<.0006?z:t+(z-t)*.16;draw(t);if(t!==z)requestAnimationFrame(step);else on=false}
+function ask(){if(!on){on=true;requestAnimationFrame(step)}}
+line.selectNodeContents(text.lastElementChild);size();pic(far,c.dataset.far);document.fonts?.ready.then(size);
+addEventListener('scroll',ask,{passive:true});
+let old=innerWidth;addEventListener('resize',()=>{if(innerWidth!==old||Math.abs(stage.clientHeight-vh)>2){old=innerWidth;size()}});
+})();
+</script>
+</body>
+</html>
