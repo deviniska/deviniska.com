@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{me}}</title>
+<meta name="description" content="{{about}}">
+{{robots}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:image" content="{{site}}/projects/withheld/cover.jpg">
+{{alternate}}
+<link rel="icon" href="{{root}}shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}shared/fonts/onest.css{{v}}">
+<link rel="stylesheet" href="{{root}}shared/anchor.css{{v}}">
+<style>
+/* Белый зал и тёмный гараж. Страница начинается в зале, уходит в темноту и возвращается в зал */
+:root{--wall:#dcdad9;--ink:#17171a;--dim:#5f5d5e;--night:#060708;--lamp:#e9e7e4;--scr:#9ed8ff;--x:clamp(16px,3.6vw,56px);--air:clamp(96px,13vw,220px);--ask-bg:#17171a;--ask-ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;position:relative;background:var(--night);color:var(--lamp);font:18px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,p,ul,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}p{text-wrap:pretty}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}video:focus{outline-color:var(--lamp)}
+.hall{background:var(--wall);color:var(--ink)}
+.q p+p{margin-top:.85em}
+.s{display:block;margin-top:1.3em;font-size:16px;font-style:normal}
+.lang [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+/* якорь лежит поверх зала, место его не меняется */
+body>.anchor{position:absolute;z-index:2;top:0;left:0;right:0;color:var(--ink)}
+
+/* 1. Зал */
+.top{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.top figure img{position:sticky;top:0;width:100%;height:100svh;object-fit:cover;object-position:50% 34%}
+.txt{padding:clamp(120px,21svh,230px) clamp(24px,6.4vw,116px) clamp(64px,8vw,130px) clamp(28px,5vw,92px)}
+h1{font-weight:500;font-size:clamp(46px,6.7vw,112px);line-height:.95;letter-spacing:-.05em;margin-left:-.04em}
+.kind{margin-top:1em;color:var(--dim)}
+.txt .q{margin-top:clamp(36px,4.4vw,76px);max-width:35em;font-size:clamp(18px,1.32vw,20px)}
+
+/* 2. Гараж, оборот, мастерская */
+.garage{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;padding:var(--air) 0}
+.garage img{width:100%;height:auto}
+.garage .q{padding:0 clamp(24px,6.4vw,116px) 0 clamp(28px,5vw,92px);font-size:clamp(20px,1.75vw,27px);line-height:1.42;letter-spacing:-.01em}
+.turn img{width:100%;height:max(100svh,62vw);object-fit:cover;object-position:50% 30%}
+.turn p{padding:clamp(36px,4.6vw,80px) var(--an-x) 0;max-width:27em;font-size:clamp(28px,3.5vw,60px);line-height:1.16;letter-spacing:-.032em}
+.shop{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;padding:var(--air) 0}
+.shop .q{padding:0 clamp(28px,5vw,92px) 0 var(--an-x);font-size:clamp(18px,1.5vw,23px);max-width:38em}
+.shop img{width:100%;height:auto}
+
+/* 3. Лицо. Вокруг ничего */
+.face{display:flex;justify-content:center;padding:clamp(40px,8vw,140px) 0 var(--air)}
+.face video{height:100svh;width:auto;aspect-ratio:3/5;max-width:100vw;object-fit:cover;object-position:50% 30%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* 4. Слово и справка с тех же экранов */
+.word{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.word img{width:100%;height:max(100svh,58vw);object-fit:cover;object-position:62% 50%}
+.word div{display:flex;flex-direction:column;justify-content:center;gap:1.05em;padding:clamp(40px,5vw,92px) clamp(24px,5.4vw,100px) clamp(40px,5vw,92px) clamp(28px,5vw,92px);color:var(--scr);font-size:clamp(25px,2.75vw,46px);line-height:1.2;letter-spacing:-.022em}
+
+/* 5. Пять листов */
+.sheets{padding:var(--air) var(--x);display:flex;justify-content:center}
+.sheets .q{max-width:31em;font-size:clamp(20px,1.75vw,27px);line-height:1.44;letter-spacing:-.01em}
+.sheets .s{color:var(--dim)}
+
+/* 6. Выставка */
+.show{padding-bottom:var(--air)}
+.film{position:relative;display:block;width:min(1180px,100% - 2*var(--x));margin:0 auto}
+.film img,.film iframe{display:block;border:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.t{position:absolute;right:clamp(12px,1.6vw,26px);bottom:clamp(12px,1.6vw,26px);display:flex;align-items:center;gap:.55em;padding:.62em 1.05em .62em .95em;border-radius:2em;background:#fff;color:#000;font-weight:500;font-size:clamp(17px,1.5vw,24px);line-height:1}
+.t::before{content:"";width:.9em;height:1.05em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.in{padding:clamp(64px,8vw,130px) var(--x) clamp(28px,3vw,48px)}
+.in p:first-child{font-size:clamp(24px,2.5vw,42px);line-height:1.2;letter-spacing:-.025em}
+.in p+p{margin-top:.5em;color:var(--dim)}
+.row{display:flex;gap:10px;padding:0 var(--x)}
+.row img{width:100%;height:100%;object-fit:cover}
+.kids img{width:100%;height:auto}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);padding:clamp(56px,6vw,100px) var(--x) 0;font-size:16px;line-height:1.45}
+.foot ul{list-style:none}.foot li{display:flex;gap:1.2em;padding:7px 0}.foot li span{color:var(--dim);font-variant-numeric:tabular-nums}
+.foot dl{display:grid;gap:14px;align-content:start}dt{color:var(--dim)}
+@media(max-width:899px){
+body{font-size:17px}
+.top,.garage,.shop,.word,.foot{grid-template-columns:minmax(0,1fr)}
+.top figure img{position:static;height:auto;aspect-ratio:4/5;object-position:50% 30%}
+.txt{padding:28px var(--x) 72px}h1{font-size:min(15.4vw,110px)}
+.garage{gap:32px}.garage .q{padding:0 var(--x)}
+.turn img{height:auto;aspect-ratio:1/1;object-position:36% 30%}
+.turn p{padding:28px var(--x) 0;font-size:27px}
+.shop{gap:36px;padding-top:72px}.shop .q{padding:0 var(--x)}
+.face video{width:100%;height:auto;max-height:100svh}
+.word img{height:auto;aspect-ratio:3/4}.word div{padding:36px var(--x) 84px;font-size:27px}.film{width:100%}
+.row{flex-wrap:wrap}.row figure{flex:1 1 40%!important}.row .w{flex-basis:100%!important;order:-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+{{anchor}}
+<main>
+<section class="top hall">
+<figure><img src="{{here}}photos/rama.webp" width="1080" height="1920" alt="{{say:a-rama}}" fetchpriority="high"></figure>
+<div class="txt"><h1>{{title}}</h1><p class="kind">{{say:kind}}</p>
+<div class="q"><p>{{say:k1}}</p><p>{{say:k2}}</p><p>{{say:k3}}</p><p>{{say:k4}}</p></div></div>
+</section>
+
+<section class="garage">
+<figure><img src="{{here}}photos/krater.webp" width="1067" height="1600" loading="lazy" alt="{{say:a-krater}}"></figure>
+<blockquote class="q"><p>{{say:p1a}}<a href="{{to:memory-crater}}">{{say:kp}}</a>{{say:p1b}}</p><p>{{say:p2}}</p></blockquote>
+</section>
+<section class="turn"><img src="{{here}}photos/oborot.webp" width="2000" height="1500" loading="lazy" alt="{{say:a-oborot}}"><p>{{say:p3}}</p></section>
+<section class="shop">
+<blockquote class="q"><p>{{say:p4}}</p><p>{{say:p5}}</p></blockquote>
+<figure><img src="{{here}}photos/krasnyy.webp" width="1200" height="1600" loading="lazy" alt="{{say:a-krasnyy}}"></figure>
+</section>
+
+<section class="face"><video id="v" src="{{here}}photos/lico.mp4" poster="{{here}}photos/lico.webp" width="576" height="960" playsinline muted loop preload="metadata" disablepictureinpicture disableremoteplayback role="button" tabindex="0" aria-label="{{say:a-lico}}"></video></section>
+
+<section class="word"><img src="{{here}}photos/slovo.webp" width="1500" height="2000" loading="lazy" alt="{{say:a-slovo}}"><div><p>{{say:s1}}</p><p>{{say:s2}}</p><p>{{say:s3}}</p></div></section>
+
+<section class="sheets hall"><blockquote class="q"><p>{{say:l1}}</p><p>{{say:l2}}</p><p>{{say:l3}}</p><cite class="s"><a href="{{root}}sevis-del/">{{say:b2}}</a>, {{say:date}}</cite></blockquote></section>
+
+<section class="show hall">
+<a class="film yt" data-src="https://www.youtube-nocookie.com/embed/DPgN5b4XmHU?autoplay=1" href="https://www.youtube.com/watch?v=DPgN5b4XmHU" aria-label="{{say:play}}"><img src="{{here}}photos/rolik.webp" width="1080" height="608" loading="lazy" alt="{{say:a-rolik}}"><span class="t">0:21</span></a>
+<div class="in"><p><a href="{{to:nothing-to-be-afraid-of}}">{{say:vyst}}</a></p><p>{{say:vyst2}}</p></div>
+<div class="row"><figure style="flex:.714"><img src="{{here}}photos/zritel.webp" width="1000" height="1400" loading="lazy" alt="{{say:a-zritel}}"></figure><figure class="w" style="flex:1.5"><img src="{{here}}photos/dvoe.webp" width="1500" height="1000" loading="lazy" alt="{{say:a-dvoe}}"></figure><figure style="flex:.667"><img src="{{here}}photos/otrazhenie.webp" width="1000" height="1499" loading="lazy" alt="{{say:a-otr}}"></figure></div>
+</section>
+<section class="kids hall"><picture><source media="(max-width:899px)" srcset="{{here}}photos/deti-tel.webp" width="1200" height="1600"><img src="{{here}}photos/deti.webp" width="2000" height="1440" loading="lazy" alt="{{say:a-deti}}"></picture></section>
+<section class="hall"><div class="foot">
+<ul><li><span>17.11.2025</span><a href="{{root}}zakrytoe-proizvedenie/">{{say:b1}}</a></li><li><span>11.01.2026</span><a href="{{root}}sevis-del/">{{say:b2}}</a></li><li><span>16.01.2026</span><a href="{{root}}blog/2026-01-16-it-ka-mums-nebutu-no-ka-bities/">{{say:b3}}</a></li></ul>
+<dl><div><dt>{{say:c-size}}</dt><dd>{{say:size}}</dd></div><div><dt>{{say:c-photo}}</dt><dd>{{say:photo}}</dd></div></dl></div>
+{{anchor:low}}
+</section>
+</main>
+<script src="{{root}}shared/video.js{{v}}" defer></script>
+<script>{
+/* Мышь: лицо рвётся, пока она на нём. Телефон: пока лицо посередине экрана, касание останавливает и пускает снова */
+const v=document.getElementById('v'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=()=>matchMedia('(hover:hover)').matches;
+let want=false,hand='',held=false;
+function go(){want=true;v.play().catch(()=>{})}
+function halt(){want=false;v.pause()}
+addEventListener('pointerdown',e=>{hand=e.pointerType},true);
+v.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&mouse()&&!still&&!want)go()});
+v.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')halt()});
+v.addEventListener('click',()=>{if(hand==='mouse'&&!still)return;if(want){held=true;halt()}else{held=false;go()}});
+v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();want?halt():go()}});
+new IntersectionObserver(([x])=>{if(x.isIntersecting)v.preload='auto'},{rootMargin:'150% 0px'}).observe(v);
+new IntersectionObserver(([x])=>{if(!x.isIntersecting)halt();else if(!mouse()&&!still&&!held)go()},{rootMargin:'-45% 0px -45% 0px'}).observe(v);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+}</script>
+</body>
+</html>
